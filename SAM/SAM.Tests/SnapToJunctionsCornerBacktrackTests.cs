@@ -217,11 +217,22 @@ namespace SAM.Tests
         }
 
         [Fact]
-        public void SnapToJunctions_SkewLineCrossingTheStepByMillimetres_DropsFloorForEveryStartAndWinding()
+        public void SnapToJunctions_SkewLineCrossingTheStepByMillimetres_IsNotRepairedAndIsDecidedTheSameForEveryStartAndWinding()
         {
-            // The skew line passes 10 mm above the corner: the snapped outline crosses itself. Not a rounding step, so it
-            // is not repaired, and the floor is dropped whatever vertex the outline starts at.
-            AssertDropped(Variants().Select(x => (Label(x), Scene(0.01, x.Start, x.Reversed))));
+            // The skew line passes 10 mm above the corner: the snapped outline crosses itself. Not a rounding step, so it is
+            // not repaired (the 10 mm step stays). Whether it is kept is decided by its signed area, the same for every start
+            // vertex and winding. A crossing alone does not drop a panel (unchanged): rejecting it would also drop Softhouse
+            // floor #87, whose crossing comes from a separate near-parallel overshoot.
+            List<string> outcomes = new List<string>();
+            foreach ((int Start, bool Reversed) variant in Variants())
+            {
+                Panel floor = SnappedFloor(Scene(0.01, variant.Start, variant.Reversed), new Core.Diagnostics());
+                string outcome = floor == null ? "dropped" : $"kept with {((ISegmentable3D)floor.GetFace3D().GetExternalEdge3D()).GetPoints().Count} vertices";
+                outcomes.Add($"{Label(variant)}: {outcome}");
+            }
+
+            Assert.True(outcomes.Select(x => x.Substring(x.IndexOf(':'))).Distinct().Count() == 1, string.Join("; ", outcomes));
+            Assert.EndsWith(": kept with 7 vertices", outcomes[0]);
         }
 
         [Fact]

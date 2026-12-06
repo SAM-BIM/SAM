@@ -382,13 +382,14 @@ namespace SAM.Analytical
             // Opposite edges trimmed onto one junction (or past each other): the panel lies within its neighbours'
             // thickness and nothing of it is left. Dropped, never returned as a degenerate face. Collapsed means its mean
             // width (twice the area over the perimeter, a length) is within the distance tolerance, or the outline is
-            // turned inside out (clockwise by its signed area) or crosses itself by more than the tolerance; a small but
-            // real face is many tolerances wide and is kept. The signed area, not the first turn of the outline, decides the
-            // winding, so the result does not depend on which vertex the outline starts at.
+            // turned inside out (clockwise by its signed area); a small but real face is many tolerances wide and is kept.
+            // The signed area, not the first turn of the outline, decides the winding, so the result does not depend on which
+            // vertex the outline starts at. An outline that crosses itself is decided the same way: as before, the crossing
+            // alone does not drop it.
             Polygon2D polygon2D = new Polygon2D(snapped);
             double perimeter = polygon2D.Perimeter();
             double signedArea = SignedArea(snapped);
-            if (!(perimeter > 0) || !(signedArea > 0) || 2 * signedArea / perimeter <= tolerance_Distance || CrossesItself(snapped, tolerance_Distance))
+            if (!(perimeter > 0) || !(signedArea > 0) || 2 * signedArea / perimeter <= tolerance_Distance)
             {
                 return null;
             }
@@ -445,56 +446,6 @@ namespace SAM.Analytical
             }
 
             return area / 2;
-        }
-
-        /// <summary>
-        /// Whether the closed outline <paramref name="points"/> crosses itself by more than <paramref name="tolerance_Distance"/>:
-        /// two edges that are not neighbours cross with each one's ends more than the tolerance either side of the other's
-        /// line. A touch or crossing within the tolerance is not one, and neither is an edge run back along its neighbour's
-        /// line (a part of the panel trimmed to zero width, as before: it is kept, not suppressed here).
-        /// </summary>
-        private static bool CrossesItself(List<Point2D> points, double tolerance_Distance)
-        {
-            int count = points.Count;
-            for (int i = 0; i < count; i++)
-            {
-                Point2D a = points[i], b = points[(i + 1) % count];
-                for (int j = i + 2; j < count; j++)
-                {
-                    if (i == 0 && j == count - 1)
-                    {
-                        continue; // neighbours across the closing vertex
-                    }
-
-                    Point2D d = points[j], e = points[(j + 1) % count];
-                    double side_D = SideDistance(a, b, d), side_E = SideDistance(a, b, e);
-                    double side_A = SideDistance(d, e, a), side_B = SideDistance(d, e, b);
-                    if (Apart(side_D, side_E, tolerance_Distance) && Apart(side_A, side_B, tolerance_Distance))
-                    {
-                        return true;
-                    }
-                }
-            }
-
-            return false;
-        }
-
-        /// <summary>
-        /// Signed distance of <paramref name="point2D"/> from the line through <paramref name="start"/> and
-        /// <paramref name="end"/> (positive on its left); zero for a zero-length line.
-        /// </summary>
-        private static double SideDistance(Point2D start, Point2D end, Point2D point2D)
-        {
-            double length = start.Distance(end);
-            return length > 0 ? ((end.X - start.X) * (point2D.Y - start.Y) - (end.Y - start.Y) * (point2D.X - start.X)) / length : 0;
-        }
-
-        /// <summary>
-        /// Whether two signed distances lie on opposite sides, each more than <paramref name="tolerance_Distance"/> away.
-        /// </summary>
-        private static bool Apart(double side_1, double side_2, double tolerance_Distance)
-        {
-            return (side_1 > tolerance_Distance && side_2 < -tolerance_Distance) || (side_1 < -tolerance_Distance && side_2 > tolerance_Distance);
         }
 
         /// <summary>
