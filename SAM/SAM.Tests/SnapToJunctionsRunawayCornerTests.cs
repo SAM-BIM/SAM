@@ -12,10 +12,13 @@ namespace SAM.Tests
     /// <summary>
     /// <see cref="Query.SnapToJunctions(IEnumerable{Panel}, Core.Diagnostics, double, double)"/> where a snapped corner runs
     /// past the far end of a moved edge (SAM PR 234, second review). Each case is one floor at z 0 with walls standing on
-    /// its edges. Every case is checked for every start vertex, both windings, and three placements: as given, rotated and
-    /// moved, and mirrored then rotated. The snapped floor must have exactly the expected outline (the same vertex
-    /// sequence, each vertex within 1e-6 m), its holes unchanged, no two non-neighbouring edges closer than the distance
-    /// tolerance (no crossing or touching), no edge shorter than the tolerance, a valid face and no collapse reported.
+    /// its edges. Every case is checked for every start vertex, both windings, and five placements: as given; rotated 37
+    /// degrees and moved; mirrored, then rotated 120 degrees and moved; rotated 90 degrees and moved about 2 km (rounding at
+    /// a large coordinate magnitude); and rotated 11.3 degrees. The snapped floor must have exactly the expected outline (the
+    /// same vertex sequence, each vertex within 1e-6 m), its holes unchanged, no two non-neighbouring edges closer than the
+    /// distance tolerance (no crossing or touching), no edge shorter than the tolerance, a valid face and no collapse
+    /// reported. Cases marked as known limitations check only that the floor is kept and, where stated, that it has one
+    /// outline in every variant.
     /// </summary>
     public class SnapToJunctionsRunawayCornerTests
     {
@@ -28,6 +31,9 @@ namespace SAM.Tests
             public List<Point3D> Hole;
             public List<Point3D[]> Walls = new List<Point3D[]>();
             public List<Point3D> Expected;
+
+            /// <summary>False for a known limitation whose expected outline is not simple: only the outline is compared.</summary>
+            public bool Simple = true;
         }
 
         private static readonly System.Func<Point3D, Point3D>[] Placements =
@@ -35,6 +41,8 @@ namespace SAM.Tests
             p => p,
             p => Rotate(p, 37, 3.7, -1.2),
             p => Rotate(new Point3D(-p.X, p.Y, p.Z), 120, -2.5, 4.1),
+            p => Rotate(p, 90, 1000.25, -2000.5),
+            p => Rotate(p, 11.3, 0.1, 0.2),
         };
 
         private static Point3D Rotate(Point3D p, double degrees, double dx, double dy)
@@ -177,6 +185,115 @@ namespace SAM.Tests
                 Walls = { new[] { P(2, 2.25), P(4, 2.25) }, new[] { P(2.25, 2), P(2.25, 4) } },
                 Expected = new List<Point3D> { P(0, 0), P(4, 0), P(4, 2.25), P(2.25, 2.25), P(2.25, 4), P(0, 4) },
             };
+        }
+
+        /// <summary>Which corners of the convex chamfer are expected to step.</summary>
+        private enum Steps { Both, First, Second }
+
+        /// <summary>
+        /// Reviewer probe D1 family: a 4 x 4 m floor with a convex chamfer from (4, 4 - <paramref name="first"/>) to
+        /// (4 - <paramref name="second"/>, 4). Both arms are trimmed 0.28 m onto walls inside the floor. For legs between
+        /// 0.28 and 0.28 / 0.773 m, the chamfer runs backwards by more than either step while the moved arms do not cross,
+        /// so no take-up applies and the tie rule alone decides. The chamfer's first corner moves 0.28 L / second and its
+        /// second corner 0.28 L / first (L the chamfer length): equal legs give a tie, and corner distances within the
+        /// distance tolerance of each other step both corners.
+        /// </summary>
+        private static Case ConvexChamfer(double first, double second, Steps steps)
+        {
+            Point3D r0 = P(4, 0), r1 = P(4, 4 - first), t0 = P(4 - second, 4), t1 = P(0, 4);
+            Point3D[] right = Wall(r0, r1, -0.28), top = Wall(t0, t1, -0.28);
+            List<Point3D> expected = new List<Point3D> { P(0, 0), Meet(right[0], right[1], P(0, 0), r0) };
+            if (steps == Steps.Second)
+            {
+                expected.Add(Meet(right[0], right[1], r1, t0));
+            }
+            else
+            {
+                expected.Add(Foot(r1, right[0], right[1]));
+                expected.Add(r1);
+            }
+
+            if (steps == Steps.First)
+            {
+                expected.Add(Meet(top[0], top[1], r1, t0));
+            }
+            else
+            {
+                expected.Add(t0);
+                expected.Add(Foot(t0, top[0], top[1]));
+            }
+
+            expected.Add(Meet(top[0], top[1], t1, P(0, 0)));
+            return new Case
+            {
+                Outline = new List<Point3D> { P(0, 0), r0, r1, t0, t1 },
+                Walls = { right, top },
+                Expected = expected,
+            };
+        }
+
+        /// <summary>
+        /// Reviewer probe G5: a convex 5 cm chamfer whose arms both move 0.25 m out. The chamfer is a legitimate short edge
+        /// and is kept, longer, between the moved arms.
+        /// </summary>
+        private static Case ShortConvexChamfer()
+        {
+            return new Case
+            {
+                Outline = new List<Point3D> { P(0, 0), P(4, 0), P(4, 3.95), P(3.95, 4), P(0, 4) },
+                Walls = { new[] { P(4.25, 0), P(4.25, 3.95) }, new[] { P(3.95, 4.25), P(0, 4.25) } },
+                Expected = new List<Point3D> { P(0, 0), P(4.25, 0), P(4.25, 3.7), P(3.7, 4.25), P(0, 4.25) },
+            };
+        }
+
+        /// <summary>
+        /// Reviewer probes E1/E2: a 6 x 4 m floor with a 2 m recess from the top whose two inner corners have 5 cm chamfers;
+        /// the recess's three sides move 0.25 m into it. With an extra collinear vertex on the recess bottom (E2) the two
+        /// take-ups are three edges apart and both apply. Without it (E1) they are two edges apart, so neither applies and
+        /// the outline is left crossing itself: a known limitation, pinned to its one outline.
+        /// </summary>
+        private static Case Recess(bool splitBottom)
+        {
+            List<Point3D> outline = new List<Point3D> { P(0, 0), P(6, 0), P(6, 4), P(4, 4), P(4, 2.05), P(3.95, 2) };
+            if (splitBottom)
+            {
+                outline.Add(P(3, 2));
+            }
+
+            outline.AddRange(new[] { P(2.05, 2), P(2, 2.05), P(2, 4), P(0, 4) });
+            Case result = new Case
+            {
+                Outline = outline,
+                Walls = { new[] { P(3.75, 4), P(3.75, 2) }, new[] { P(2, 2.25), P(4, 2.25) }, new[] { P(2.25, 2), P(2.25, 4) } },
+            };
+
+            if (splitBottom)
+            {
+                result.Expected = new List<Point3D> { P(0, 0), P(6, 0), P(6, 4), P(3.75, 4), P(3.75, 2.25), P(3, 2.25), P(2.25, 2.25), P(2.25, 4), P(0, 4) };
+            }
+            else
+            {
+                result.Expected = new List<Point3D>
+                {
+                    P(0, 0), P(6, 0), P(6, 4), P(3.75, 4), P(3.75, 2.05), P(4, 2.05), P(3.95, 2), P(3.95, 2.25),
+                    P(2.05, 2.25), P(2.05, 2), P(2, 2.05), P(2.25, 2.05), P(2.25, 4), P(0, 4),
+                };
+                result.Simple = false;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Reviewer probe D4: the convex chamfer with legs equal to the trim (0.28 m), where the moved arms touch the
+        /// chamfer's ends exactly. Whether they count as crossing is decided by rounding, so the outline is not pinned (a
+        /// known limitation); the floor must be kept in every variant.
+        /// </summary>
+        private static Case TouchingChamfer()
+        {
+            Case result = ConvexChamfer(0.28, 0.28, Steps.Both);
+            result.Expected = null;
+            return result;
         }
 
         // ---- the check -------------------------------------------------------------------------------------------
@@ -324,6 +441,11 @@ namespace SAM.Tests
                 return "dropped";
             }
 
+            if (@case.Expected == null)
+            {
+                return null; // known limitation: only that the floor is kept
+            }
+
             Face3D face3D = floor.GetFace3D();
             if (!face3D.IsValid())
             {
@@ -340,6 +462,11 @@ namespace SAM.Tests
             if (!SameLoop(outline, expected))
             {
                 return "outline " + string.Join(" ", outline.Select(p => $"({p.X:0.000000},{p.Y:0.000000})"));
+            }
+
+            if (!@case.Simple)
+            {
+                return null; // known limitation: one fixed outline, which is not simple
             }
 
             List<List<Point3D>> loops = new List<List<Point3D>> { outline };
@@ -423,6 +550,59 @@ namespace SAM.Tests
         public void SnapToJunctions_AsymmetricChamfer_ArmsMeetAsForTheTie()
         {
             AssertCase(AsymmetricChamfer());
+        }
+
+        [Fact]
+        public void SnapToJunctions_SymmetricConvexChamferTie_StepsBothCornersInEveryVariant()
+        {
+            AssertCase(ConvexChamfer(0.35, 0.35, Steps.Both)); // reviewer probe D1
+        }
+
+        [Fact]
+        public void SnapToJunctions_ConvexChamferNearTieWithinTolerance_StepsBothCorners()
+        {
+            // Legs 0.5 µm apart: the corner distances differ by about 0.57 µm, within the 1 µm distance tolerance.
+            AssertCase(ConvexChamfer(0.35, 0.35 + 0.5e-6, Steps.Both));
+            AssertCase(ConvexChamfer(0.35 + 0.5e-6, 0.35, Steps.Both));
+        }
+
+        [Fact]
+        public void SnapToJunctions_ConvexChamferJustOutsideTolerance_StepsOnlyTheFartherCorner()
+        {
+            // Legs 2 µm apart: the corner distances differ by about 2.3 µm, outside the tolerance. The corner on the shorter
+            // leg's far side moved farther and steps alone.
+            AssertCase(ConvexChamfer(0.35, 0.35 + 2e-6, Steps.Second));
+            AssertCase(ConvexChamfer(0.35 + 2e-6, 0.35, Steps.First));
+        }
+
+        [Fact]
+        public void SnapToJunctions_AsymmetricConvexChamfer_StepsOnlyTheFartherCorner()
+        {
+            AssertCase(ConvexChamfer(0.35, 0.36, Steps.Second)); // reviewer probe D2
+        }
+
+        [Fact]
+        public void SnapToJunctions_ShortConvexChamfer_IsKept()
+        {
+            AssertCase(ShortConvexChamfer()); // reviewer probe G5
+        }
+
+        [Fact]
+        public void SnapToJunctions_TakeUpsThreeEdgesApart_BothApply()
+        {
+            AssertCase(Recess(true)); // reviewer probe E2
+        }
+
+        [Fact]
+        public void SnapToJunctions_TakeUpsTwoEdgesApart_KnownLimitation_OneOutlineInEveryVariant()
+        {
+            AssertCase(Recess(false)); // reviewer probe E1: neither take-up applies; the outline crosses itself
+        }
+
+        [Fact]
+        public void SnapToJunctions_ArmsTouchingTheChamferEnds_KnownLimitation_FloorKept()
+        {
+            AssertCase(TouchingChamfer()); // reviewer probe D4: the outline depends on rounding
         }
     }
 }
