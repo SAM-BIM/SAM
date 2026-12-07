@@ -26,8 +26,10 @@ namespace SAM.Analytical
         /// The farthest target ahead (an extension) wins. A wall that passes a ceiling at a T-junction carries on
         /// to the roof above it, which is what closes an attic. When nothing lies ahead, the nearest target behind
         /// wins (a trim back to the neighbour's mid-plane, e.g. a wall running past a corner).
-        /// Where a moved edge meets a nearly parallel neighbour that moves less, their corner can run past the far end of the
-        /// moved edge; such a corner becomes a step from the moved edge back to the original vertex.
+        /// A snapped corner can run past the far end of a moved edge (typically where the edge meets a nearly parallel
+        /// neighbour that moves less, but the rule has no angle condition). Where that edge would then run backwards by more
+        /// than the step that replaces the corner, the corner becomes a step between its vertex's feet on the two moved
+        /// lines. Where the moved edges on either side of such an edge cross each other, the edge is taken up and they meet.
         /// </para>
         /// <para>
         /// A panel whose edges snap together (it lies within the thickness of the elements it meets) is dropped, and a
@@ -372,9 +374,10 @@ namespace SAM.Analytical
                 snapped.Add(linePoints[j].GetMoved(lineDirections[j] * s));
             }
 
-            // Nearly parallel neighbours of which only one moves meet far away (the move over the sine of the angle between
-            // them). A corner that runs past the far end of its moved edge turns that edge backwards, so the outline
-            // overshoots or crosses itself. Such a corner becomes a step back to its own vertex.
+            // A corner can run past the far end of its moved edge (nearly parallel neighbours of which only one moves meet
+            // far away: the move over the sine of the angle between them) and turn that edge backwards, so the outline
+            // overshoots or crosses itself. Such a corner becomes a step between its vertex's feet on the two moved lines,
+            // decided on the closed outline until no corner is added.
             snapped = StepRunawayCorners(points, linePoints, lineDirections, snapped, tolerance_Distance);
 
             // Two moved lines can meet within the distance tolerance of the previous corner, a step shorter than the tolerance
@@ -406,50 +409,157 @@ namespace SAM.Analytical
 
         /// <summary>
         /// The snapped outline <paramref name="corners"/> (corner k where moved lines k-1 and k meet) with each runaway corner
-        /// replaced by a step: the projection of its own vertex onto moved line k-1, then onto moved line k. An edge whose
-        /// snapped corners run backwards along it by more than <paramref name="tolerance_Distance"/> has a runaway corner, the
-        /// one of the two that moved farther from its vertex. It is stepped only when the edge runs backwards by more than the
-        /// step that replaces the corner. A shorter backtrack (rounding where three junction lines nearly meet, or a short edge
-        /// taken up by its neighbour's move) is a smaller distortion than the step and is left as it is. Decided once, on the
-        /// closed outline, so the result does not depend on which vertex the outline starts at.
+        /// replaced by a step: the foot of its own vertex on moved line k-1, then its foot on moved line k.
+        /// <para>
+        /// An edge runs backwards when its end lies behind its start, along its own line, by more than
+        /// <paramref name="tolerance_Distance"/>. Its start is the corner, or the step's second foot where that corner is
+        /// stepped; its end is the next corner, or that corner's step's first foot. The runaway corner of such an edge is the one
+        /// of its corners not yet stepped that moved farther from its vertex; on an exact tie, both are. A runaway corner is
+        /// stepped only when the edge runs backwards by more than the step. This is a heuristic: a shorter backtrack (rounding
+        /// where three junction lines nearly meet, or a short edge taken up by its neighbour's move) is the smaller distortion
+        /// and is left as it is. The rule has no angle condition and applies at any corner.
+        /// </para>
+        /// <para>
+        /// Stepping a corner can turn the neighbouring edge backwards (a moved edge whose neighbours on both sides hardly
+        /// turn), so the test is repeated on the stepped outline until no corner is added. Each round decides every edge on
+        /// the outline left by the previous round, and the result does not depend on the order of the edges, on the start
+        /// vertex or, as ties step both corners, on the winding. Corners are only ever added, so there are at most as many
+        /// rounds as corners. An edge whose two corners are both stepped runs between its vertices' feet on its own line and
+        /// cannot run backwards.
+        /// </para>
+        /// <para>
+        /// Finally, where the moved edges on either side of an edge with a stepped corner cross each other (two moved lines
+        /// that meet within both of them, as at a chamfered re-entrant corner whose arms both move outward), that edge and
+        /// its steps lie in a loop that runs backwards. The edge is taken up instead: the two moved edges meet at their
+        /// crossing, as at an ordinary corner. Where two such edges are within two edges of each other, they would change
+        /// each other's moved edges, and neither is taken up.
+        /// </para>
         /// </summary>
         private static List<Point2D> StepRunawayCorners(List<Point2D> points, Point2D[] linePoints, Vector2D[] lineDirections, List<Point2D> corners, double tolerance_Distance)
         {
             int count = corners.Count;
-            Point2D[][] steps = new Point2D[count][];
-            for (int e = 0; e < count; e++)
+            Point2D[] ends = new Point2D[count];
+            Point2D[] starts = new Point2D[count];
+            for (int k = 0; k < count; k++)
             {
-                int f = (e + 1) % count;
-                double along = (corners[f].X - corners[e].X) * lineDirections[e].X + (corners[f].Y - corners[e].Y) * lineDirections[e].Y;
-                if (!(along < -tolerance_Distance))
+                int q = (k - 1 + count) % count;
+                ends[k] = FootOnLine(points[k], linePoints[q], lineDirections[q]);
+                starts[k] = FootOnLine(points[k], linePoints[k], lineDirections[k]);
+            }
+
+            bool[] stepped = new bool[count];
+            while (true)
+            {
+                bool[] next = (bool[])stepped.Clone();
+                bool changed = false;
+                for (int e = 0; e < count; e++)
                 {
-                    continue;
+                    int f = (e + 1) % count;
+                    Point2D from = stepped[e] ? starts[e] : corners[e];
+                    Point2D to = stepped[f] ? ends[f] : corners[f];
+                    double along = (to.X - from.X) * lineDirections[e].X + (to.Y - from.Y) * lineDirections[e].Y;
+                    if (!(along < -tolerance_Distance))
+                    {
+                        continue;
+                    }
+
+                    double distance_e = stepped[e] ? double.NegativeInfinity : corners[e].Distance(points[e]);
+                    double distance_f = stepped[f] ? double.NegativeInfinity : corners[f].Distance(points[f]);
+                    foreach (int r in new[] { e, f })
+                    {
+                        double distance = r == e ? distance_e : distance_f;
+                        double other = r == e ? distance_f : distance_e;
+                        if (!stepped[r] && !next[r] && distance >= other && -along > ends[r].Distance(starts[r]))
+                        {
+                            next[r] = true;
+                            changed = true;
+                        }
+                    }
                 }
 
-                int r = corners[e].Distance(points[e]) >= corners[f].Distance(points[f]) ? e : f;
-                int q = (r - 1 + count) % count;
-                Point2D end = FootOnLine(points[r], linePoints[q], lineDirections[q]);
-                Point2D start = FootOnLine(points[r], linePoints[r], lineDirections[r]);
-                if (-along > end.Distance(start))
+                if (!changed)
                 {
-                    steps[r] = new[] { end, start };
+                    break;
+                }
+
+                stepped = next;
+            }
+
+            Point2D[] takenUp = new Point2D[count];
+            if (count >= 4)
+            {
+                Point2D[] crossings = new Point2D[count];
+                for (int e = 0; e < count; e++)
+                {
+                    int f = (e + 1) % count, q = (e - 1 + count) % count, g = (f + 1) % count;
+                    if (!stepped[e] && !stepped[f])
+                    {
+                        continue;
+                    }
+
+                    // Moved edge q (before edge e) and moved edge f (after it), as the stepped outline has them.
+                    Point2D a = stepped[q] ? starts[q] : corners[q], b = stepped[e] ? ends[e] : corners[e];
+                    Point2D c = stepped[f] ? starts[f] : corners[f], d = stepped[g] ? ends[g] : corners[g];
+                    if (!(Turn(a, b, c) * Turn(a, b, d) < 0 && Turn(c, d, a) * Turn(c, d, b) < 0))
+                    {
+                        continue;
+                    }
+
+                    double cross = lineDirections[q].X * lineDirections[f].Y - lineDirections[q].Y * lineDirections[f].X;
+                    double s = ((linePoints[f].X - linePoints[q].X) * lineDirections[f].Y - (linePoints[f].Y - linePoints[q].Y) * lineDirections[f].X) / cross;
+                    crossings[e] = linePoints[q].GetMoved(lineDirections[q] * s);
+                }
+
+                for (int e = 0; e < count; e++)
+                {
+                    if (crossings[e] == null)
+                    {
+                        continue;
+                    }
+
+                    bool near = false;
+                    for (int n = 1; n <= 2 && !near; n++)
+                    {
+                        near = crossings[(e + n) % count] != null || crossings[(e - n + count) % count] != null;
+                    }
+
+                    if (!near)
+                    {
+                        takenUp[e] = crossings[e];
+                    }
                 }
             }
 
             List<Point2D> result = new List<Point2D>();
             for (int k = 0; k < count; k++)
             {
-                if (steps[k] == null)
+                if (takenUp[(k - 1 + count) % count] != null)
                 {
-                    result.Add(corners[k]);
+                    continue; // the second corner of a taken-up edge
+                }
+
+                if (takenUp[k] != null)
+                {
+                    result.Add(takenUp[k]);
+                }
+                else if (stepped[k])
+                {
+                    result.Add(ends[k]);
+                    result.Add(starts[k]);
                 }
                 else
                 {
-                    result.AddRange(steps[k]);
+                    result.Add(corners[k]);
                 }
             }
 
             return result;
+        }
+
+        /// <summary>Twice the signed area of the triangle a, b, c: positive when c lies to the left of a-b.</summary>
+        private static double Turn(Point2D a, Point2D b, Point2D c)
+        {
+            return (b.X - a.X) * (c.Y - a.Y) - (b.Y - a.Y) * (c.X - a.X);
         }
 
         /// <summary>
