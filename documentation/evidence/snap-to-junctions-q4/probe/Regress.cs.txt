@@ -23,9 +23,11 @@ static partial class Program
         {
             var cols = line.Split('\t');
             string label = cols[0], path = cols[1], kind = cols[2];
+            var exclude = cols.Length > 3 ? new HashSet<string>(cols[3].Split(',', StringSplitOptions.RemoveEmptyEntries)) : new HashSet<string>();
             List<Panel> panels;
             try { panels = kind == "golden" ? GoldenPanels(path) : FilePanels(path); }
             catch (Exception ex) { File.WriteAllText(Path.Combine(output, label + "-load.txt"), "load failed: " + ex.Message); Console.WriteLine($"{label}: load failed {ex.Message}"); continue; }
+            if (exclude.Count > 0) { int before = panels.Count; panels = panels.Where(p => !exclude.Contains(p.Guid.ToString())).ToList(); Console.WriteLine($"{label}: excluded {before - panels.Count} of {exclude.Count} listed panels"); }
             foreach (var order in new[] { "F", "R" })
             {
                 var input = order == "F" ? panels : Enumerable.Reverse(panels).ToList();
@@ -76,5 +78,20 @@ static partial class Program
         foreach (var s in solids)
             panels.AddRange(s.Shell.PanelsBySolid(out List<string> _, apertures, maxThicknessRatio: 0.25, sourceName: s.Name, sourceId: s.Id, sourceLayer: s.Layer) ?? new List<Panel>());
         return panels;
+    }
+}
+
+static partial class Program
+{
+    // listpanels <file> [guid,...]: Guid, type, area and outline-vertex centroid of each panel (or only the listed ones).
+    static int ListPanels(string path, string guids)
+    {
+        var only = guids == null ? null : new HashSet<string>(guids.Split(',', StringSplitOptions.RemoveEmptyEntries));
+        foreach (var p in FilePanels(path).Where(p => only == null || only.Contains(p.Guid.ToString())))
+        {
+            var pts = ((ISegmentable3D)p.GetFace3D().GetExternalEdge3D()).GetPoints();
+            Console.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0}\t{1}\t{2:F4} m2\tcentroid ({3:F3}, {4:F3}, {5:F3})\t{6} vertices", p.Guid, p.PanelType, p.GetArea(), pts.Average(v => v.X), pts.Average(v => v.Y), pts.Average(v => v.Z), pts.Count));
+        }
+        return 0;
     }
 }

@@ -1,0 +1,20 @@
+a: input 38 panels; output 38; collapsed 0
+b: input 38 panels; output 38; collapsed 0
+identical panels 33; changed or unmatched: a 5, b 5
+not simple: a 5, b 1
+net area Wall: a 640.4428 b 640.3500 (b-a -0.0928)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Wall area 56.6145 holes 0.0000 vertices 23 NOT SIMPLE (edge 0 shorter than 1e-6 m) centroid (-3.090, 0.771, 1.277)
+  b Wall area 56.6145 holes 0.0000 vertices 15 simple centroid (-3.090, 0.013, 1.625)
+CHANGED outline shift 1.060248 m, area b-a -0.0928 m2
+  a Wall area 53.7420 holes 0.0000 vertices 19 NOT SIMPLE (edge 7 shorter than 1e-6 m) centroid (11.535, 0.277, 1.417)
+  b Wall area 53.6492 holes 0.0000 vertices 18 simple centroid (11.535, -0.292, 1.513)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Wall area 46.1544 holes 0.0000 vertices 8 NOT SIMPLE (edge 4 shorter than 1e-6 m) centroid (8.135, 1.343, 3.196)
+  b Wall area 46.1544 holes 0.0000 vertices 7 simple centroid (8.135, 0.882, 3.225)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Wall area 29.2409 holes 0.0000 vertices 6 NOT SIMPLE (edge 2 shorter than 1e-6 m) centroid (6.036, 1.808, 3.379)
+  b Wall area 29.2409 holes 0.0000 vertices 5 simple centroid (6.036, 2.085, 3.454)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Wall area 97.2825 holes 0.0000 vertices 42 NOT SIMPLE (edge 3 shorter than 1e-6 m) centroid (4.066, 4.575, 3.386)
+  b Wall area 97.2825 holes 0.0000 vertices 33 NOT SIMPLE (edges 18 and 20 meet) centroid (3.725, 4.575, 3.613)

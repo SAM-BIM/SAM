@@ -1,7 +1,9 @@
 # Wider model regression of SnapToJunctions (SAM PR 234)
 
-Status: **run 2026-12-07; differences introduced by this PR found, reported to the owner, no algorithm change.** The
-targeted Tas validation was not started, per the owner's stop condition.
+Status: **round 1 run 2026-12-07; differences R1 and R2 introduced by this PR reported; no algorithm change.** The owner
+then approved (2026-12-07): R1 is to be diagnosed separately (reviewer session), R2 accepted as a documented limitation
+where pre-existing (section R2 below; record SAM-BIM/SAM#237), the Tas validation to start, and the outstanding benchmark
+comparisons to be completed (section "Round 2" below).
 
 ## What was compared
 
@@ -38,7 +40,7 @@ targeted Tas validation was not started, per the owner's stop condition.
 
 **Not run, and why:**
 - Four inputs hold no panels and were loaded but contribute nothing: `Spaces-9SpacesModel` (twice), `Spaces-EastSouth-Isolated` and `offset-crash-input`.
-- No `sam-models` collection was found on this machine.
+- The `sam-models` collection was not found in round 1; it was found for round 2 (section "Round 2").
 - Solid models (`.3dm`) through the native pipeline (`pipe.exe`) were not run. Their panels reach `SnapToJunctions`
   through the same call, which the golden test covers. Softhouse, the one native model, has its own native evidence in
   `../native/`.
@@ -116,6 +118,101 @@ targeted Tas validation was not started, per the owner's stop condition.
   on.
 - **Context:** a closed slot left as a zero-width spike is the existing whole-edge snapping behaviour (record, "Known
   limitations": folds). It now shows on this model because the drop set settles.
+
+**R2 pre-existence check (round 2; `r2/`, record SAM-BIM/SAM#237).**
+- **The base oscillates between three walls:**
+  - `8efbe3f3`, 1.8012 m², x -6.07;
+  - `e13d070e`, 9.9736 m², x -4.65;
+  - `ea0a205b`, 1.8012 m², x -3.91.
+  - All three are at y 4.575 (`r2/facts.txt`).
+- **The two walls the fix drops are `8efbe3f3` and `ea0a205b`.** That is two of those three.
+- **The base was run on the same fixture with one or all of the three walls left out** (list column 4). Wherever its
+  dropped set settles, its snap can be compared directly with the fix:
+
+| Input | `f8f8eb64` | `e7c0ff54` | Base vs fix (`r2/diff/`) |
+| --- | --- | --- | --- |
+| full | `SNP003`, unsnapped | snapped, drops `8efbe3f3` + `ea0a205b` | not comparable |
+| without `e13d070e` | snapped, 0 dropped | snapped, 0 dropped | 33 identical; 4 lose zero-length edges (shift 0); 1 wall -0.0928 m² (`be843c6b`) |
+| without `ea0a205b` | snapped, drops `8efbe3f3` | snapped, drops `8efbe3f3` | same drop set; same kind of differences |
+| without all three | snapped, 0 dropped | snapped, 0 dropped | same kind of differences |
+| without `8efbe3f3` | `SNP003`, unsnapped | snapped, drops `ea0a205b` | not comparable |
+
+- **Pre-existing:**
+  - The 97.28 m² wall's zero-width spike. The base produces the same spike vertices in all three settled cases.
+  - Dropping the small walls. The base itself drops `8efbe3f3` once `ea0a205b` is absent.
+  - The snapped geometry. In the settled cases, base and fix differ only by zero-length edges and the one `be843c6b`
+    wall.
+- **New with this PR, for the owner's decision:**
+  - On the full fixture, and on the fixture without `8efbe3f3`, the dropped set now settles, from `012ff88a` (cyclic
+    vertex merge and the signed-area collapse guard).
+  - The outcome replaces the base's `SNP003` Error and unsnapped return: both small walls dropped, `e13d070e` kept.
+  - This outcome is consistent with what the base reaches on the settled sub-cases. The base never produced it for
+    this exact input, because it never settled.
+- **Capability:**
+  - `SnapToJunctions` is called only by `Create.PanelsBySolid(s)` in SAM. SAM_OCCT, SAM_Solver and SAM_Tas do not call
+    it; checked by search of their `sow/2026-Q4` checkouts.
+  - The full `SAM.Tests` suite passes at `e7c0ff54`.
+  - No capability is removed. A model on which snapping failed with an Error now snaps.
+
+## Round 2: outstanding benchmark comparisons (owner approval 2026-12-07)
+
+Same method and builds: `f8f8eb64` against `e7c0ff54`, each input as stored (F) and reversed (R).
+
+**`sam-models` (`sam-models/`).**
+- **Where it is.** This is the Revit-home attribution collection: workspace `.review-occt-integration19-20261022/sam-models/`,
+  exported on 2026-10-22 by that review's `attrib/export-src`. It is machine-local and not in a repository. It is a
+  panels collection, not a solid collection.
+- **What was run:**
+  - `01` is the `Revit-home-panels` fixture, already covered above (same SHA-256).
+  - `02` and `03` were damaged in the sew-guard review (SAM_OCCT `PROJECT_PROGRESS.md`). Their staged reconstructions
+    were used instead, from `.review-sew-guard-q4-20261022/staged-sam-models-restore/`.
+  - `04`–`10` were run.
+- **Result: 4 of 18 outputs are identical** (`09` and `10`).
+  - The other 7 inputs differ only by zero-length edges removed (not simple 1–3 → 0), and one 0.4470 m² roof (or
+    floor, in `08`) that the base drops is now kept as a simple 4-vertex outline.
+  - The same panel was seen in `Revit-home-solved-current-131panels` in round 1.
+  - No new invalid outline appears.
+
+**Other local `.sam` models (`extra/`, 45 inputs, 10 with no panels).**
+- **Coverage:** every `.sam` under 60 MB in `SAM_daily` not in round 1. That is the 2026-06-17 Solver set (20),
+  2026-07-15 Part O (7), 2026-06-18 TestOCCT (4, including the duck models), 2026-06-11 SAM_OCCT tests (4, no panels),
+  2026-10-12 flat (3), the evaluator references (4), and the migration (2,828 panels) and shading models.
+- **Result: 82 of 90 outputs are byte-identical.** 4 inputs differ, with unchanged counts:
+  - **`Solver_Panels_BSA-roofs_Input`:** 1 floor loses a zero-length edge (shift 0).
+  - **`…-Solved3D`:** 1 wall loses a zero-length edge (not simple → simple).
+  - **`Solver_Results-Panles2`:** a self-crossing 30.25 m² roof becomes a simple 28.34 m² outline.
+  - **`TestOCCT_duck-AM`:** a curved, tessellated form with 2,930 panels.
+    - 13 panels change locally: shifts up to 0.85 m, one roof 4.21 m with -0.30 m².
+    - Not simple: 9 → 0.
+    - Net FloorExposed -1.22 m², Roof -0.014 m².
+- **The second duck model (`duck2`, 4,287 panels) is byte-identical.**
+
+**Curved walls and rounded corners.**
+- No local model built from Revit or IFC with curved walls or rounded slab corners was found. Search of `SAM_daily`,
+  the SAM, SAM_OCCT and SAM_Solver test data, and the `.3dm` inputs found none.
+- The two duck models are the only curved (tessellated) geometry. On them the PR leaves 0 invalid outlines, against
+  9 at the base.
+- The reviewer's synthetic tessellated-arc probes (ARC1–ARC7, `review-pr234-r3`) remain the targeted coverage. They are
+  invalid in every build, and are recorded as a known limitation.
+
+**Native solid route: not run.**
+- The `.3dm` solid models on this machine (2026-10-13 House, 2026-10-24 OCCT models, Lambert hospital block, CESBP2025)
+  would need a per-model driver.
+- The only native driver, `pipe.exe` (`handover/tools-2026-10-27-combined`), is a Softhouse-specific private harness:
+  fixed inputs, layers and window file.
+- Their panels would reach `SnapToJunctions` through the same public call compared here. The golden house
+  (`contemporary1`) covers the `PanelsBySolid` path.
+- Softhouse keeps its own native evidence (`../native/`).
+
+**Totals over both rounds:**
+- 82 inputs with panels (96 listed: 42 + 45 + 9), each in two orders.
+- The near-tie correction `e7c0ff54` is identical to `cafe6655` wherever attributed.
+- Every difference from the base is one of:
+  - a zero-length edge removed;
+  - a self-crossing outline made simple;
+  - a wrongly dropped panel kept as a simple outline;
+  - a runaway fixed;
+  - R1 or R2.
 
 ## Reproduce
 

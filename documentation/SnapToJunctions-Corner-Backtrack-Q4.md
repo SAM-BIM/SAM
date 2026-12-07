@@ -379,6 +379,24 @@ So every Softhouse acceptance gate is met with no deviation from `be843c6b` to e
   result depends on rounding, as in probe D4 (chamfer leg equal to the trim) and fuzz seeds 1503 and 2123. These outlines
   are invalid in every build. A tolerance in the crossing test would be an algorithmic expansion and has not been
   approved (review finding 2). D4 is pinned as a test that the floor is kept. Tracked in SAM-BIM/SAM#236.
+- **1 µm cliff for an asymmetric pair** (`review-pr234-r3` finding 1; pre-existing, moved by `e7c0ff54`).
+  - The rule tests the farther corner, plus ties. Take a pair whose corner distances agree within `tolerance_Distance`
+    only by coincidence, where the farther corner cannot step but the nearer one can.
+    - Within 1 µm, the tie steps the nearer corner and the outline is valid.
+    - Just beyond 1 µm, the nearer corner is never considered and the outline crosses itself. Probe COINC: 80/80
+      self-crossing from 1.015 µm.
+  - Before `e7c0ff54` the same cliff sat at a difference of 0, decided by rounding.
+  - The change only ever turns invalid outlines valid: 0 fuzz seeds went from valid to invalid.
+  - Testing the nearer corner too would be the rejected per-corner rule, an algorithmic expansion.
+- **Tessellated arcs and extra collinear vertices** (`review-pr234-r3` finding 2; pre-existing, invalid in every build).
+  - A corner exported as two or more short facets is not repaired. That covers convex or re-entrant corners of
+    5–20 cm facets (ARC4, ARC6), 3 mm–1 cm facets (ARC1–ARC3, ARC5), and D1 with a collinear vertex at the chamfer
+    midpoint.
+  - It stays non-simple in every placement, start and winding. `e7c0ff54` only makes ARC1/ARC5 consistent: 3 outlines
+    become 1.
+  - Short facets from IFC/Revit export are likely the most common real form of the "take-up reach" limit.
+  - The wider regression found no model built from Revit or IFC with curved walls. On the two tessellated duck models
+    the PR leaves 0 invalid outlines, against 9 at the base.
 - **Holes.** They are not moved or tested against the stepped outline beyond the hole cases.
 - **Overlaps.** Whole-edge snapping overlaps are tracked in SAM-BIM/SAM#235.
 
@@ -474,6 +492,44 @@ Evidence: `documentation/evidence/snap-to-junctions-q4/regression/` (`SUMMARY.md
     fold behaviour, now visible because snapping applies.
 
 No algorithm change was made. Expanding the rule to reject or repair R1 would need the owner's approval.
+
+**Owner decision (2026-12-07, after round 1):**
+- R1 is to be diagnosed without changing product code (reviewer session).
+- R2 is accepted as a documented limitation, provided it is pre-existing, not worse and leaves SAM's capabilities
+  intact. It is tracked separately.
+- The Tas validation starts now, and the outstanding benchmarks are to be completed.
+- Scope freeze: no change to `Snap`, tolerances, edge removal or public APIs.
+
+**R2 pre-existence (record SAM-BIM/SAM#237; evidence `regression/r2/`).** The fixture was run without one or all of the
+three walls the base oscillates between.
+- **Pre-existing.** Wherever the base's dropped set settles, the base produces:
+  - the same zero-width spike on the 97.28 m² wall;
+  - the same drop of a 1.8012 m² wall;
+  - the same snap otherwise (base vs fix differ only by zero-length edges and the one `be843c6b` wall).
+- **New, for the owner's decision.** On the full fixture the dropped set now settles, from `012ff88a`. The result:
+  - both small walls dropped (`8efbe3f3` and `ea0a205b`, two of the three oscillating walls);
+  - instead of the base's `SNP003` Error and unsnapped return.
+- **Capability.** `SnapToJunctions` is called only by `Create.PanelsBySolid(s)` in SAM. SAM_OCCT, SAM_Solver and SAM_Tas
+  do not call it, and the full `SAM.Tests` suite passes. No capability is removed.
+
+**Round 2: outstanding benchmarks** (`regression/SUMMARY.md`, "Round 2").
+- **`sam-models`.** The Revit-home attribution collection was found in the workspace review folder
+  `.review-occt-integration19-20261022/sam-models/` (machine-local, not in a repository). Its damaged `02`/`03` were
+  replaced by their staged reconstructions.
+  - 4 of 18 outputs are identical.
+  - The rest differ only by zero-length edges removed, and by one 0.447 m² panel the base wrongly drops, now kept as a
+    simple outline.
+- **The other 45 local `.sam` models** (35 with panels): 82 of 90 outputs identical. The 4 inputs that differ only
+  improve:
+  - not simple goes to 0;
+  - on the curved, tessellated `duck-AM` (2,930 panels), 13 panels change locally and invalid outlines go 9 → 0;
+  - `duck2` (4,287 panels) is identical.
+- **No real model with curved walls exists locally.** The reviewer's synthetic tessellated arcs stay the targeted
+  coverage (see "Known limitations").
+- **Not run:** the native solid route for other `.3dm` models. The only driver, `pipe.exe`, is specific to Softhouse.
+- **Over both rounds:** 82 inputs with panels, each in two orders. Every difference from the base is one of: a
+  zero-length edge removed, a self-crossing outline made simple, a wrongly dropped panel kept, a runaway fixed, R1 or
+  R2.
 
 ## Decisions and assumptions
 
