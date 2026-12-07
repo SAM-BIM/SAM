@@ -26,6 +26,8 @@ namespace SAM.Analytical
         /// The farthest target ahead (an extension) wins. A wall that passes a ceiling at a T-junction carries on
         /// to the roof above it, which is what closes an attic. When nothing lies ahead, the nearest target behind
         /// wins (a trim back to the neighbour's mid-plane, e.g. a wall running past a corner).
+        /// Where a moved edge meets a nearly parallel neighbour that moves less, their corner can run past the far end of the
+        /// moved edge; such a corner becomes a step from the moved edge back to the original vertex.
         /// </para>
         /// <para>
         /// A panel whose edges snap together (it lies within the thickness of the elements it meets) is dropped, and a
@@ -370,6 +372,11 @@ namespace SAM.Analytical
                 snapped.Add(linePoints[j].GetMoved(lineDirections[j] * s));
             }
 
+            // Nearly parallel neighbours of which only one moves meet far away (the move over the sine of the angle between
+            // them). A corner that runs past the far end of its moved edge turns that edge backwards, so the outline
+            // overshoots or crosses itself. Such a corner becomes a step back to its own vertex.
+            snapped = StepRunawayCorners(points, linePoints, lineDirections, snapped, tolerance_Distance);
+
             // Two moved lines can meet within the distance tolerance of the previous corner, a step shorter than the tolerance
             // that may even point backwards (rounding where three junction lines meet at one point). Such neighbours are one
             // point: the first of each run is kept. An edge longer than the tolerance is kept, however short.
@@ -395,6 +402,64 @@ namespace SAM.Analytical
             }
 
             return polygon2D;
+        }
+
+        /// <summary>
+        /// The snapped outline <paramref name="corners"/> (corner k where moved lines k-1 and k meet) with each runaway corner
+        /// replaced by a step: the projection of its own vertex onto moved line k-1, then onto moved line k. An edge whose
+        /// snapped corners run backwards along it by more than <paramref name="tolerance_Distance"/> has a runaway corner, the
+        /// one of the two that moved farther from its vertex. It is stepped only when the edge runs backwards by more than the
+        /// step that replaces the corner. A shorter backtrack (rounding where three junction lines nearly meet, or a short edge
+        /// taken up by its neighbour's move) is a smaller distortion than the step and is left as it is. Decided once, on the
+        /// closed outline, so the result does not depend on which vertex the outline starts at.
+        /// </summary>
+        private static List<Point2D> StepRunawayCorners(List<Point2D> points, Point2D[] linePoints, Vector2D[] lineDirections, List<Point2D> corners, double tolerance_Distance)
+        {
+            int count = corners.Count;
+            Point2D[][] steps = new Point2D[count][];
+            for (int e = 0; e < count; e++)
+            {
+                int f = (e + 1) % count;
+                double along = (corners[f].X - corners[e].X) * lineDirections[e].X + (corners[f].Y - corners[e].Y) * lineDirections[e].Y;
+                if (!(along < -tolerance_Distance))
+                {
+                    continue;
+                }
+
+                int r = corners[e].Distance(points[e]) >= corners[f].Distance(points[f]) ? e : f;
+                int q = (r - 1 + count) % count;
+                Point2D end = FootOnLine(points[r], linePoints[q], lineDirections[q]);
+                Point2D start = FootOnLine(points[r], linePoints[r], lineDirections[r]);
+                if (-along > end.Distance(start))
+                {
+                    steps[r] = new[] { end, start };
+                }
+            }
+
+            List<Point2D> result = new List<Point2D>();
+            for (int k = 0; k < count; k++)
+            {
+                if (steps[k] == null)
+                {
+                    result.Add(corners[k]);
+                }
+                else
+                {
+                    result.AddRange(steps[k]);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// The foot of <paramref name="point2D"/> on the line through <paramref name="linePoint"/> along the unit
+        /// <paramref name="lineDirection"/>.
+        /// </summary>
+        private static Point2D FootOnLine(Point2D point2D, Point2D linePoint, Vector2D lineDirection)
+        {
+            double along = (point2D.X - linePoint.X) * lineDirection.X + (point2D.Y - linePoint.Y) * lineDirection.Y;
+            return linePoint.GetMoved(lineDirection * along);
         }
 
         /// <summary>

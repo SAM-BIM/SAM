@@ -221,8 +221,8 @@ namespace SAM.Tests
         {
             // The skew line passes 10 mm above the corner: the snapped outline crosses itself. Not a rounding step, so it is
             // not repaired (the 10 mm step stays). Whether it is kept is decided by its signed area, the same for every start
-            // vertex and winding. A crossing alone does not drop a panel (unchanged): rejecting it would also drop Softhouse
-            // floor #87, whose crossing comes from a separate near-parallel overshoot.
+            // vertex and winding. A crossing alone does not drop a panel (unchanged). The 10 mm backtrack is shorter than the
+            // 50 mm step that would replace its corner, so the near-parallel step (SnapToJunctionsNearParallelTests) leaves it.
             List<string> outcomes = new List<string>();
             foreach ((int Start, bool Reversed) variant in Variants())
             {
