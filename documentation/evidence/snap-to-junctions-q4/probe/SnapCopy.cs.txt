@@ -229,6 +229,7 @@ static partial class Program
             }
         }
 
+        if (Variant == "fp" || Variant == "fpn" || Variant == "pc") snapped = NewStep(points, lp, ld, corners.ToList(), tol, self.Name); else
         for (int k = 0; k < count; k++)
         {
             int j = (k - 1 + count) % count;

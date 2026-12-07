@@ -1,0 +1,63 @@
+# Candidate rules for findings 1 and 2, on the probe's copy of Snap (probe/NewRule.cs.txt), saved Softhouse F/R extractions
+# fp  = fixed point of the be843c6b edge rule + exact tie steps both + take-up (the rule implemented in cafe6655)
+# fpn = fp without the take-up
+# pc  = per-corner: corner k steps when it lies past the far vertex's foot on either of its lines by more than its step
+# revs = the be843c6b rule (equals the committed be843c6b snapdump on name..bounds)
+
+== fp vs be843c6b (columns name..bounds)
+F: identical
+R: identical
+== fpn vs be843c6b (columns name..bounds)
+F: identical
+R: identical
+== pc vs be843c6b (columns name..bounds)
+F: differs
+325c325
+< #5	89120f61-a73d-46e4-9975-73b713e2c404	Floor	2.083147	v5	h0	-0.902393,-2.886962,3.475000	4.916255,-2.526679,3.475000
+---
+> #5	89120f61-a73d-46e4-9975-73b713e2c404	Floor	2.092103	v6	h0	-0.902393,-2.886958,3.475000	4.916255,-2.526679,3.475000
+R: differs
+333c333
+< #59	caa1a654-e70a-41b8-a1ff-a9fd87bbc384	Floor	14.967100	v13	h0	-6.640051,3.178939,3.475000	-3.381060,8.522860,3.475000
+---
+> #59	caa1a654-e70a-41b8-a1ff-a9fd87bbc384	Floor	14.976577	v14	h0	-6.640051,3.178939,3.475000	-3.381060,8.522860,3.475000
+356c356
+< #85	309c50bc-7768-4daa-ab1f-695c70cebbe0	Floor	13.421655	v8	h0	-0.902392,3.862617,3.475000	2.422616,8.522860,3.475000
+---
+> #85	309c50bc-7768-4daa-ab1f-695c70cebbe0	Floor	13.437045	v10	h0	-0.902392,3.862617,3.475000	2.422616,8.522860,3.475000
+
+== fp decisions (F then R)
+#5 fp round 1 edge 2: reversed -4.33514E-06 not longer than step 0.0499999 at 3: kept
+#5 CROSS edges 1-2 and 3-4: sides -4.335E-06 0.3603 / 5.74 -5.993E-07
+#59 fp round 1 edge 9: reversed -0.748492 -> step at vertex 10 (0.175)
+#59 vertex 10: step 0.175
+#87 fp round 1 edge 8: reversed -2.15544 -> step at vertex 8 (0.199818)
+#87 vertex 8: step 0.199818
+#133 fp round 1 edge 4: reversed -0.0407425 not longer than step 0.05 at 4: kept
+#135 fp round 1 edge 4: reversed -0.0227967 not longer than step 0.0499999 at 4: kept
+#136 fp round 1 edge 4: reversed -0.0135417 not longer than step 0.0500003 at 4: kept
+#59 fp round 1 edge 5: reversed -4.52688E-06 not longer than step 0.0500003 at 6: kept
+#59 fp round 1 edge 6: reversed -0.748584 -> step at vertex 7 (0.175)
+#59 fp round 2 edge 5: reversed -4.52688E-06 not longer than step 0.0500003 at 6: kept
+#59 vertex 7: step 0.175
+#59 CROSS edges 4-5 and 6-7: sides -4.527E-06 1.325 / 0.4164 -5.92E-07
+#87 fp round 1 edge 0: reversed -2.15544 -> step at vertex 0 (0.199818)
+#87 vertex 0: step 0.199818
+#133 fp round 1 edge 3: reversed -0.0407428 not longer than step 0.0499997 at 3: kept
+#135 fp round 1 edge 3: reversed -0.0227962 not longer than step 0.0500002 at 3: kept
+#136 fp round 1 edge 2: reversed -0.0135412 not longer than step 0.0500003 at 2: kept
+== pc decisions (F then R)
+#5 pc vertex 3: over 0.225005 > step 0.0499999
+#5 vertex 3: step 0.0499999
+#59 pc vertex 10: over 1.13086 > step 0.175
+#59 vertex 10: step 0.175
+#87 pc vertex 8: over 2.15065 > step 0.199818
+#87 vertex 8: step 0.199818
+#59 pc vertex 6: over 0.0500044 > step 0.0500003
+#59 pc vertex 7: over 1.13095 > step 0.175
+#59 vertex 6: step 0.0500003
+#59 vertex 7: step 0.175
+#85 pc vertex 2: over 0.0500002 > step 0.05
+#85 vertex 2: step 0.05
+#87 pc vertex 0: over 2.15065 > step 0.199818
+#87 vertex 0: step 0.199818

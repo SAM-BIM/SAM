@@ -1,0 +1,16 @@
+# Fail-first: SnapToJunctionsRunawayCornerTests (added in cafe6655) run on the be843c6b implementation
+# (worktree at 7b305412 + the new test file only; Release; APPDATA redirected). Each test runs 3 placements x every start x 2 windings.
+
+[xUnit.net 00:00:00.48]     SAM.Tests.SnapToJunctionsRunawayCornerTests.SnapToJunctions_DoubleRunaway_StepsBothCorners [FAIL]
+[xUnit.net 00:00:00.49]     SAM.Tests.SnapToJunctionsRunawayCornerTests.SnapToJunctions_AsymmetricChamfer_ArmsMeetAsForTheTie [FAIL]
+[xUnit.net 00:00:00.55]     SAM.Tests.SnapToJunctionsRunawayCornerTests.SnapToJunctions_SymmetricChamferTie_ArmsMeetForEveryStartAndWinding [FAIL]
+36 of 36 variants fail:
+placement 0 start 0: outline (0.000000,-0.000000) (25.000750,0.000000) (20.001500,-0.049993) (20.000000,0.100000) (25.000000,0.100000) (25.000000,5.000000) (0.000000,5.000000)
+placement 0 start 0 reversed: outline (0.000000,5.000000) (25.000000,5.000000) (25.000000,0.100000) (20.000000,0.100000) (20.001500,-0.049993) (25.000750,0.000000) (0.000000,0.000000)
+42 of 42 variants fail:
+placement 0 start 0: outline (0.000000,0.000000) (4.000000,0.000000) (4.000000,2.250000) (2.060000,2.250000) (2.060000,2.000000) (2.250000,1.841667) (2.250000,4.000000) (0.000000,4.000000)
+placement 0 start 0 reversed: outline (0.000000,4.000000) (2.250000,4.000000) (2.250000,1.841667) (2.060000,2.000000) (2.060000,2.250000) (4.000000,2.250000) (4.000000,0.000000) (0.000000,0.000000)
+42 of 42 variants fail:
+placement 0 start 0: outline (0.000000,0.000000) (4.000000,0.000000) (4.000000,2.250000) (2.050000,2.250000) (2.050000,2.000000) (2.250000,1.800000) (2.250000,4.000000) (0.000000,4.000000)
+placement 0 start 0 reversed: outline (0.000000,4.000000) (2.250000,4.000000) (2.250000,2.050000) (2.000000,2.050000) (1.800000,2.250000) (4.000000,2.250000) (4.000000,0.000000) (0.000000,0.000000)
+Failed!  - Failed:     3, Passed:     3, Skipped:     0, Total:     6, Duration: 110 ms - SAM.Tests.dll (net8.0)

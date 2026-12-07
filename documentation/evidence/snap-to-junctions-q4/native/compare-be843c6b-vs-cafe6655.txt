@@ -1,0 +1,72 @@
+# Native partitions, cafe6655 vs be843c6b (scripts/compare.sh in 2026-12-07-snap-fixed-point; base-* = be843c6b runs)
+base A-F vs own control Q-F: DIFFERS
+6d5
+< 132.711 closed=True naked=0	Dining 5 A206|z3.55 | Kitchen 4 A105-6|z3.5
+9d7
+< 152.762 closed=True naked=0	Bed 5 1OG B204|z3.55 | Kitchen 3 B105-6|z3.5
+20,21d17
+< 207.295 closed=True naked=0	Circulation 4 A103|z0.05 | Dining 4 A107|z0.05 | Kitchen 4 A105-6|z0.05
+< 207.519 closed=True naked=0	Circulation 3 B103|z0.05 | Dining 3 B107|z0.05 | Kitchen 3 B105-6|z0.05
+26d21
+< 216.913 closed=True naked=0	Circulation 1 D103|z0.05 | Dining 1 D107|z0.05 | Kitchen 1 D105-6|z0.05
+28a24
+> 296.302 closed=True naked=0	Circulation 1 D103|z0.05 | Circulation 9 1OG D206|z3.55 | Dining 1 D107|z0.05 | Kitchen 1 D105-6|z0.05 | Kitchen 1 D105-6|z3.5
+33a30
+base B-F vs own control Q-F: IDENTICAL partition (58 cells)
+base A-R vs own control Q-R: DIFFERS
+6d5
+< 132.711 closed=True naked=0	Dining 5 A206|z3.55 | Kitchen 4 A105-6|z3.5
+9d7
+< 152.762 closed=True naked=0	Bed 5 1OG B204|z3.55 | Kitchen 3 B105-6|z3.5
+20,21d17
+< 207.295 closed=True naked=0	Circulation 4 A103|z0.05 | Dining 4 A107|z0.05 | Kitchen 4 A105-6|z0.05
+< 207.519 closed=True naked=0	Circulation 3 B103|z0.05 | Dining 3 B107|z0.05 | Kitchen 3 B105-6|z0.05
+26d21
+< 217.02 closed=True naked=0	Circulation 1 D103|z0.05 | Dining 1 D107|z0.05 | Kitchen 1 D105-6|z0.05
+28a24
+> 296.409 closed=True naked=0	Circulation 1 D103|z0.05 | Circulation 9 1OG D206|z3.55 | Dining 1 D107|z0.05 | Kitchen 1 D105-6|z0.05 | Kitchen 1 D105-6|z3.5
+33a30
+base B-R vs own control Q-R: IDENTICAL partition (58 cells)
+fix A-F vs own control Q-F: DIFFERS
+6d5
+< 132.711 closed=True naked=0	Dining 5 A206|z3.55 | Kitchen 4 A105-6|z3.5
+9d7
+< 152.762 closed=True naked=0	Bed 5 1OG B204|z3.55 | Kitchen 3 B105-6|z3.5
+20,21d17
+< 207.295 closed=True naked=0	Circulation 4 A103|z0.05 | Dining 4 A107|z0.05 | Kitchen 4 A105-6|z0.05
+< 207.519 closed=True naked=0	Circulation 3 B103|z0.05 | Dining 3 B107|z0.05 | Kitchen 3 B105-6|z0.05
+26d21
+< 216.913 closed=True naked=0	Circulation 1 D103|z0.05 | Dining 1 D107|z0.05 | Kitchen 1 D105-6|z0.05
+28a24
+> 296.302 closed=True naked=0	Circulation 1 D103|z0.05 | Circulation 9 1OG D206|z3.55 | Dining 1 D107|z0.05 | Kitchen 1 D105-6|z0.05 | Kitchen 1 D105-6|z3.5
+33a30
+fix B-F vs own control Q-F: IDENTICAL partition (58 cells)
+fix A-R vs own control Q-R: DIFFERS
+6d5
+< 132.711 closed=True naked=0	Dining 5 A206|z3.55 | Kitchen 4 A105-6|z3.5
+9d7
+< 152.762 closed=True naked=0	Bed 5 1OG B204|z3.55 | Kitchen 3 B105-6|z3.5
+20,21d17
+< 207.295 closed=True naked=0	Circulation 4 A103|z0.05 | Dining 4 A107|z0.05 | Kitchen 4 A105-6|z0.05
+< 207.519 closed=True naked=0	Circulation 3 B103|z0.05 | Dining 3 B107|z0.05 | Kitchen 3 B105-6|z0.05
+26d21
+< 217.02 closed=True naked=0	Circulation 1 D103|z0.05 | Dining 1 D107|z0.05 | Kitchen 1 D105-6|z0.05
+28a24
+> 296.409 closed=True naked=0	Circulation 1 D103|z0.05 | Circulation 9 1OG D206|z3.55 | Dining 1 D107|z0.05 | Kitchen 1 D105-6|z0.05 | Kitchen 1 D105-6|z3.5
+33a30
+fix B-R vs own control Q-R: IDENTICAL partition (58 cells)
+controls Q-F base vs fix: IDENTICAL
+controls Q-R base vs fix: IDENTICAL
+Q-F: partition be843c6b vs cafe6655 IDENTICAL (58 cells)
+  gates scored 70  G1 47/47  G2 48/48  G3a 18/18
+Q-R: partition be843c6b vs cafe6655 IDENTICAL (58 cells)
+  gates scored 70  G1 47/47  G2 48/48  G3a 18/18
+A-F: partition be843c6b vs cafe6655 IDENTICAL (55 cells)
+  gates scored 70  G1 47/47  G2 48/48  G3a 18/18
+A-R: partition be843c6b vs cafe6655 IDENTICAL (55 cells)
+  gates scored 70  G1 47/47  G2 48/48  G3a 18/18
+B-F: partition be843c6b vs cafe6655 IDENTICAL (58 cells)
+  gates scored 70  G1 47/47  G2 48/48  G3a 18/18
+B-R: partition be843c6b vs cafe6655 IDENTICAL (58 cells)
+  gates scored 70  G1 47/47  G2 48/48  G3a 18/18
+stairs.txt: identical apart from panel Guids in all six runs

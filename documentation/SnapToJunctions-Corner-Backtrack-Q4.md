@@ -1,13 +1,16 @@
 # SnapToJunctions corner backtrack (Softhouse C109/C203) — Q4 (2026-12-07)
 
 Status: **draft PR SAM-BIM/SAM#234** (branch `fix/snap-to-junctions-orientation-q4` into `sow/2026-Q4`, from `f8f8eb64`).
-It contains two fixes, each separately tested:
+It contains three code changes, each separately tested:
 - **`012ff88a`**: corner backtrack.
 - **`be843c6b`**: near-parallel step for floors `#87`/`#59`, owner-approved 2026-12-07 (section "Near-parallel step" below).
+- **`cafe6655`**: second-review correction of the step: fixed point, exact ties and take-up (section "Second review"
+  below). **This is the tested content.** Softhouse output is byte-identical to `be843c6b`.
 
-Later commits change documentation and evidence only. Hosted CI at `2f389fc7` passed (build, SPDX, test 4049/4049).
-The owner approved the push and the draft PR on 2026-12-07. The PR stays draft: no merge or deployment until the
-remaining evidence has been independently reviewed (section "Owner conditions").
+Other commits change documentation and evidence only. Hosted CI passed at `2f389fc7` and `7b305412`. The final head
+and its checks are given in the PR description. The owner approved the push and the draft PR on 2026-12-07. The PR
+stays draft: no merge or deployment until the revised implementation and evidence have had a second independent review
+(section "Owner conditions").
 Investigation and bounded task: SAM-BIM parent `.issue233/softhouse-c109-c203-20261206/REVIEW.md` (machine-local).
 
 ## Problem
@@ -75,14 +78,16 @@ Harness as for SAM#231 revalidation: control Q rebuilt from `solids_panels_392.3
 order. A adds three stair openings, B adds openings plus Air. All 12 runs load the intended `SAM.*` build first and native
 `438089F8`, with 0 `FALLBACK`.
 
-| Run | Base spaces (G1/G2/G3a) | Fix spaces (G1/G2/G3a) |
+Partition cells (rows of `partition.tsv`), with model spaces (`stairs.txt`) in brackets: the model has one space more.
+
+| Run | Base `f8f8eb64`: cells (spaces), G1/G2/G3a | Fix `012ff88a`: cells (spaces), G1/G2/G3a |
 | --- | --- | --- |
-| Q-F | 58 cells, 47/47, 48/48, 18/18 | identical partition |
-| A-F | 56, same gates | 56, same |
-| B-F | 59, 47/47, 48/48, 18/18 | 59, same |
-| Q-R | 57 cells, **45/47, 46/48**, 18/18 | 58 cells, **47/47, 48/48**, 18/18 |
-| A-R | 55, 45/47, 46/48 | 56, 47/47, 48/48 |
-| B-R | 58, 45/47, 46/48 | **59**, 47/47, 48/48 |
+| Q-F | 58 (59), 47/47, 48/48, 18/18 | 58 (59), identical partition, same gates |
+| A-F | 55 (56), same gates | 55 (56), same |
+| B-F | 58 (59), 47/47, 48/48, 18/18 | 58 (59), same |
+| Q-R | 57 (58), **45/47, 46/48**, 18/18 | 58 (59), **47/47, 48/48**, 18/18 |
+| A-R | 54 (55), 45/47, 46/48 | 55 (56), 47/47, 48/48 |
+| B-R | 57 (58), 45/47, 46/48 | **58 (59)**, 47/47, 48/48 |
 
 - **C109 / C203, reverse (Q-R and B-R):** base has one closed 109.453 m3 cell. Fix has Carpark 2 C109 = 68.623 m3 and
   Bed 4 C203 = 40.831 m3, both closed with 0 naked edges: exactly the stored-order cells. They share one `FloorInternal`
@@ -125,7 +130,9 @@ before `MergeCoincident`:
 - The step is applied only when the backwards run is longer than the step. A shorter backtrack is the smaller
   distortion and is left as before. That covers rounding where three junction lines nearly meet (`#5` F 4.3 µm,
   `#59` R 4.5 µm), short edges taken up by a neighbour's 50 mm move (`#133`/`#135`/`#136`, 13–41 mm) and the 10 mm test.
-- It is decided once, on the closed outline, so it does not depend on the start vertex or the winding.
+- In `be843c6b` it was decided once, on the closed outline. That left two defects found by the first independent
+  review: a reversed edge after a single step (probe A) and winding dependence at an exact tie (probe C). Both are
+  corrected in `cafe6655` (section "Second review").
 
 Unchanged: target selection, the parallel limit, tolerances, settlement, holes, diagnostics, public API. The public
 summary gains one sentence. Rejected rules, measured on the same probe: a corner passing its projected far vertex
@@ -136,7 +143,7 @@ longer than the tolerance alone (6 panels in F and 5 in R); the same with a corn
 **Tests (`SAM/SAM.Tests/SnapToJunctionsNearParallelTests.cs`, new).** A miniature of `#87`: the west boundary is S-M (slope
 0.0065) and M-N (slope 0.047). A skew wall covers y 3.8..5 only. All 5 start vertices are run in both windings.
 - A 0.2 m move: kept with 6 vertices, the step at M, the exact area, no crossing and no collapse. **Fail-first on
-  `012ff88a`: fails in 10/10 variants** (5 vertices, crossing).
+  `012ff88a`: fails in 10/10 variants** ("5 vertices instead of 6"; the check stops at the first failure).
 - A 0.05 m move: the corner stays on its edge (a legitimate miter) and is unchanged. It passes before and after.
 - The existing 10 mm test only has its comment updated.
 
@@ -151,31 +158,37 @@ longer than the tolerance alone (6 panels in F and 5 in R); the same with a corn
 | Native Q/A/B, F and R (`438089F8`, 0 `FALLBACK`, all six fix runs load the `be843c6b` build) | gates 47/47, 48/48, 18/18 in all six; **all six room partitions identical to `012ff88a`** (cells, closure, volume, naked); C109/C203 separation kept |
 | Stair Air | complete and identical (5.9072, 5.7423, 5.7141 m2) |
 
-**Why "backwards run longer than the step" (geometric justification).** The two edges are near-parallel lines j and k at
-angle θ. Line k moves by d_k onto its target, and line j moves by d_j (d_j = 0 for `#87` and `#59`).
-- Their miter corner slides about (d_k − d_j)/tan θ along line k. When that exceeds the edge length L, the corner is past
-  the far end of the edge. The snapped edge then has negative length: it runs backwards by r = (d_k − d_j)/tan θ − L.
-  This is `-along` in the code.
-- There are two outlines to choose from:
-  - **Keep the miter.** The outline folds back over itself by r, and can cross a neighbouring edge (`#87`) or leave a
-    spike (`#59`).
-  - **Step at the vertex.** The moved line j ends at the vertex's foot on it, and the moved line k starts at the vertex's
-    foot on it. The inserted segment has length h, the distance between the two moved lines at the vertex
-    (≈ |d_k − d_j|).
-- Each outline departs from the target lines by one length: the miter by r, the step by h. The rule keeps the smaller
-  departure: it steps if and only if r > h.
+**Why "backwards run longer than the step": a geometric heuristic.** This is a heuristic for choosing the smaller
+distortion, not a derivation. Take the edge's line k and its neighbour's line j at angle θ, with moves d_k and d_j
+(d_j = 0 for `#87` and `#59`).
+- **The slide.** The miter corner of the moved lines slides along line k by |d_j/sin θ − d_k/tan θ|. That is about
+  |d_k − d_j|/tan θ for small θ; the two differ by d_j·tan(θ/2). When the slide exceeds the edge length L, the corner is
+  past the far end of the edge, and the snapped edge runs backwards.
+- **What the code measures.** It measures the backwards run r directly, as `-along` between the edge's two ends as the
+  outline currently has them. r equals slide − L only when the edge's other end does not slide along it. Probe A is a
+  case where it does.
+- **The step.** The step joins the vertex's feet on the two moved lines. Its length is
+  h = √(d_j² + d_k² − 2·d_j·d_k·cos θ), about |d_k − d_j| for small θ. It equals d_k when d_j = 0. In general neither foot
+  is the original vertex.
+- **The two choices.** Keeping the miter leaves a fold: the outline lies on the target lines but an edge has negative
+  length r, so the outline doubles back and can cross a neighbouring edge (`#87`) or leave a spike (`#59`). Stepping
+  leaves a segment of length h that is on neither target line. The rule steps when r > h, so the length that is wrong
+  is the smaller one.
 
 Consequences:
-- **No new tolerance.** r and h both come from the snapping itself and scale with the move. The comparison has no
-  threshold, and `tolerance_Distance` still only decides whether an edge runs backwards at all, as before.
-- **Degenerate miters always step.** As θ → 0, r grows like d/θ while h stays about d. For `#87`, d = 0.1998, θ = 2.34°
-  and L = 2.747, so r = 2.155 against h = 0.1998. For `#59`, r = 0.75 against h = 0.175.
+- **No new tolerance.** r and h both come from the snapping and scale with the move. `tolerance_Distance` decides only
+  whether an edge counts as running backwards. That test was new in `be843c6b`.
+- **No angle condition.** The rule applies at any corner whose backtrack is longer than its step, not only at nearly
+  parallel ones. Probe C steps at 45°. A restriction by angle would need a threshold, which the owner excluded.
+- **Degenerate miters step.** As θ → 0, r grows like d/θ while h stays about d. For `#87`, d = 0.1998, θ = 2.34° and
+  L = 2.747, so r = 2.155 against h = 0.1998. For `#59`, r = 0.75 against h = 0.175.
 - **Short backtracks are kept.** These are rounding where three lines nearly meet (r of µm) and short edges taken up by a
-  neighbour's 50 mm move (r = 13–41 mm < h = 50 mm). Their outcomes stay as before, confirmed by the per-panel snapdump
+  neighbour's 50 mm move (r = 13–41 mm < h = 50 mm). Their outcomes are unchanged, confirmed by the per-panel snapdump
   diff.
-- **The step is bounded.** The outline keeps the original vertex and departs from the target lines by at most h.
-- **Order-independent.** The runaway corner is the one that moved farther from its own vertex, decided per edge on the
-  closed outline, so the result does not depend on the start vertex or the winding.
+- **The step is local.** It replaces one corner by two points within h of each other, at the vertex's feet on the two
+  moved lines.
+- **Order.** Since `cafe6655` the test is repeated to a fixed point, and ties step both corners, so the result does not
+  depend on the start vertex, the winding or the order of the edges (section "Second review").
 
 **Native effect: every removed panel accounted for** (`documentation/evidence/snap-to-junctions-q4/native/paneldiff-*`,
 probe mode `modeldiff`, `012ff88a` → `be843c6b`):
@@ -237,9 +250,14 @@ NTS on the region each outline covers; a self-crossing outline is made valid wit
   unchanged (above), and no room changes.
 - **Not addressed in this PR.** The owner ruled out edge splitting and additional tolerances. The unmoved 0–0.03 m gap to
   wall `#262` is as before.
+- **Owner acceptance (2026-12-07), conditional.** The overlap is accepted as a separate limitation of whole-edge
+  snapping, on three conditions: the final correction does not increase it, it does not compromise room topology, and
+  the targeted Tas validation establishes its thermal impact. At `cafe6655` it is unchanged (0.214488 m2,
+  `managed/overlap-87-cafe6655.txt`), and partitions are unchanged. Tas check T8 is prepared. Wall-face extent-aware
+  edge splitting is tracked separately in SAM-BIM/SAM#235 and is not implemented here.
 
-**Pre-existing F/R limitations, recorded and not fixed in this PR.** Each is identical in `012ff88a` and `be843c6b`. The
-first two are also present in `f8f8eb64` (2026-12-06 compare).
+**Pre-existing F/R limitations, recorded and not fixed in this PR.** Each is identical in `012ff88a`, `be843c6b` and
+`cafe6655`. The first two are also present in `f8f8eb64` (2026-12-06 compare).
 - House-D ground cell: 216.913 m3 (F) vs 217.02 m3 (R). Its stair slab differs to match: 23.6313 / 23.6623 m2 in Q,
   17.9172 / 17.9482 in B.
 - Toilet 1 D102: 9.6 m3 (F) vs 9.493 m3 (R).
@@ -247,11 +265,101 @@ first two are also present in `f8f8eb64` (2026-12-06 compare).
 - Native panel counts differ between orders (for example Q 344 F vs 347 R) through a different split of the same areas.
 
 Reproduce:
-- Committed evidence: `documentation/evidence/snap-to-junctions-q4/`. Its README has the commands, the run and file
-  index, and `provenance.sha256` (inputs, pinned native and adapter, driver, the three SAM builds).
-- Machine-local roots: `SAM_daily/2026-10-25-Softthouse/handover/evidence/2026-12-07-snap-near-parallel/` (with
-  `runs/base-*` copied from `2026-12-06-snap-corner-backtrack`) and SAM-BIM parent
-  `.issue233/softhouse-c109-c203-20261206/snap87/`.
+- Committed evidence: `documentation/evidence/snap-to-junctions-q4/`. Its README has the commands and the run and file
+  index. `provenance.sha256` covers inputs, the pinned native and adapter, the driver and the four SAM builds.
+  `provenance-builds.txt` gives each build's commit and working-tree state.
+- Machine-local roots, under `SAM_daily/2026-10-25-Softthouse/handover/evidence/`:
+  - `2026-12-07-snap-near-parallel/`, with `runs/base-*` copied from `2026-12-06-snap-corner-backtrack`;
+  - `2026-12-07-snap-fixed-point/`, with `runs/base-*` copied from the `be843c6b` runs.
+- Probe: SAM-BIM parent `.issue233/softhouse-c109-c203-20261206/snap87/`.
+
+## Second review: fixed point, ties and take-up (tested content `cafe6655`)
+
+The first independent review of `7b305412` found no blocker for Softhouse. It did find two defects in the general claims
+of `be843c6b`. The owner required both to be fixed in this PR (2026-12-07), not accepted as limitations.
+- **Finding 1, single pass.** The step was decided once, on the unstepped corners. Probe A is a moved edge between two
+  unmoved neighbours 0.57° off it. Only its far corner was stepped, and the stepped outline then crossed itself. Before
+  the step it had been a spike without a crossing.
+- **Finding 2, ties.** The runaway corner was chosen with `>=` on the two corner distances. On an exact tie, forward and
+  reversed winding stepped different vertices. Probe C is a symmetric 45° chamfer at a re-entrant corner.
+
+**Investigated first: a per-corner rule** (`managed/candidate-rules.txt`, variant `pc`). It decides each corner on its
+own: corner k steps when it lies past the far vertex's foot on either of its lines by more than its step. It handles
+probes A and C, but was rejected for two reasons:
+- **It changes Softhouse.** In R it newly steps `#5` (overshoot 0.225 against a 0.05 step), `#59` vertex 6 (0.0500044
+  against 0.0500003) and `#85` vertex 2 (0.0500002 against 0.05). Two of these are decided by margins of 4 nm and
+  0.2 µm, at corners where three junction lines nearly meet.
+- **It can act where no edge runs backwards.** It steps a corner whose edge stays forward because the far corner slid
+  further. And it misses an edge whose two corners slide towards each other, each by less than the edge but together by
+  more: such an edge can be left running backwards by up to L + h_e + h_f.
+
+**Implemented: the edge rule repeated to a fixed point** (private `StepRunawayCorners`). Each round tests every edge as
+the previous round left the outline:
+- **Ends of an edge.** Its start is the corner, or the step's second foot where that corner is stepped. Its end is the
+  next corner, or that corner's first foot.
+- **Runaway corner.** For an edge running backwards by more than `tolerance_Distance`, it is the not-yet-stepped corner
+  that moved farther from its vertex. On an exact tie both corners are. A runaway corner steps only when the backtrack
+  is longer than its step (the heuristic above).
+- **Termination.** Corners are only added, never removed, so the rounds stop after at most as many rounds as corners.
+  An edge with both corners stepped runs from its start vertex's foot to its end vertex's foot on its own line, so its
+  length is the original edge length and it cannot run backwards.
+- **Order independence.** A round reads only the previous round's state, so the order in which edges are visited does
+  not matter. Rotating the start vertex only renumbers the edges. Under reversal the two corners of an edge swap roles,
+  and the rule treats them symmetrically: the farther corner, or both on a tie.
+- **Round 1** is exactly the `be843c6b` rule, except at ties.
+
+**Take-up.** In probe C, stepping either or both chamfer corners still leaves the two moved arms crossing at
+(2.25, 2.25). So "step both" alone does not give a valid polygon. After the fixed point, an edge with a stepped corner
+is examined further:
+- **Trigger.** The moved edges on either side of it (as the stepped outline has them) properly cross each other.
+- **Action.** The edge and its steps form a loop that runs backwards. The edge is taken up instead: the two moved edges
+  meet at their crossing, the same miter as an ordinary corner.
+- **Limit.** A take-up is skipped where another one lies within two edges, because each would change the other's moved
+  edges.
+- **What it adds.** The take-up uses only intersections of the moved lines. It adds no tolerance, splits no edge and
+  rejects no panel.
+- **Effect.** It makes the asymmetric chamfer (no tie) give the same outline as the tie.
+
+**Tests (`SAM/SAM.Tests/SnapToJunctionsRunawayCornerTests.cs`, new).** Each case runs for every start vertex, both
+windings and three placements: as given; rotated 37° and moved; mirrored, then rotated 120° and moved. That is 30–42
+variants per case. Each variant checks:
+- the exact outline (the same closed vertex sequence, every vertex within 1e-6 m);
+- the hole unchanged and inside the outline;
+- no two non-neighbouring edges of any loop within the distance tolerance (no crossing or touching);
+- no edge shorter than the tolerance;
+- a valid face, and no collapse reported.
+
+| Case | Outcome | Fail-first on `be843c6b` |
+| --- | --- | --- |
+| Double runaway (probe A) | both corners stepped, 8 vertices | fails 36/36 (crossing outline) |
+| Inward trim (probe B, `r = e` branch) | step at M | passes |
+| Hole 0.1 m beside the step | outline as probe B, hole kept and clear | passes |
+| Both lines moved at the runaway corner | step between M's feet on both moved lines | passes |
+| Symmetric chamfer tie (probe C) | arms meet at (2.25, 2.25) | fails 42/42 (F and R step different vertices; crossing) |
+| Asymmetric chamfer | same outline as the tie | fails 42/42 (crossing) |
+
+**Validation (local, 2026-12-07).**
+
+| Check | Result |
+| --- | --- |
+| Focused `~SnapToJunctions` and `~SnapGrid` (Release) at `cafe6655` | 51 / 51 (all existing tests unchanged) |
+| Full `SAM.Tests` (Release) at `cafe6655` | **4055 / 4055** (3 m 49 s) |
+| `SAM.sln` Release from the clean commit, isolated profile | 0 errors; `%APPDATA%\SAM` unchanged (newest 2026-11-23) |
+| Managed snapdump, saved F/R, `be843c6b` vs `cafe6655` | **byte-identical**: every panel, every outline vertex to 1e-9 m, the dropped set (13 in each order; F 384 → 371, R 383 → 370) and every diagnostic |
+| Probe-copy rule trace | the fixed point adds no corner after round 1, finds no tie and takes up no edge on Softhouse |
+| `#87`/`#75` overlap | 0.214488 m2, unchanged |
+| Native Q/A/B, F and R (`438089F8`, the `cafe6655` build loaded) | gates 47/47, 48/48, 18/18 in all six. Partitions (room sets, closure, volume, naked) identical to `be843c6b`, so C109/C203 stay separate in R |
+| Native panels, `be843c6b` vs `cafe6655` (`modeldiff`) | every panel has an identical twin in all six runs: 0 changed keys, the same per-type counts and areas, the same Air coupling (`stairs.txt` differs only in Guids) |
+
+So every Softhouse acceptance gate is met with no deviation from `be843c6b` to explain.
+
+**Known limitations of the rule** (general, not seen in Softhouse):
+- A backtrack shorter than its step is still left as a fold. That is the heuristic, as before. Probe C with 3 cm walls
+  is an example, as are the 13–41 mm Softhouse cases.
+- The take-up handles one edge between two crossing moved edges. Longer chains, or two candidates within two edges of
+  each other, are left as they are.
+- Holes are not moved or tested against the stepped outline beyond the hole case above, as before.
+- Whole-edge snapping overlaps (SAM-BIM/SAM#235).
 
 ## Decisions and assumptions
 
@@ -266,6 +374,12 @@ Reproduce:
 - Near-parallel step: chosen with the owner's constraints (no sliver suppression, no global tolerance change, other room
   outcomes preserved). The step-versus-backtrack comparison uses only lengths the snapping already produces. It adds no
   tolerance.
+- Second review (`cafe6655`):
+  - The per-corner rule was rejected because it changes Softhouse on nanometre margins.
+  - The fixed point was chosen because its round 1 is the `be843c6b` rule.
+  - The take-up was added because the owner accepted "step both" only if the polygon is valid, and in probe C it was
+    not. The take-up is the one addition beyond the reviewer's suggestions. It is flagged for the second review and for
+    the owner.
 - The repair is tolerance-scale only (1 µm). The first vertex of a run is kept, so a merged corner moves by less than the
   tolerance.
 - Grasshopper: no component, parameter or GUID change. Outputs of `CreatePanelsBySolids` / snapping change only where a
@@ -274,31 +388,52 @@ Reproduce:
 
 ## Owner conditions before final merge approval (2026-12-07)
 
-The owner approved the push and draft PR, and set these conditions. The PR stays draft; no merge or deployment until
-the evidence has been independently reviewed. No edge splitting, additional tolerances or unrelated corrections.
+The owner approved the push and draft PR, and set these conditions. The PR stays draft. There is no merge or deployment
+until the revised implementation and evidence have been independently reviewed. No edge splitting, additional
+tolerances or unrelated corrections.
 
 | # | Condition | Status |
 | --- | --- | --- |
 | 1 | House-D stair slab area and adjacency reconciliation, 23.6313 vs 17.9172 m2 | done: "Stair slab reconciliation" |
 | 2 | Account for all 6–7 fewer panels per native run | done: "every removed panel accounted for" (7 merges, area conserved) |
-| 3 | Exact `#87`/`#75` overlap, unsnapped and both builds | done: 0 / 0 / 0.214488 m2, **introduced by `be843c6b`**, no native effect |
-| 4 | Geometric justification of reversal length vs step length | done: "Why backwards run longer than the step" |
+| 3 | Exact `#87`/`#75` overlap, unsnapped and both builds | done: 0 / 0 / 0.214488 m2, **introduced by `be843c6b`**, unchanged at `cafe6655`, no native effect |
+| 4 | Justification of reversal length vs step length | done, now worded as a geometric heuristic with exact formulas |
 | 5 | F/R differences recorded as pre-existing limitations, not fixed | done: "Pre-existing F/R limitations" |
-| 6 | Reproducible, accessible evidence without binaries or large data | done: `documentation/evidence/snap-to-junctions-q4/` (text only, about 0.3 MB; hashes, commands, gates, reports, probe source) |
-| 7 | Hosted CI and independent review | CI passed at `2f389fc7`; rerun at the final head; independent review requested (see PR) |
-| 8 | Targeted Tas validation prepared | prepared, not run: `evidence/snap-to-junctions-q4/TAS-VALIDATION-PLAN.md` |
+| 6 | Reproducible, accessible evidence without binaries or large data | done: `documentation/evidence/snap-to-junctions-q4/` (text only, about 0.5 MB) |
+| 7 | Hosted CI and independent review | first review done (`review-pr234`); CI at the final head is in the PR description; second review requested |
+| 8 | Targeted Tas validation prepared | prepared, not run; revised after the second review |
+
+Second round (owner, 2026-12-07, after the first review):
+
+| Requirement | Status |
+| --- | --- |
+| Fix findings 1 and 2 in this PR | done in `cafe6655` (fixed point, ties step both, take-up) |
+| Fail-first tests for probes A and C before the change | done: `managed/failfirst-be843c6b-runaway.txt` |
+| Per-corner solution investigated first; termination and order independence shown for the iterative one | done: "Second review" |
+| Ties symmetric, the resulting polygon valid | done: stepping both was not valid for probe C, so the take-up makes the arms meet |
+| Private `Snap` only; no new tolerance, public API change, edge splitting or unrelated refactoring | kept |
+| Coverage: double runaway, ties, inward trim, hole, mirrored and rotated, every start and winding | done: `SnapToJunctionsRunawayCornerTests` |
+| Exact outline, self-intersection, hole and degenerate-edge checks | done, in every variant |
+| Gates: new and existing tests, full suite, Softhouse snapdump identical, dropped set and diagnostics, six native runs, 12 gates, partitions, adjacency, stair Air | all met; no deviation from `be843c6b` |
+| Reviewer's wording corrections | done: findings 3, 5, 6 and 7 |
+| Provenance: commit, clean tree, configuration, native, DLL hashes together | done: `provenance-builds.txt` (the `be843c6b` HEAD line was not kept; see there) |
+| Tas plan: C109/C203, house-D stair coupling, constructions, areas by adjacency and construction, overlap region, slab reconciliation | done: `TAS-VALIDATION-PLAN.md` T1–T10 |
+| Conditional acceptance of the overlap; separate issue for edge splitting | recorded; SAM-BIM/SAM#235 |
+| Second independent review, rerunning the original probes and looking for further pathological cases | requested (see PR) |
 
 ## Unresolved / separate
 
-- The `#87`/`#75` overlap of 0.214488 m2 is introduced by the step. It comes from whole-edge snapping, where an edge is
-  not split at the end of a target face. The solver absorbs it in Softhouse. Edge splitting is a separate design
-  decision, excluded from this PR by the owner.
+- The `#87`/`#75` overlap of 0.214488 m2, from whole-edge snapping. It is accepted conditionally, pending the Tas check
+  T8. Edge splitting is SAM-BIM/SAM#235.
 - Pre-existing F/R differences (house-D ground, D102, house-A Air split in B-R) remain, as recorded above.
-- Not done: the Tas validation run (plan prepared), the independent review result and any deployment.
+- General limitations of the step rule are listed under "Second review".
+- Not done: the second independent review, the Tas validation run (plan prepared, needs the owner's go-ahead) and any
+  deployment.
 
 ## Next step
 
-1. An independent review of the code and evidence at the final PR head.
+1. Second independent review of `cafe6655` and the evidence at the final PR head. It should rerun the original probes
+   and look for further pathological cases.
 2. The owner decides whether to run the prepared Tas validation.
 3. The owner reviews the findings and gives merge approval.
 
