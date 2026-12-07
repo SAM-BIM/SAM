@@ -11,7 +11,8 @@ text reports only. Models, builds and inputs are machine-local. `provenance.sha2
 | `f8f8eb64` | `sow/2026-Q4` base | before all fixes |
 | `012ff88a` | corner backtrack | first fix (C109/C203) |
 | `be843c6b` | near-parallel step | second fix (`#87`/`#59`) |
-| `cafe6655` | fixed point, ties, take-up | second-review correction of the step; **tested content**. Later branch commits change docs only |
+| `cafe6655` | fixed point, ties, take-up | second-review correction of the step |
+| `e7c0ff54` | near-tie | ties within the distance tolerance (second review finding 1); **tested content**. Later branch commits change docs only |
 
 Every native run uses:
 - the pinned native `SAM.Occt.Native.dll` `438089f8...`;
@@ -28,17 +29,18 @@ from the pinned one.
 | `native/<build>-<run>/gates.txt` | Gates G1/G2/G3a for each native run. Q = control, A = with stair openings, B = openings plus Air; F = stored face order, R = reversed |
 | `native/<build>-<run>/partition.tsv` | Room set per cell: volume, closed, naked edges |
 | `native/<build>-<run>/stairs.txt` | Panels between the cells above and below each stair rectangle, Air panels and their areas |
-| `native/cafe6655-<run>/model.sha256` | Hash of that run's `model.json`. Panel Guids are regenerated per run, so it differs from `be843c6b` |
-| `native/compare-*.txt` | `scripts/compare.sh`: each variant against its own control, and controls base vs fix. `compare-be843c6b-vs-cafe6655.txt` adds the second-review comparison |
+| `native/{cafe6655,e7c0ff54}-<run>/model.sha256` | Hash of that run's `model.json`. Panel Guids are regenerated per run, so it differs from `be843c6b` |
+| `native/compare-*.txt` | `scripts/compare.sh`: each variant against its own control, and controls base vs fix. `compare-be843c6b-vs-{cafe6655,e7c0ff54}.txt` add the second-review comparisons |
 | `native/paneldiff-<a>-vs-<b>-<run>.txt` | Panel-by-panel diff of the native models (probe mode `modeldiff`) |
 | `managed/snapdump-diff-*.txt` | Per-panel diff of the snapped output on the saved F/R extractions (rounds 1 and 2) |
-| `managed/snapdump-be843c6b-vs-cafe6655.txt` | Second review: snapped panels, every outline vertex (1e-9 m) and every diagnostic, `be843c6b` vs `cafe6655`, with file hashes and panel counts |
+| `managed/snapdump-be843c6b-vs-{cafe6655,e7c0ff54}.txt` | Snapped panels, every outline vertex (1e-9 m) and every diagnostic, `be843c6b` vs each later build, with file hashes and panel counts |
+| `managed/reviewer-probes-e7c0ff54.txt`, `managed/fuzz-3000-e7c0ff54.txt` | The second reviewer's named probes (A–I) and 3000-seed random-floor regression rerun at `e7c0ff54`, compared with `be843c6b` and `cafe6655` |
 | `managed/snapdump-cafe6655-diagnostics-{F,R}.txt` | All diagnostics of the managed snap at `cafe6655`, including the dropped (`SnapCollapsed`) panels |
 | `managed/candidate-rules.txt` | The per-corner rule investigated first, and the fixed-point rule, on the probe's copy of `Snap`: Softhouse differences and every decision |
-| `managed/overlap-87.txt`, `overlap-87-cafe6655.txt` | Exact plan overlap of floor `#87` with each other panel at z 3.475 (probe mode `overlap`), with the `be843c6b` and `cafe6655` builds |
-| `managed/failfirst-*.txt` | Fail-first: new tests on the previous content (`failfirst-be843c6b-runaway.txt` is round 2) |
+| `managed/overlap-87.txt`, `overlap-87-{cafe6655,e7c0ff54}.txt` | Exact plan overlap of floor `#87` with each other panel at z 3.475 (probe mode `overlap`), with the `be843c6b` and `cafe6655` builds |
+| `managed/failfirst-*.txt` | Fail-first: new tests on the previous content (`failfirst-be843c6b-runaway.txt` is round 2, `failfirst-cafe6655-near-tie.txt` round 3) |
 | `managed/focused-*.txt`, `full-tests-*.txt` | Focused and full `SAM.Tests` results |
-| `scripts/` | `env.sh`, `build.sh`, `run.sh`, `compare.sh` from the 2026-12-07 near-parallel evidence. `build-2026-12-06.sh` built `f8f8eb64` and `012ff88a`. `build-2026-12-07-fixed-point.sh` and `env-2026-12-07-fixed-point.sh` built and ran `cafe6655`; `run.sh` and `compare.sh` are unchanged |
+| `scripts/` | `env.sh`, `build.sh`, `run.sh`, `compare.sh` from the 2026-12-07 near-parallel evidence. `build-2026-12-06.sh` built `f8f8eb64` and `012ff88a`. `build-2026-12-07-fixed-point.sh`/`env-2026-12-07-fixed-point.sh` built and ran `cafe6655`, and `build-2026-12-07-near-tie.sh`/`env-2026-12-07-near-tie.sh` `e7c0ff54`; `run.sh` and `compare.sh` are unchanged |
 | `probe/*.cs.txt`, `probe.csproj.txt` | Source of the managed probe: a scratch tool, saved as `.txt` to keep it out of builds and the SPDX check. `NewRule.cs.txt` holds the candidate rules |
 | `provenance.sha256`, `provenance-builds.txt` | Input, tool and build hashes; build commit and state |
 | `TAS-VALIDATION-PLAN.md` | Targeted Tas validation, prepared but not run (revised after the second review) |
@@ -55,7 +57,7 @@ How `modeldiff` matches panels:
 Evidence roots, all under `SAM_daily/2026-10-25-Softthouse/handover/evidence/`:
 - `2026-12-06-snap-corner-backtrack/`: the `f8f8eb64` and `012ff88a` runs;
 - `2026-12-07-snap-near-parallel/`: `be843c6b`;
-- `2026-12-07-snap-fixed-point/`: `cafe6655`, with `runs/base-*` copied from the `be843c6b` runs.
+- `2026-12-07-snap-fixed-point/`: `cafe6655`, and `2026-12-07-snap-near-tie/`: `e7c0ff54`, each with `runs/base-*` copied from the `be843c6b` runs.
 
 Prerequisites are the files listed in `provenance.sha256`:
 - `_kink_build/{SAM_OCCT_bvfinal4/build,native-frozen,profile}`;

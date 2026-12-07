@@ -8,7 +8,7 @@ exclusive use of Tas on the machine. It changes neither SAM nor SAM_Tas.
 1. **C109/C203 (fix `012ff88a`).** In reversed order, does Tas now see Carpark 2 C109 and Bed 4 C203 as two zones? They
    should be linked by the same slab, with the same construction, as in stored order, where before the fix they were one
    zone.
-2. **House-D slab merges (`be843c6b`, unchanged by `cafe6655`).** Does merging 7 pairs of FloorInternal panels change
+2. **House-D slab merges (`be843c6b`, unchanged by `cafe6655` and `e7c0ff54`).** Does merging 7 pairs of FloorInternal panels change
    anything Tas sees? That covers adjacency, construction assignments, Air coupling and heat-transfer surface area.
 3. **`#87`/`#75` overlap.** What is the thermal impact of the 0.214488 m2 plan overlap introduced by whole-edge snapping?
    The owner accepted it conditionally (2026-12-07; follow-up SAM-BIM/SAM#235).
@@ -26,12 +26,11 @@ all of them, so only the snapping differs.
 | M0-R | `f8f8eb64` (before both fixes) | reversed | `2026-12-06-snap-corner-backtrack/runs/base-B-R/model.json` | `60a00e9521967fb7` |
 | M1-F | `012ff88a` | stored | `2026-12-06-snap-corner-backtrack/runs/fix-B-F/model.json` | `fd7e9ac31906269f` |
 | M1-R | `012ff88a` | reversed | `2026-12-06-snap-corner-backtrack/runs/fix-B-R/model.json` | `0c31f53a734d73b9` |
-| M2-F | `cafe6655` (final) | stored | `2026-12-07-snap-fixed-point/runs/fix-B-F/model.json` | see `native/cafe6655-B-F/model.sha256` |
-| M2-R | `cafe6655` (final) | reversed | `2026-12-07-snap-fixed-point/runs/fix-B-R/model.json` | see `native/cafe6655-B-R/model.sha256` |
+| M2-F | `e7c0ff54` (final) | stored | `2026-12-07-snap-near-tie/runs/fix-B-F/model.json` | see `native/e7c0ff54-B-F/model.sha256` |
+| M2-R | `e7c0ff54` (final) | reversed | `2026-12-07-snap-near-tie/runs/fix-B-R/model.json` | see `native/e7c0ff54-B-R/model.sha256` |
 
 - **Optional:** M0-F (`f8f8eb64` B-F, `85febb67b19a6ba0`). Its partition is identical to M1-F.
-- **M2 and `be843c6b`:** the `be843c6b` models (`922b9d1765fc0e84`, `24f8503c38c9eb5a`) carry the same snapping. If an M2
-  hash equals the `be843c6b` one, either may be used.
+- **M2, `cafe6655` and `be843c6b`:** their models carry the same snapping: every panel has an identical twin (`native/paneldiff-*`). Only the panel Guids, and so the file hashes, differ, so any of them may stand in for M2.
 
 ## Route
 

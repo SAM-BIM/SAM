@@ -1,17 +1,19 @@
 # SnapToJunctions corner backtrack (Softhouse C109/C203) — Q4 (2026-12-07)
 
 Status: **draft PR SAM-BIM/SAM#234** (branch `fix/snap-to-junctions-orientation-q4` into `sow/2026-Q4`, from `f8f8eb64`).
-It contains three code changes, each separately tested:
+It contains four code changes, each separately tested:
 - **`012ff88a`**: corner backtrack.
 - **`be843c6b`**: near-parallel step for floors `#87`/`#59`, owner-approved 2026-12-07 (section "Near-parallel step" below).
-- **`cafe6655`**: second-review correction of the step: fixed point, exact ties and take-up (section "Second review"
-  below). **This is the tested content.** Softhouse output is byte-identical to `be843c6b`.
+- **`cafe6655`**: second-review correction of the step: fixed point, ties and take-up (section "Second review" below).
+- **`e7c0ff54`**: ties decided within the existing distance tolerance (section "Near-tie correction"). Its tests are in
+  the separate commit `8c4aa055`. **This is the tested content.** Softhouse output is byte-identical to `be843c6b`.
 
-Other commits change documentation and evidence only. Hosted CI passed at `2f389fc7`, `7b305412` and `76d99d0c`
-(build, SPDX and test, all Release; `76d99d0c` carries the tested content `cafe6655`). The final head and its checks are
-given in the PR description. The owner approved the push and the draft PR on 2026-12-07, and conditionally approved the
-take-up (edge removal) in `cafe6655`. The PR stays draft until three things are complete: the second independent
-review, hosted CI at the final head, and the targeted Tas validation (section "Owner conditions").
+Other commits change documentation and evidence only. Hosted CI passed at `2f389fc7`, `7b305412`, `76d99d0c` and
+`f34a4cb5` (build, SPDX and test, all Release; the last two carry `cafe6655`). The final head and its checks are given in
+the PR description. The owner approved the push and the draft PR on 2026-12-07, conditionally approved the take-up
+(edge removal), and approved the near-tie correction. The PR stays draft until four things are complete: focused
+verification of the near-tie correction, hosted CI at the final head, wider model regression and the targeted Tas
+validation (section "Owner conditions").
 Investigation and bounded task: SAM-BIM parent `.issue233/softhouse-c109-c203-20261206/REVIEW.md` (machine-local).
 
 ## Problem
@@ -274,7 +276,7 @@ Reproduce:
   - `2026-12-07-snap-fixed-point/`, with `runs/base-*` copied from the `be843c6b` runs.
 - Probe: SAM-BIM parent `.issue233/softhouse-c109-c203-20261206/snap87/`.
 
-## Second review: fixed point, ties and take-up (tested content `cafe6655`)
+## Second review: fixed point, ties and take-up (content `cafe6655`)
 
 The first independent review of `7b305412` found no blocker for Softhouse. It did find two defects in the general claims
 of `be843c6b`. The owner required both to be fixed in this PR (2026-12-07), not accepted as limitations.
@@ -299,14 +301,14 @@ the previous round left the outline:
 - **Ends of an edge.** Its start is the corner, or the step's second foot where that corner is stepped. Its end is the
   next corner, or that corner's first foot.
 - **Runaway corner.** For an edge running backwards by more than `tolerance_Distance`, it is the not-yet-stepped corner
-  that moved farther from its vertex. On an exact tie both corners are. A runaway corner steps only when the backtrack
+  that moved farther from its vertex. On a tie both corners are: exact equality in `cafe6655`, within `tolerance_Distance` since `e7c0ff54`. A runaway corner steps only when the backtrack
   is longer than its step (the heuristic above).
 - **Termination.** Corners are only added, never removed, so the rounds stop after at most as many rounds as corners.
   An edge with both corners stepped runs from its start vertex's foot to its end vertex's foot on its own line, so its
   length is the original edge length and it cannot run backwards.
 - **Order independence.** A round reads only the previous round's state, so the order in which edges are visited does
   not matter. Rotating the start vertex only renumbers the edges. Under reversal the two corners of an edge swap roles,
-  and the rule treats them symmetrically: the farther corner, or both on a tie.
+  and the rule treats them symmetrically: the farther corner, or both on a tie. With exact equality that held only for bit-identical distances (review finding 1); `e7c0ff54` fixes it.
 - **Round 1** is exactly the `be843c6b` rule, except at ties.
 
 **Take-up.** In probe C, stepping either or both chamfer corners still leaves the two moved arms crossing at
@@ -358,13 +360,65 @@ variants per case. Each variant checks:
 
 So every Softhouse acceptance gate is met with no deviation from `be843c6b` to explain.
 
-**Known limitations of the rule** (general, not seen in Softhouse):
-- A backtrack shorter than its step is still left as a fold. That is the heuristic, as before. Probe C with 3 cm walls
-  is an example, as are the 13–41 mm Softhouse cases.
-- The take-up handles one edge between two crossing moved edges. Longer chains, or two candidates within two edges of
-  each other, are left as they are.
-- Holes are not moved or tested against the stepped outline beyond the hole case above, as before.
-- Whole-edge snapping overlaps (SAM-BIM/SAM#235).
+**Known limitations of the rule** (general, not seen in Softhouse; see also "Near-tie correction"):
+- **Folds.** A backtrack shorter than its step is still left as a fold. That is the heuristic, as before. Examples are
+  probe C with 3 cm walls and the 13–41 mm Softhouse cases. In a convex chamfer trimmed within the window
+  0.773c < d < c, the step keeps part of the chamfer outside the walls' corner: probes D1 and D2 add 0.017–0.056 m2 (an
+  "ear"). The outline is valid (review finding 5).
+- **Take-up reach.** The take-up handles one edge between two crossing moved edges. Longer chains are left as they are.
+  So are two candidates within two edges of each other, counted along the outline, so an extra collinear vertex changes
+  it. Probe E1 is non-simple in every variant, while E2 (the same with one collinear vertex) is clean (review finding 3).
+  E1 is pinned as a known-limitation test.
+- **Touching edges.** Only a proper crossing counts for the take-up. Where a moved edge ends exactly on the other, the
+  result depends on rounding, as in probe D4 (chamfer leg equal to the trim) and fuzz seeds 1503 and 2123. These outlines
+  are invalid in every build. A tolerance in the crossing test would be an algorithmic expansion and has not been
+  approved (review finding 2). D4 is pinned as a test that the floor is kept.
+- **Holes.** They are not moved or tested against the stepped outline beyond the hole cases.
+- **Overlaps.** Whole-edge snapping overlaps are tracked in SAM-BIM/SAM#235.
+
+## Near-tie correction (tested content `e7c0ff54`)
+
+**Finding (second review, `review-pr234-r2.md`, finding 1).** The tie between the two corner distances was exact
+floating-point equality. Reversing an outline mirrors its 2D frame, and the plane origin follows the first vertex, so a
+geometrically symmetric pair differs in the last bits. Probe D1 (a symmetric 35 cm convex chamfer, arms trimmed 0.28 m;
+no take-up applies) gave 3 outlines in 50 variants at `cafe6655`.
+
+**Change (owner-approved option a, commit `e7c0ff54`, separate from the tests in `8c4aa055`).**
+- In `StepRunawayCorners`, a corner is a runaway candidate when its distance is at least the other's minus
+  `tolerance_Distance`. Distances within the tolerance of each other therefore step both corners.
+- One condition changes: `distance >= other` becomes `distance >= other - tolerance_Distance`. The existing tolerance is
+  used with its existing value and meaning.
+- The code comments now state that the take-up's two-edge guard counts along the outline and that only a proper
+  crossing counts.
+
+**Tests (`8c4aa055`, before the change).** Every case in `SnapToJunctionsRunawayCornerTests` now runs in five placements:
+as given, rotated 37°, mirrored and rotated 120°, rotated 90° and moved about 2 km, and rotated 11.3°. The added cases:
+
+| Case | Expected | Fail-first on `cafe6655` |
+| --- | --- | --- |
+| D1 symmetric convex chamfer (exact tie) | both corners stepped, one 7-vertex outline | fails 46/50 |
+| Near tie within the tolerance (legs 0.5 µm apart, distances about 0.57 µm), both orders of the legs | both stepped | fails 50/50 |
+| Just outside the tolerance (legs 2 µm apart, distances about 2.3 µm), both orders | only the farther corner steps | passes |
+| D2 asymmetric 35/36 cm | only the farther corner steps | passes |
+| G5 short convex chamfer, arms outward | chamfer kept | passes |
+| E2 take-ups three edges apart | both apply, 9 vertices | passes |
+| E1 take-ups two edges apart (known limitation) | its one non-simple outline in every variant | passes |
+| D4 arms touching the chamfer ends (known limitation) | floor kept | passes |
+
+**Validation (local, 2026-12-07).**
+
+| Check | Result |
+| --- | --- |
+| Focused `~SnapToJunctions` and `~SnapGrid` (Release) at `e7c0ff54` | 59 / 59 |
+| Full `SAM.Tests` (Release) at `e7c0ff54` | **4063 / 4063** (2 m 45 s) |
+| `SAM.sln` Release from the clean commit, isolated profile | 0 errors; `%APPDATA%\SAM` unchanged |
+| Managed snapdump, saved F/R, `be843c6b` vs `e7c0ff54` | **byte-identical**: panels, every vertex to 1e-9 m, dropped set (13 per order) and diagnostics |
+| `#87`/`#75` overlap | 0.214488 m2, unchanged |
+| Native Q/A/B, F and R (`438089F8`, `e7c0ff54` build loaded) | 47/47, 48/48 and 18/18 in all six. Partitions identical to `be843c6b`. Every panel has an identical twin (0 changed keys). Stair Air the same |
+| Second reviewer's named probes, unchanged source (`managed/reviewer-probes-e7c0ff54.txt`) | D1 and I2 (D1 with a hole): 3 outlines → **1** (both stepped). D4 (touch, invalid in every build): 3 → 2 outlines, 37 → 35 invalid variants. Every other probe, including A–C and the G, H and E families, has the same outcome as `cafe6655` |
+| Reviewer's 3000-seed fuzz (`managed/fuzz-3000-e7c0ff54.txt`) | Seeds with more than one outcome: 41 (`be843c6b`), 44 (`cafe6655`), **2** (`e7c0ff54`: seeds 1503 and 2123, touching cases invalid in every build). Fully valid seeds 1550 / 1648 / **1669**. **0 seeds** valid at `cafe6655` and not at `e7c0ff54` |
+
+No Softhouse output changed, so no deviation from `be843c6b` needs explaining.
 
 ## Decisions and assumptions
 
@@ -425,35 +479,42 @@ Second round (owner, 2026-12-07, after the first review):
 | Provenance: commit, clean tree, configuration, native, DLL hashes together | done: `provenance-builds.txt` (the `be843c6b` HEAD line was not kept; see there) |
 | Tas plan: C109/C203, house-D stair coupling, constructions, areas by adjacency and construction, overlap region, slab reconciliation | done: `TAS-VALIDATION-PLAN.md` T1–T10 |
 | Conditional acceptance of the overlap; separate issue for edge splitting | recorded; SAM-BIM/SAM#235 |
-| Second independent review, rerunning the original probes and looking for further pathological cases | **open**: running in the first reviewer's session (`review-pr234`); report `review-pr234-r2.md` |
+| Second independent review, rerunning the original probes and looking for further pathological cases | done: `review-pr234-r2.md`. Take-up confirmed as approved; one important finding (near ties), fixed in `e7c0ff54` (section "Near-tie correction") |
 
 Owner decision on the take-up (2026-12-07): **conditionally approved**. Removing the intervening edge and joining the
 crossing edges is acceptable where stepping both corners would otherwise leave an invalid polygon. It is a
 boundary-topology modification and must receive explicit independent review. No further algorithmic expansion without
 explicit approval. The 0.214488 m2 overlap remains conditionally accepted and is tracked in SAM-BIM/SAM#235.
 
-**Open merge conditions.** The PR stays draft until all three are complete:
-1. The second independent review, including explicit review of the take-up as a boundary-topology modification.
-2. Hosted CI at the final head. It passed at `76d99d0c`; later docs-only heads are in the PR description.
-3. The targeted Tas validation (`TAS-VALIDATION-PLAN.md` T1–T10). It has not been run.
+Owner decision on the second review's finding 1 (2026-12-07): **option (a) approved.** Orientation independence is
+mandatory and is not to be accepted as a limitation. Near ties are detected with the existing distance tolerance; no new
+tolerance, no change to its value or its meaning elsewhere. Done in `e7c0ff54` with every listed requirement (section
+"Near-tie correction").
+
+**Open merge conditions.** The PR stays draft until all four are complete:
+1. A focused independent verification of the near-tie correction (`e7c0ff54`). It is to be requested by the parent
+   session from the reviewer session `review-pr234`.
+2. Hosted CI at the final head. It passed at `76d99d0c` (`cafe6655` content). For the `e7c0ff54` content, the checks
+   are in the PR description.
+3. Wider model regression beyond Softhouse.
+4. The targeted Tas validation (`TAS-VALIDATION-PLAN.md` T1–T10). It has not been run.
 
 ## Unresolved / separate
 
 - The `#87`/`#75` overlap of 0.214488 m2, from whole-edge snapping. It is accepted conditionally, pending the Tas check
   T8. Edge splitting is SAM-BIM/SAM#235.
 - Pre-existing F/R differences (house-D ground, D102, house-A Air split in B-R) remain, as recorded above.
-- General limitations of the step rule are listed under "Second review".
-- Not done: the second independent review (running), the Tas validation run (plan prepared, needs the owner's
+- General limitations of the step rule are listed under "Near-tie correction".
+- Follow-up, not in this PR: a Detailed-level diagnostic for steps and take-ups (review finding 4). Adding it would
+  change the Softhouse diagnostics, which must stay byte-identical here.
+- Not done: the focused verification, wider model regression, the Tas validation run (plan prepared, needs the owner's
   go-ahead) and any deployment.
 
 ## Next step
 
-1. The second independent review of `cafe6655` and the evidence. It is running in `review-pr234`, and its report will
-   be `review-pr234-r2.md`. It must explicitly review the take-up, rerun the original probes and look for further
-   pathological cases. Address its valid findings within the approved scope only; no further algorithmic expansion
-   without explicit approval.
+1. Focused independent verification of `e7c0ff54`, requested by the parent session.
 2. Confirm hosted CI at the final head.
-3. Run the targeted Tas validation once the owner gives the go-ahead (plan T1–T10).
+3. Wider model regression, then the targeted Tas validation once the owner gives the go-ahead (plan T1–T10).
 4. The owner reviews the results and gives merge approval.
 
 Merge only on owner approval, then add the `PROJECT_PROGRESS.md` closeout with the merge SHA.
