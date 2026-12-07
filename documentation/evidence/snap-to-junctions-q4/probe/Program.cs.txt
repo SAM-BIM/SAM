@@ -21,6 +21,8 @@ static partial class Program
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         foreach (var assembly in new[] { typeof(Panel).Assembly, typeof(Shell).Assembly, typeof(Diagnostics).Assembly })
             Console.WriteLine($"{assembly.GetName().Name}: {assembly.Location}");
+        if (args[1] == "regress") return Regress(args[2], args[3]);
+        if (args[1] == "regdiff") return RegDiff(args[2], args[3]);
         if (args[1] == "overlap") return Overlap(args[2], args[3]);
         if (args[1] == "modeldiff") return ModelDiff(args[2], args[3], args[4], args[5], args[6]);
         if (args[1] == "synth") return Synth();

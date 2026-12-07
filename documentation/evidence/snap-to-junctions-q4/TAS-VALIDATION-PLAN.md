@@ -1,6 +1,8 @@
 # Targeted Tas validation of the SnapToJunctions fixes (prepared, not run)
 
-Status: **revised 2026-12-07 after the second review; not run.** Running it needs the owner's go-ahead, a Tas licence and
+Status: **revised 2026-12-07 after the second review; not run.** On 2026-12-07 the run was held: the wider model
+regression found PR-introduced differences (record, "Wider model regression", R1/R2), so the owner's stop condition applies
+until the owner decides. Running it needs the owner's go-ahead, a Tas licence and
 exclusive use of Tas on the machine. It changes neither SAM nor SAM_Tas.
 
 ## Questions

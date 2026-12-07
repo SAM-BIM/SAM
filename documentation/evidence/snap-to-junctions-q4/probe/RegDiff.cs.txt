@@ -1,0 +1,153 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+
+// regdiff <a.txt> <b.txt>: per-panel comparison of two regress outputs (same input and order, two builds).
+// Pure geometry on the written vertices, no SAM call. Identical panel lines are matched first; every remaining panel is
+// paired with the nearest unmatched panel of the same type in the same plane (normal within 0.5 deg, plane offset < 0.05 m,
+// centroid < 2 m), then by type, plane and net area within 1 %, otherwise it is listed as only in a or only in b. For each panel: outer-loop area, hole area, vertex count,
+// whether the outer loop is simple (no two non-adjacent edges meet, no edge shorter than 1e-6 m) and, for a pair, the largest
+// distance from a vertex of either outline to the other outline (outline Hausdorff over vertices).
+static partial class Program
+{
+    sealed class RPanel
+    {
+        public string Line, Type; public List<List<double[]>> Loops = new List<List<double[]>>();
+        public double[] Normal, Centroid; public double Area, HoleArea; public bool Simple; public string Issue = "";
+    }
+
+    static List<RPanel> ReadRegress(string path)
+    {
+        var result = new List<RPanel>(); bool inPanels = false;
+        foreach (var line in File.ReadAllLines(path))
+        {
+            if (line == "== panels") { inPanels = true; continue; }
+            if (line == "== diagnostics") break;
+            if (!inPanels || line.Length == 0) continue;
+            var tab = line.IndexOf('\t');
+            var p = new RPanel { Line = line, Type = line.Substring(0, tab) };
+            foreach (var loop in line.Substring(tab + 1).Split(" | "))
+                p.Loops.Add(loop.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(v => v.Split(',').Select(c => double.Parse(c, CultureInfo.InvariantCulture)).ToArray()).ToList());
+            var outer = p.Loops[0];
+            var n = Newell(outer); double len = Math.Sqrt(Dot(n, n));
+            p.Normal = len > 0 ? new[] { n[0] / len, n[1] / len, n[2] / len } : new double[] { 0, 0, 1 };
+            p.Area = len / 2;
+            p.HoleArea = p.Loops.Skip(1).Sum(l => { var m = Newell(l); return Math.Sqrt(Dot(m, m)) / 2; });
+            p.Centroid = new[] { outer.Average(v => v[0]), outer.Average(v => v[1]), outer.Average(v => v[2]) };
+            p.Simple = IsSimple(outer, p.Normal, out p.Issue);
+            result.Add(p);
+        }
+        return result;
+    }
+
+    static double[] Newell(List<double[]> loop)
+    {
+        var n = new double[3];
+        for (int i = 0; i < loop.Count; i++)
+        {
+            var a = loop[i]; var b = loop[(i + 1) % loop.Count];
+            n[0] += (a[1] - b[1]) * (a[2] + b[2]); n[1] += (a[2] - b[2]) * (a[0] + b[0]); n[2] += (a[0] - b[0]) * (a[1] + b[1]);
+        }
+        return n;
+    }
+
+    static double Dot(double[] a, double[] b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    static double[] Sub(double[] a, double[] b) => new[] { a[0] - b[0], a[1] - b[1], a[2] - b[2] };
+    static double[] Cross(double[] a, double[] b) => new[] { a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0] };
+
+    static List<double[]> Project(List<double[]> loop, double[] normal)
+    {
+        var u = Math.Abs(normal[0]) < 0.9 ? Cross(normal, new double[] { 1, 0, 0 }) : Cross(normal, new double[] { 0, 1, 0 });
+        double ul = Math.Sqrt(Dot(u, u)); u = new[] { u[0] / ul, u[1] / ul, u[2] / ul };
+        var v = Cross(normal, u);
+        return loop.Select(p => new[] { Dot(p, u), Dot(p, v) }).ToList();
+    }
+
+    static bool IsSimple(List<double[]> loop, double[] normal, out string issue)
+    {
+        var q = Project(loop, normal); int n = q.Count; issue = "";
+        for (int i = 0; i < n; i++)
+            if (Math.Sqrt(Dot(Sub(loop[i], loop[(i + 1) % n]), Sub(loop[i], loop[(i + 1) % n]))) < 1e-6) { issue = $"edge {i} shorter than 1e-6 m"; return false; }
+        for (int i = 0; i < n; i++)
+            for (int j = i + 1; j < n; j++)
+            {
+                if (j == i + 1 || (i == 0 && j == n - 1)) continue;
+                if (SegmentsMeet(q[i], q[(i + 1) % n], q[j], q[(j + 1) % n])) { issue = $"edges {i} and {j} meet"; return false; }
+            }
+        return true;
+    }
+
+    static bool SegmentsMeet(double[] a, double[] b, double[] c, double[] d)
+    {
+        const double eps = 1e-9;
+        double O(double[] p, double[] q, double[] r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+        bool On(double[] p, double[] q, double[] r) => Math.Min(p[0], q[0]) - eps <= r[0] && r[0] <= Math.Max(p[0], q[0]) + eps && Math.Min(p[1], q[1]) - eps <= r[1] && r[1] <= Math.Max(p[1], q[1]) + eps;
+        double o1 = O(a, b, c), o2 = O(a, b, d), o3 = O(c, d, a), o4 = O(c, d, b);
+        if (((o1 > eps && o2 < -eps) || (o1 < -eps && o2 > eps)) && ((o3 > eps && o4 < -eps) || (o3 < -eps && o4 > eps))) return true;
+        if (Math.Abs(o1) <= eps && On(a, b, c)) return true;
+        if (Math.Abs(o2) <= eps && On(a, b, d)) return true;
+        if (Math.Abs(o3) <= eps && On(c, d, a)) return true;
+        if (Math.Abs(o4) <= eps && On(c, d, b)) return true;
+        return false;
+    }
+
+    static double PointSegment(double[] p, double[] a, double[] b)
+    {
+        var ab = Sub(b, a); double t = Dot(ab, ab) == 0 ? 0 : Math.Clamp(Dot(Sub(p, a), ab) / Dot(ab, ab), 0, 1);
+        var f = new[] { a[0] + t * ab[0], a[1] + t * ab[1], a[2] + t * ab[2] }; var d = Sub(p, f);
+        return Math.Sqrt(Dot(d, d));
+    }
+
+    static double OutlineDistance(List<double[]> from, List<double[]> to) =>
+        from.Max(p => Enumerable.Range(0, to.Count).Min(i => PointSegment(p, to[i], to[(i + 1) % to.Count])));
+
+    static string Describe(RPanel p) => string.Format(CultureInfo.InvariantCulture, "{0} area {1:F4} holes {2:F4} vertices {3} {4} centroid ({5:F3}, {6:F3}, {7:F3})",
+        p.Type, p.Area, p.HoleArea, p.Loops[0].Count, p.Simple ? "simple" : "NOT SIMPLE (" + p.Issue + ")", p.Centroid[0], p.Centroid[1], p.Centroid[2]);
+
+    static int RegDiff(string pathA, string pathB)
+    {
+        var a = ReadRegress(pathA); var b = ReadRegress(pathB);
+        Console.WriteLine($"a: {File.ReadLines(pathA).First()}");
+        Console.WriteLine($"b: {File.ReadLines(pathB).First()}");
+        var restB = b.ToList(); var restA = new List<RPanel>();
+        foreach (var p in a) { int i = restB.FindIndex(x => x.Line == p.Line); if (i >= 0) restB.RemoveAt(i); else restA.Add(p); }
+        Console.WriteLine($"identical panels {a.Count - restA.Count}; changed or unmatched: a {restA.Count}, b {restB.Count}");
+        Console.WriteLine($"not simple: a {a.Count(x => !x.Simple)}, b {b.Count(x => !x.Simple)}");
+        foreach (var t in a.Select(x => x.Type).Concat(b.Select(x => x.Type)).Distinct().OrderBy(x => x, StringComparer.Ordinal))
+        {
+            double sa = a.Where(x => x.Type == t).Sum(x => x.Area - x.HoleArea), sb = b.Where(x => x.Type == t).Sum(x => x.Area - x.HoleArea);
+            if (Math.Abs(sa - sb) > 1e-6) Console.WriteLine(string.Format(CultureInfo.InvariantCulture, "net area {0}: a {1:F4} b {2:F4} (b-a {3:+0.0000;-0.0000})", t, sa, sb, sb - sa));
+        }
+        var pairs = new List<(RPanel A, RPanel B, double D)>();
+        foreach (var p in restA)
+        {
+            RPanel best = null; double bestD = double.MaxValue;
+            foreach (var q in restB)
+            {
+                if (q.Type != p.Type || Math.Abs(Dot(p.Normal, q.Normal)) < Math.Cos(Math.PI / 360)) continue;
+                if (Math.Abs(Dot(Sub(q.Loops[0][0], p.Loops[0][0]), p.Normal)) > 0.05) continue;
+                var d = Sub(p.Centroid, q.Centroid); double dist = Math.Sqrt(Dot(d, d));
+                if (dist < 2 && dist < bestD) { best = q; bestD = dist; }
+            }
+            if (best != null) { pairs.Add((p, best, bestD)); restB.Remove(best); }
+        }
+        // Second pass: same type and plane, net area within 1 % (an outline whose vertex average moved with a removed spike).
+        foreach (var p in restA.Where(x => !pairs.Any(y => y.A == x)).ToList())
+        {
+            var q = restB.Where(x => x.Type == p.Type && Math.Abs(Dot(p.Normal, x.Normal)) >= Math.Cos(Math.PI / 360) && Math.Abs(Dot(Sub(x.Loops[0][0], p.Loops[0][0]), p.Normal)) <= 0.05
+                && Math.Abs((x.Area - x.HoleArea) - (p.Area - p.HoleArea)) <= 0.01 * Math.Max(1e-9, p.Area - p.HoleArea)).OrderBy(x => Math.Abs((x.Area - x.HoleArea) - (p.Area - p.HoleArea))).FirstOrDefault();
+            if (q != null) { pairs.Add((p, q, -1)); restB.Remove(q); }
+        }
+        foreach (var (pa, pb, pd) in pairs.OrderBy(x => x.A.Type, StringComparer.Ordinal).ThenBy(x => x.A.Centroid[2]).ThenBy(x => x.A.Centroid[0]).ThenBy(x => x.A.Centroid[1]))
+        {
+            double h = Math.Max(OutlineDistance(pa.Loops[0], pb.Loops[0]), OutlineDistance(pb.Loops[0], pa.Loops[0]));
+            Console.WriteLine(string.Format(CultureInfo.InvariantCulture, "CHANGED{2} outline shift {0:F6} m, area b-a {1:+0.0000;-0.0000;0.0000} m2", h, (pb.Area - pb.HoleArea) - (pa.Area - pa.HoleArea), pd < 0 ? " (paired by area)" : ""));
+            Console.WriteLine("  a " + Describe(pa)); Console.WriteLine("  b " + Describe(pb));
+        }
+        foreach (var p in restA.Where(x => !pairs.Any(y => y.A == x))) Console.WriteLine("ONLY IN a " + Describe(p));
+        foreach (var p in restB) Console.WriteLine("ONLY IN b " + Describe(p));
+        return 0;
+    }
+}

@@ -43,6 +43,7 @@ from the pinned one.
 | `scripts/` | `env.sh`, `build.sh`, `run.sh`, `compare.sh` from the 2026-12-07 near-parallel evidence. `build-2026-12-06.sh` built `f8f8eb64` and `012ff88a`. `build-2026-12-07-fixed-point.sh`/`env-2026-12-07-fixed-point.sh` built and ran `cafe6655`, and `build-2026-12-07-near-tie.sh`/`env-2026-12-07-near-tie.sh` `e7c0ff54`; `run.sh` and `compare.sh` are unchanged |
 | `probe/*.cs.txt`, `probe.csproj.txt` | Source of the managed probe: a scratch tool, saved as `.txt` to keep it out of builds and the SPDX check. `NewRule.cs.txt` holds the candidate rules |
 | `provenance.sha256`, `provenance-builds.txt` | Input, tool and build hashes; build commit and state |
+| `regression/` | Wider model regression, `f8f8eb64` vs `e7c0ff54` on 42 local inputs (Tower, tilted Tower, SAM_OCCT fixtures, golden house), F and R: `SUMMARY.md` (findings R1, R2), `matrix.txt` (identical or not, with per-commit attribution), `diff/` (per-panel diffs, probe mode `regdiff`), `list.tsv`, `hashes.txt` |
 | `TAS-VALIDATION-PLAN.md` | Targeted Tas validation, prepared but not run (revised after the second review) |
 
 How `modeldiff` matches panels:
@@ -74,6 +75,8 @@ dotnet build probe/probe.csproj -c Release "-p:SAMBIN=$(cygpath -w $E/builds/sam
 dotnet probe/bin/Release/net8.0/probe.dll <SAMBIN> snapdump <folder with F-/R-extracted.json> <out>   # -snapped, -outlines, -diagnostics
 dotnet probe/bin/Release/net8.0/probe.dll <SAMBIN> modeldiff <base model.json> <base rooms.tsv> <fix model.json> <fix rooms.tsv> <out>
 dotnet probe/bin/Release/net8.0/probe.dll <SAMBIN> overlap <folder with F-/R-extracted.json> <out>
+dotnet probe/bin/Release/net8.0/probe.dll <SAMBIN> regress <list.tsv> <out>   # wider model regression (regression/SUMMARY.md)
+dotnet probe/bin/Release/net8.0/probe.dll <SAMBIN> regdiff <a.txt> <b.txt>   # per-panel diff of two regress outputs
 dotnet probe/bin/Release/net8.0/probe.dll <SAMBIN> copydump <folder> <out> <revs|fp|fpn|pc>   # candidate rules on the probe copy
 ```
 

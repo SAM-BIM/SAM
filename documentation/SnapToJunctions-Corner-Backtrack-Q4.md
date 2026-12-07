@@ -8,12 +8,18 @@ It contains four code changes, each separately tested:
 - **`e7c0ff54`**: ties decided within the existing distance tolerance (section "Near-tie correction"). Its tests are in
   the separate commit `8c4aa055`. **This is the tested content.** Softhouse output is byte-identical to `be843c6b`.
 
-Other commits change documentation and evidence only. Hosted CI passed at `2f389fc7`, `7b305412`, `76d99d0c` and
-`f34a4cb5` (build, SPDX and test, all Release; the last two carry `cafe6655`). The final head and its checks are given in
+Other commits change documentation and evidence only. Hosted CI passed at `2f389fc7`, `7b305412`, `76d99d0c`,
+`f34a4cb5` and `55e2c39d` (build, SPDX and test, all Release; `55e2c39d` carries `e7c0ff54`). The final head and its checks are given in
 the PR description. The owner approved the push and the draft PR on 2026-12-07, conditionally approved the take-up
 (edge removal), and approved the near-tie correction. The PR stays draft until four things are complete: focused
 verification of the near-tie correction, hosted CI at the final head, wider model regression and the targeted Tas
 validation (section "Owner conditions").
+**Wider model regression, 2026-12-07:**
+- It found differences that this PR introduced on 9 of 42 inputs. Two of them need the owner's decision: R1 and R2 in
+  section "Wider model regression".
+- The near-tie correction `e7c0ff54` changes none of them.
+- Per the owner's stop condition, the targeted Tas validation was not started, and no algorithm change was made.
+
 Investigation and bounded task: SAM-BIM parent `.issue233/softhouse-c109-c203-20261206/REVIEW.md` (machine-local).
 
 ## Problem
@@ -368,11 +374,11 @@ So every Softhouse acceptance gate is met with no deviation from `be843c6b` to e
 - **Take-up reach.** The take-up handles one edge between two crossing moved edges. Longer chains are left as they are.
   So are two candidates within two edges of each other, counted along the outline, so an extra collinear vertex changes
   it. Probe E1 is non-simple in every variant, while E2 (the same with one collinear vertex) is clean (review finding 3).
-  E1 is pinned as a known-limitation test.
+  E1 is pinned as a known-limitation test. Tracked in SAM-BIM/SAM#236.
 - **Touching edges.** Only a proper crossing counts for the take-up. Where a moved edge ends exactly on the other, the
   result depends on rounding, as in probe D4 (chamfer leg equal to the trim) and fuzz seeds 1503 and 2123. These outlines
   are invalid in every build. A tolerance in the crossing test would be an algorithmic expansion and has not been
-  approved (review finding 2). D4 is pinned as a test that the floor is kept.
+  approved (review finding 2). D4 is pinned as a test that the floor is kept. Tracked in SAM-BIM/SAM#236.
 - **Holes.** They are not moved or tested against the stepped outline beyond the hole cases.
 - **Overlaps.** Whole-edge snapping overlaps are tracked in SAM-BIM/SAM#235.
 
@@ -420,6 +426,55 @@ as given, rotated 37°, mirrored and rotated 120°, rotated 90° and moved about
 
 No Softhouse output changed, so no deviation from `be843c6b` needs explaining.
 
+## Wider model regression (2026-12-07)
+
+Evidence: `documentation/evidence/snap-to-junctions-q4/regression/` (`SUMMARY.md`, `matrix.txt`, `diff/`, `list.tsv`,
+`hashes.txt`). Probe modes `regress` and `regdiff` (`probe/Regress.cs.txt`, `probe/RegDiff.cs.txt`).
+
+**Method:**
+- The public `SnapToJunctions(panels, diagnostics, 0.3)` runs on 42 local inputs, each in stored and reversed order.
+- Builds: `f8f8eb64` (the pre-PR base) against `e7c0ff54`. The intermediate builds attribute each difference to a
+  commit.
+- Inputs: Tower and tilted Tower (panel input and adjacency-cluster output), the SAM_OCCT integration fixtures
+  (towers, tilted, house, Revit reconstruction, controlled workflow, PR49), the `contemporary1` golden house through
+  `PanelsBySolid`, and other local models.
+- Written per input and order: every output panel's vertices to 1e-9 m, the dropped set and the diagnostics.
+- Not run:
+  - four inputs with no panels;
+  - no `sam-models` collection exists on this machine;
+  - solids through the native pipeline (Softhouse has its own native evidence).
+
+**Result:**
+- **66 of 84 outputs are byte-identical.** That includes `Tower-panel-input`, both tilted Tower inputs,
+  `whole-level-towers` and every tilted fixture.
+- **18 outputs (9 inputs, F and R alike) differ, and all 18 are identical between `cafe6655` and `e7c0ff54`.**
+  - Every one changes at `012ff88a`.
+  - Three change again at `be843c6b`, and one at `cafe6655`.
+- The four inputs whose panels differ between F and R are the same in both builds, and unchanged by the PR.
+- **Improvements (7 inputs):**
+  - zero-length edges removed with an unchanged outline;
+  - self-crossing outlines made simple: not simple 20 → 0 on `Tower-adjacencycluster-output`;
+  - three panels that the base dropped as "closed up" are now kept as simple outlines: two FloorExposed in Tower,
+    81.82 and 26.40 m², and a 0.447 m² roof;
+  - a self-crossing 58,088 m² runaway floor in `Face3D-home` becomes a simple 25.17 m² outline (`be843c6b`).
+
+**Differences for the owner's decision:**
+- **R1, `AdjacencyCluster-home`.** The base drops 3 floors. The fix keeps all 3.
+  - Two are simple.
+  - The third (4.993 m² before snapping) is kept as a **self-crossing** 25-vertex FloorExposed outline, net 1.9719 m²,
+    crossing at about (-2.865, -1.600, 3.000).
+  - At `012ff88a` this panel was a 256,460 m² runaway. It is the crossing outline from `be843c6b` on, unchanged by
+    `cafe6655` and `e7c0ff54`.
+  - The other changes to this input improve it: not simple 6 → 1.
+- **R2, `Revit-home-panels`.** In the base the dropped set never settles (`SNP003`), so all 39 panels are returned
+  unsnapped. From `012ff88a` it settles and snapping applies:
+  - 32 panels move, mostly by up to 0.36 m;
+  - two 1.8012 m² walls are dropped as `SnapCollapsed`;
+  - one 97.28 m² wall keeps a zero-width spike at x 1.6353, where snapping closed a 0.2 m slot. That is the existing
+    fold behaviour, now visible because snapping applies.
+
+No algorithm change was made. Expanding the rule to reject or repair R1 would need the owner's approval.
+
 ## Decisions and assumptions
 
 - **No crossing rejection.** The task asked that materially self-crossing outcomes be rejected. A non-neighbour crossing
@@ -460,7 +515,7 @@ tolerances or unrelated corrections.
 | 4 | Justification of reversal length vs step length | done, now worded as a geometric heuristic with exact formulas |
 | 5 | F/R differences recorded as pre-existing limitations, not fixed | done: "Pre-existing F/R limitations" |
 | 6 | Reproducible, accessible evidence without binaries or large data | done: `documentation/evidence/snap-to-junctions-q4/` (text only, about 0.5 MB) |
-| 7 | Hosted CI and independent review | first review done (`review-pr234`); CI passed at `76d99d0c`; the final head's checks are in the PR description; second review **open** |
+| 7 | Hosted CI and independent review | first and second reviews done (`review-pr234`, `review-pr234-r2.md`); CI passed at `55e2c39d`; the final head's checks are in the PR description; focused verification of `e7c0ff54` with the reviewer session |
 | 8 | Targeted Tas validation prepared | prepared, not run; revised after the second review |
 
 Second round (owner, 2026-12-07, after the first review):
@@ -494,10 +549,14 @@ tolerance, no change to its value or its meaning elsewhere. Done in `e7c0ff54` w
 **Open merge conditions.** The PR stays draft until all four are complete:
 1. A focused independent verification of the near-tie correction (`e7c0ff54`). It is to be requested by the parent
    session from the reviewer session `review-pr234`.
-2. Hosted CI at the final head. It passed at `76d99d0c` (`cafe6655` content). For the `e7c0ff54` content, the checks
-   are in the PR description.
-3. Wider model regression beyond Softhouse.
-4. The targeted Tas validation (`TAS-VALIDATION-PLAN.md` T1–T10). It has not been run.
+2. Hosted CI at the final head. It passed at `55e2c39d` (`e7c0ff54` content: build, SPDX, test). Later docs-only heads'
+   checks are in the PR description.
+3. Wider model regression beyond Softhouse. **Run 2026-12-07.** It found the PR-introduced differences R1 and R2
+   (section "Wider model regression"), which await the owner's decision.
+4. The targeted Tas validation (`TAS-VALIDATION-PLAN.md` T1–T10). **Not started:** the owner's stop condition applies
+   while R1/R2 are open.
+
+E1 and D4 (known limitations, invalid in every build) are tracked in SAM-BIM/SAM#236.
 
 ## Unresolved / separate
 
@@ -507,14 +566,18 @@ tolerance, no change to its value or its meaning elsewhere. Done in `e7c0ff54` w
 - General limitations of the step rule are listed under "Near-tie correction".
 - Follow-up, not in this PR: a Detailed-level diagnostic for steps and take-ups (review finding 4). Adding it would
   change the Softhouse diagnostics, which must stay byte-identical here.
-- Not done: the focused verification, wider model regression, the Tas validation run (plan prepared, needs the owner's
-  go-ahead) and any deployment.
+- E1 and D4: SAM-BIM/SAM#236.
+- Wider model regression R1 (a self-crossing panel kept where the base dropped it) and R2 (a model now snapped, with
+  one spike wall): owner decision.
+- Not done: the Tas validation run (blocked by the stop condition until the owner decides on R1/R2) and any
+  deployment. The focused verification is the reviewer session's report `review-pr234-r3.md`.
 
 ## Next step
 
-1. Focused independent verification of `e7c0ff54`, requested by the parent session.
-2. Confirm hosted CI at the final head.
-3. Wider model regression, then the targeted Tas validation once the owner gives the go-ahead (plan T1–T10).
-4. The owner reviews the results and gives merge approval.
+1. The owner decides on R1 and R2 (section "Wider model regression"). Options:
+   - accept both as documented behaviour and proceed to Tas;
+   - or approve a bounded change, which would restart the verification stages.
+2. Then the targeted Tas validation (plan T1–T10) and the focused verification result.
+3. The owner reviews the results and gives merge approval.
 
 Merge only on owner approval, then add the `PROJECT_PROGRESS.md` closeout with the merge SHA.

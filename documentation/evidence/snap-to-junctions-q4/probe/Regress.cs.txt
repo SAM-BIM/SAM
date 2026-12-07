@@ -1,0 +1,80 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text.Json.Nodes;
+using SAM.Core;
+using SAM.Geometry.Spatial;
+using SAM.Analytical;
+
+// regress <list.tsv> <out>: wider model regression of Query.SnapToJunctions with the loaded SAM build.
+// Each list line: <label>\t<path>\t<kind>, kind = panels (every Panel, AdjacencyCluster or AnalyticalModel in a .sam/.json)
+// or golden (SAM.Tests Golden/PanelsBySolid/contemporary1_solids.json: PanelsBySolid per solid as the complex-house test).
+// For each input, two input orders (F stored, R reversed list) are snapped (0.3 m). Written per input and order:
+// <label>-<F|R>.txt with the input/output counts, every output panel as type + every loop vertex (1e-9 m), sorted (Guid-free,
+// so it compares across runs that create new Guids), and the diagnostics sorted.
+static partial class Program
+{
+    static int Regress(string list, string output)
+    {
+        Directory.CreateDirectory(output);
+        foreach (var line in File.ReadAllLines(list).Where(x => x.Trim().Length > 0 && !x.StartsWith("#")))
+        {
+            var cols = line.Split('\t');
+            string label = cols[0], path = cols[1], kind = cols[2];
+            List<Panel> panels;
+            try { panels = kind == "golden" ? GoldenPanels(path) : FilePanels(path); }
+            catch (Exception ex) { File.WriteAllText(Path.Combine(output, label + "-load.txt"), "load failed: " + ex.Message); Console.WriteLine($"{label}: load failed {ex.Message}"); continue; }
+            foreach (var order in new[] { "F", "R" })
+            {
+                var input = order == "F" ? panels : Enumerable.Reverse(panels).ToList();
+                var diagnostics = new Diagnostics(DiagnosticDetail.Standard);
+                List<Panel> result;
+                string error = null;
+                try { result = input.SnapToJunctions(diagnostics, 0.3); }
+                catch (Exception ex) { result = new List<Panel>(); error = ex.GetType().Name + ": " + ex.Message; }
+                var lines = new List<string>();
+                foreach (var p in result)
+                {
+                    var face = p.GetFace3D();
+                    var loops = new List<IClosedPlanar3D> { face.GetExternalEdge3D() };
+                    loops.AddRange(face.GetInternalEdge3Ds() ?? new List<IClosedPlanar3D>());
+                    lines.Add(p.PanelType + "\t" + string.Join(" | ", loops.Select(l => string.Join(" ", ((ISegmentable3D)l).GetPoints().Select(v => string.Format(CultureInfo.InvariantCulture, "{0:F9},{1:F9},{2:F9}", v.X, v.Y, v.Z))))));
+                }
+                lines.Sort(StringComparer.Ordinal);
+                var diag = diagnostics.Select(d => $"{d.Severity}\t{d.Code}\t{d.Message}").OrderBy(x => x, StringComparer.Ordinal).ToList();
+                var text = new List<string> { $"input {input.Count} panels; output {result.Count}; collapsed {diagnostics.Count(d => d.Code == BySolidsDiagnosticCode.SnapCollapsed)}" + (error == null ? "" : "; EXCEPTION " + error), "== panels" };
+                text.AddRange(lines); text.Add("== diagnostics"); text.AddRange(diag);
+                File.WriteAllLines(Path.Combine(output, $"{label}-{order}.txt"), text);
+                Console.WriteLine($"{label} {order}: {text[0]}");
+            }
+        }
+        return 0;
+    }
+
+    static List<Panel> FilePanels(string path)
+    {
+        var objects = SAM.Core.Convert.ToSAM(path) ?? new List<IJSAMObject>();
+        var panels = new List<Panel>();
+        foreach (var o in objects)
+        {
+            if (o is Panel p) panels.Add(p);
+            else if (o is AdjacencyCluster ac) panels.AddRange(ac.GetPanels() ?? new List<Panel>());
+            else if (o is AnalyticalModel am) panels.AddRange(am.AdjacencyCluster?.GetPanels() ?? new List<Panel>());
+        }
+        return panels;
+    }
+
+    static List<Panel> GoldenPanels(string path)
+    {
+        var root = (JsonObject)JsonNode.Parse(File.ReadAllText(path));
+        Func<string, List<(string Name, string Layer, string Id, Shell Shell)>> load = key => ((JsonArray)root[key]).Select(x => ((string)x["Name"], (string)x["Layer"], (string)x["Id"], new Shell((JsonObject)x["Shell"]))).ToList();
+        var solids = load("Solids");
+        var apertures = load("Apertures").ConvertAll(x => (ISAMGeometry3D)x.Shell);
+        var panels = new List<Panel>();
+        foreach (var s in solids)
+            panels.AddRange(s.Shell.PanelsBySolid(out List<string> _, apertures, maxThicknessRatio: 0.25, sourceName: s.Name, sourceId: s.Id, sourceLayer: s.Layer) ?? new List<Panel>());
+        return panels;
+    }
+}
