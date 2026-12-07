@@ -414,7 +414,8 @@ namespace SAM.Analytical
         /// An edge runs backwards when its end lies behind its start, along its own line, by more than
         /// <paramref name="tolerance_Distance"/>. Its start is the corner, or the step's second foot where that corner is
         /// stepped; its end is the next corner, or that corner's step's first foot. The runaway corner of such an edge is the one
-        /// of its corners not yet stepped that moved farther from its vertex; on an exact tie, both are. A runaway corner is
+        /// of its corners not yet stepped that moved farther from its vertex. Where the two distances are within
+        /// <paramref name="tolerance_Distance"/> of each other (a tie, exact or up to rounding), both are. A runaway corner is
         /// stepped only when the edge runs backwards by more than the step. This is a heuristic: a shorter backtrack (rounding
         /// where three junction lines nearly meet, or a short edge taken up by its neighbour's move) is the smaller distortion
         /// and is left as it is. The rule has no angle condition and applies at any corner.
@@ -422,17 +423,20 @@ namespace SAM.Analytical
         /// <para>
         /// Stepping a corner can turn the neighbouring edge backwards (a moved edge whose neighbours on both sides hardly
         /// turn), so the test is repeated on the stepped outline until no corner is added. Each round decides every edge on
-        /// the outline left by the previous round, and the result does not depend on the order of the edges, on the start
-        /// vertex or, as ties step both corners, on the winding. Corners are only ever added, so there are at most as many
-        /// rounds as corners. An edge whose two corners are both stepped runs between its vertices' feet on its own line and
+        /// the outline left by the previous round, so the result does not depend on the order of the edges. Ties step both
+        /// corners, and the tie is decided with the distance tolerance rather than exact equality, so a symmetric corner pair
+        /// is not split by rounding that differs with the start vertex, winding or placement. Corners are only ever added, so
+        /// there are at most as many rounds as corners. An edge whose two corners are both stepped runs between its vertices' feet on its own line and
         /// cannot run backwards.
         /// </para>
         /// <para>
         /// Finally, where the moved edges on either side of an edge with a stepped corner cross each other (two moved lines
         /// that meet within both of them, as at a chamfered re-entrant corner whose arms both move outward), that edge and
         /// its steps lie in a loop that runs backwards. The edge is taken up instead: the two moved edges meet at their
-        /// crossing, as at an ordinary corner. Where two such edges are within two edges of each other, they would change
-        /// each other's moved edges, and neither is taken up.
+        /// crossing, as at an ordinary corner. Where two such edges are within two edges of each other (counted along the
+        /// outline, so an extra collinear vertex changes it), they would change each other's moved edges, and neither is
+        /// taken up. Only a proper crossing counts: where a moved edge ends exactly on the other, the outcome depends on
+        /// rounding.
         /// </para>
         /// </summary>
         private static List<Point2D> StepRunawayCorners(List<Point2D> points, Point2D[] linePoints, Vector2D[] lineDirections, List<Point2D> corners, double tolerance_Distance)
@@ -469,7 +473,8 @@ namespace SAM.Analytical
                     {
                         double distance = r == e ? distance_e : distance_f;
                         double other = r == e ? distance_f : distance_e;
-                        if (!stepped[r] && !next[r] && distance >= other && -along > ends[r].Distance(starts[r]))
+                        // Distances within the tolerance of each other are a tie: rounding must not pick one corner.
+                        if (!stepped[r] && !next[r] && distance >= other - tolerance_Distance && -along > ends[r].Distance(starts[r]))
                         {
                             next[r] = true;
                             changed = true;
