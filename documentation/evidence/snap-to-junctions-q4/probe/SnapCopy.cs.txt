@@ -1,0 +1,309 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using SAM.Core;
+using SAM.Geometry.Planar;
+using SAM.Geometry.Spatial;
+using SAM.Analytical;
+
+// Probe-only copy of SAM.Analytical.Query.SnapToJunctions as on fix/snap-to-junctions-orientation-q4 (012ff88a), with a
+// switchable candidate repair for the far-corner (near-parallel neighbour) defect. The product code is not changed.
+static partial class Program
+{
+    sealed class Target { public Guid Guid; public string Name; public PanelType Type; public Plane Plane; public Face2D Face2D; }
+
+    static readonly double[] Samples = { 0.5, 0, 1, 0.25, 0.75 };
+    static string Variant = "none";
+    static List<string> Log;
+
+    static List<Target> Targets(List<Panel> panels)
+    {
+        var targets = new List<Target>();
+        foreach (var p in panels)
+        {
+            if (p.PanelType == PanelType.Air) continue;
+            var f = p.GetFace3D(); var plane = f?.GetPlane(); var f2 = plane?.Convert(f);
+            if (f2 != null) targets.Add(new Target { Guid = p.Guid, Name = Name(p), Type = p.PanelType, Plane = plane, Face2D = f2 });
+        }
+        return targets;
+    }
+
+    static Polygon2D External(Target self)
+    {
+        var pts = (self?.Face2D.ExternalEdge2D as ISegmentable2D)?.GetPoints();
+        if (pts == null || pts.Count < 3) return null;
+        var e = new Polygon2D(pts);
+        if (e.GetOrientation() == SAM.Geometry.Orientation.Clockwise) e.Reverse();
+        return e;
+    }
+
+    // targets <case> <label> <source>: per CCW edge of <source>, every target within 0.05 of parallel and snapDistance.
+    static int Targets(string casePath, string label, string source)
+    {
+        var panels = SAM.Core.Convert.ToSAM<Panel>(Path.Combine(casePath, label + "-extracted.json")).ToList();
+        var targets = Targets(panels);
+        var self = targets.Find(x => x.Name == source);
+        var pts = External(self).GetPoints();
+        int n = pts.Count;
+        for (int k = 0; k < n; k++)
+        {
+            Point2D a = pts[k], b = pts[(k + 1) % n];
+            var dir = new Vector2D(a, b).Unit; var outward = new Vector2D(dir.Y, -dir.X);
+            var mid = new Point2D((a.X + b.X) / 2, (a.Y + b.Y) / 2);
+            var mid3 = self.Plane.Convert(mid);
+            var dir3 = new Vector3D(self.Plane.Convert(a), self.Plane.Convert(b)).Unit;
+            var out3 = new Vector3D(mid3, self.Plane.Convert(mid.GetMoved(outward))).Unit;
+            var wa = self.Plane.Convert(a); var wb = self.Plane.Convert(b);
+            Console.WriteLine($"edge {k}-{(k + 1) % n}: 2D ({a.X:F4},{a.Y:F4})->({b.X:F4},{b.Y:F4}) world ({wa.X:F4},{wa.Y:F4})->({wb.X:F4},{wb.Y:F4}) len {a.Distance(b):F4} dir3 ({dir3.X:F5},{dir3.Y:F5},{dir3.Z:F5})");
+            foreach (var t in targets)
+            {
+                if (t.Guid == self.Guid) continue;
+                var nrm = t.Plane.Normal;
+                double par = Math.Abs(dir3.DotProduct(nrm));
+                double den = out3.DotProduct(nrm);
+                if (par > 0.05 || Math.Abs(den) < 0.05) continue;
+                double tt = new Vector3D(mid3, t.Plane.Origin).DotProduct(nrm) / den;
+                if (Math.Abs(tt) > 0.3) continue;
+                var js = new List<string>();
+                foreach (double f in Samples)
+                {
+                    var s = self.Plane.Convert(new Point2D(a.X + (b.X - a.X) * f, a.Y + (b.Y - a.Y) * f));
+                    var m = new Point3D(s.X + out3.X * tt, s.Y + out3.Y * tt, s.Z + out3.Z * tt);
+                    js.Add(t.Face2D.Distance(t.Plane.Convert(m), 1e-6).ToString("F3"));
+                }
+                bool used = par <= 1e-3 && Math.Abs(tt) > 1e-6 && js.Any(x => double.Parse(x) <= 0.3);
+                Console.WriteLine($"   {(used ? "USE " : "    ")}{t.Name} {t.Type} par {par:E2} t {tt:F4} faceDist[{string.Join(",", js)}]");
+            }
+        }
+        return 0;
+    }
+
+    // copydump <case> <out> <variant>: the probe copy of SnapToJunctions over F and R, written like snapdump.
+    static int CopyDump(string casePath, string output, string variant)
+    {
+        Variant = variant;
+        Directory.CreateDirectory(output);
+        foreach (var label in new[] { "F", "R" })
+        {
+            var panels = SAM.Core.Convert.ToSAM<Panel>(Path.Combine(casePath, label + "-extracted.json")).ToList();
+            Log = new List<string>();
+            var result = CopySnapAll(panels, out var collapsed);
+            var lines = new List<string>();
+            foreach (var p in result.OrderBy(x => Name(x), StringComparer.Ordinal).ThenBy(x => x.Guid))
+            {
+                var face = p.GetFace3D(); var b = face.GetBoundingBox();
+                var v = ((ISegmentable3D)face.GetExternalEdge3D()).GetPoints();
+                int holes = face.GetInternalEdge3Ds()?.Count ?? 0;
+                lines.Add(string.Format(CultureInfo.InvariantCulture, "{0}\t{1}\t{2}\t{3:F6}\tv{4}\th{5}\t{6:F6},{7:F6},{8:F6}\t{9:F6},{10:F6},{11:F6}", Name(p), p.Guid, p.PanelType, p.GetArea(), v.Count, holes, b.Min.X, b.Min.Y, b.Min.Z, b.Max.X, b.Max.Y, b.Max.Z));
+            }
+            File.WriteAllLines(Path.Combine(output, label + "-snapped.tsv"), lines);
+            File.WriteAllLines(Path.Combine(output, label + "-log.txt"), Log);
+            File.WriteAllLines(Path.Combine(output, label + "-collapsed.txt"), collapsed);
+            Console.WriteLine($"{label}: {panels.Count} -> {result.Count}; collapsed {collapsed.Count}; repairs {Log.Count}");
+        }
+        return 0;
+    }
+
+    static List<Panel> CopySnapAll(List<Panel> panels, out List<string> collapsedNames)
+    {
+        const double snapDistance = 0.3, tol = Tolerance.Distance;
+        panels = panels.Where(x => x != null && x.GetFace3D() != null).ToList();
+        var targets = Targets(panels);
+        int count = panels.Count;
+        var selves = new Target[count]; var externals = new Polygon2D[count];
+        for (int i = 0; i < count; i++)
+        {
+            var self = targets.Find(x => x.Guid == panels[i].Guid);
+            var e = External(self);
+            if (self == null || e == null) continue;
+            selves[i] = self; externals[i] = e;
+        }
+        var dropped = new HashSet<Guid>(); var states = new List<HashSet<Guid>> { dropped };
+        var snapped = new Polygon2D[count];
+        int pass = 0;
+        while (true)
+        {
+            pass++;
+            var tp = targets.FindAll(x => !dropped.Contains(x.Guid));
+            var collapsed = new HashSet<Guid>();
+            var log = new List<string>();
+            for (int i = 0; i < count; i++)
+            {
+                Log = new List<string>();
+                snapped[i] = selves[i] == null ? null : CopySnap(externals[i], selves[i], tp, snapDistance, tol);
+                log.AddRange(Log.Select(x => selves[i].Name + " " + x));
+                if (selves[i] != null && snapped[i] == null) collapsed.Add(panels[i].Guid);
+            }
+            Log = log;
+            if (collapsed.SetEquals(dropped)) break;
+            if (states.Any(x => x.SetEquals(collapsed)) || pass >= 10) throw new Exception("not settled");
+            states.Add(collapsed); dropped = collapsed;
+        }
+        var result = new List<Panel>(); collapsedNames = new List<string>();
+        for (int i = 0; i < count; i++)
+        {
+            var panel = panels[i];
+            if (selves[i] == null) { result.Add(SAM.Analytical.Create.Panel(panel)); continue; }
+            if (snapped[i] == null) { collapsedNames.Add(Name(panel)); continue; }
+            var f2 = SAM.Geometry.Planar.Create.Face2D(snapped[i], selves[i].Face2D.InternalEdge2Ds);
+            var f3 = f2 == null ? null : selves[i].Plane.Convert(f2);
+            var sp = f3 == null || !f3.IsValid() ? null : SAM.Analytical.Create.Panel(panel.Guid, panel, f3, null, false);
+            result.Add(sp ?? SAM.Analytical.Create.Panel(panel));
+        }
+        return result;
+    }
+
+    static Polygon2D CopySnap(Polygon2D external, Target self, IEnumerable<Target> targets, double snapDistance, double tol)
+    {
+        var points = external.GetPoints(); int count = points.Count;
+        var lp = new Point2D[count]; var ld = new Vector2D[count]; var best_ = new double[count];
+        for (int k = 0; k < count; k++)
+        {
+            Point2D a = points[k], b = points[(k + 1) % count];
+            var direction = new Vector2D(a, b).Unit; var outward = new Vector2D(direction.Y, -direction.X);
+            var middle = new Point2D((a.X + b.X) / 2, (a.Y + b.Y) / 2);
+            var middle3D = self.Plane.Convert(middle);
+            var direction3D = new Vector3D(self.Plane.Convert(a), self.Plane.Convert(b)).Unit;
+            var outward3D = new Vector3D(middle3D, self.Plane.Convert(middle.GetMoved(outward))).Unit;
+            double ahead = 0, behind = double.NegativeInfinity;
+            foreach (var target in targets)
+            {
+                if (target.Guid == self.Guid) continue;
+                var normal = target.Plane.Normal;
+                if (Math.Abs(direction3D.DotProduct(normal)) > 1e-3) continue;
+                double den = outward3D.DotProduct(normal);
+                if (Math.Abs(den) < 0.05) continue;
+                double t = new Vector3D(middle3D, target.Plane.Origin).DotProduct(normal) / den;
+                if (Math.Abs(t) <= tol || Math.Abs(t) > snapDistance) continue;
+                bool junction = false;
+                foreach (double f in Samples)
+                {
+                    var s = self.Plane.Convert(new Point2D(a.X + (b.X - a.X) * f, a.Y + (b.Y - a.Y) * f));
+                    var m = new Point3D(s.X + outward3D.X * t, s.Y + outward3D.Y * t, s.Z + outward3D.Z * t);
+                    if (target.Face2D.Distance(target.Plane.Convert(m), tol) <= snapDistance) { junction = true; break; }
+                }
+                if (!junction) continue;
+                if (t > 0) ahead = Math.Max(ahead, t); else behind = Math.Max(behind, t);
+            }
+            double best = ahead > 0 ? ahead : (double.IsNegativeInfinity(behind) ? 0 : behind);
+            best_[k] = best;
+            lp[k] = middle.GetMoved(outward * best); ld[k] = direction;
+        }
+
+        var snapped = new List<Point2D>();
+        var corners = new Point2D[count];
+        for (int k = 0; k < count; k++)
+        {
+            int j = (k - 1 + count) % count;
+            double cross = ld[j].X * ld[k].Y - ld[j].Y * ld[k].X;
+            if (Math.Abs(cross) < 1e-9)
+            {
+                var off = new Vector2D(points[k], lp[k]);
+                double along = off.X * ld[k].X + off.Y * ld[k].Y;
+                corners[k] = lp[k].GetMoved(ld[k] * -along);
+                continue;
+            }
+            double s = ((lp[k].X - lp[j].X) * ld[k].Y - (lp[k].Y - lp[j].Y) * ld[k].X) / cross;
+            corners[k] = lp[j].GetMoved(ld[j] * s);
+        }
+
+        // rev / revn: a snapped edge that runs backwards by more than the tolerance; its corner that moved farther from its
+        // own vertex is the runaway one and gets a step. revn additionally requires that corner to be a near-parallel one
+        // (moved farther than snapDistance).
+        var bevel = new bool[count];
+        if (Variant == "rev" || Variant == "revn" || Variant == "revs")
+        {
+            for (int e = 0; e < count; e++)
+            {
+                int f = (e + 1) % count;
+                double along = (corners[f].X - corners[e].X) * ld[e].X + (corners[f].Y - corners[e].Y) * ld[e].Y;
+                if (!(along < -tol)) continue;
+                double de = corners[e].Distance(points[e]), df = corners[f].Distance(points[f]);
+                int r = de >= df ? e : f;
+                if (Variant == "revn" && Math.Max(de, df) <= snapDistance) { Log.Add($"edge {e}: reversed {along:G4} but no corner moved > snapDistance ({de:F4}/{df:F4})"); continue; }
+                if (Variant == "revs") { int rj = (r - 1 + count) % count; double step = Project(points[r], lp[rj], ld[rj]).Distance(Project(points[r], lp[r], ld[r])); if (!(-along > step)) { Log.Add($"edge {e}: reversed {along:G4} not longer than the step {step:F4} at vertex {r}: kept"); continue; } }
+                Log.Add($"edge {e}: reversed {along:G4}, corners off {de:F4}/{df:F4} -> step at vertex {r}");
+                bevel[r] = true;
+            }
+        }
+
+        for (int k = 0; k < count; k++)
+        {
+            int j = (k - 1 + count) % count;
+            if (bevel[k])
+            {
+                var pj = Project(points[k], lp[j], ld[j]); var pk = Project(points[k], lp[k], ld[k]);
+                Log.Add($"vertex {k}: moves {best_[j]:F4}/{best_[k]:F4} corner off by {corners[k].Distance(points[k]):F4} -> step {pj.Distance(pk):F4}");
+                snapped.Add(pj); snapped.Add(pk);
+                continue;
+            }
+            if (Variant != "none" && Variant != "rev" && Variant != "revn" && Variant != "revs" && Repair(points, lp, ld, best_, j, k, corners[k], snapDistance, tol, out var qj, out var qk))
+            {
+                Log.Add($"vertex {k}: moves {best_[j]:F4}/{best_[k]:F4} corner off by {corners[k].Distance(points[k]):F4} -> step {qj.Distance(qk):F4}");
+                snapped.Add(qj); snapped.Add(qk);
+                continue;
+            }
+            snapped.Add(corners[k]);
+        }
+
+        snapped = Merge(snapped, tol);
+        if (self.Name == Environment.GetEnvironmentVariable("PANEL")) for (int q = 0; q < snapped.Count; q++) { var w = self.Plane.Convert(snapped[q]); Log.Add($"pt {q}: ({snapped[q].X:F6}, {snapped[q].Y:F6}) world ({w.X:F6}, {w.Y:F6}) edge {snapped[q].Distance(snapped[(q + 1) % snapped.Count]):F6}"); }
+        if (snapped.Count < 3) return null;
+        var polygon = new Polygon2D(snapped);
+        double perimeter = polygon.Perimeter();
+        double area = 0; for (int k = 0; k < snapped.Count; k++) { var a = snapped[k]; var b = snapped[(k + 1) % snapped.Count]; area += a.X * b.Y - b.X * a.Y; }
+        area /= 2;
+        if (!(perimeter > 0) || !(area > 0) || 2 * area / perimeter <= tol) return null;
+        for (int i = 0; i < snapped.Count; i++) for (int jj = i + 2; jj < snapped.Count; jj++)
+        {
+            if (i == 0 && jj == snapped.Count - 1) continue;
+            Point2D a = snapped[i], b = snapped[(i + 1) % snapped.Count], d = snapped[jj], e = snapped[(jj + 1) % snapped.Count];
+            double sd = Side(a, b, d), se = Side(a, b, e), sa = Side(d, e, a), sb = Side(d, e, b);
+            if (sd * se < 0 && sa * sb < 0) Log.Add($"CROSS edges {i}-{(i + 1) % snapped.Count} and {jj}-{(jj + 1) % snapped.Count}: sides {sd:G4} {se:G4} / {sa:G4} {sb:G4}");
+        }
+        return polygon;
+    }
+
+    static List<Point2D> Merge(List<Point2D> points, double tol)
+    {
+        int count = points.Count, start = -1;
+        for (int k = 0; k < count; k++) if (points[(k - 1 + count) % count].Distance(points[k]) > tol) { start = k; break; }
+        var result = new List<Point2D>();
+        if (start == -1) return result;
+        for (int n = 0; n < count; n++) { int k = (start + n) % count; if (n == 0 || points[(k - 1 + count) % count].Distance(points[k]) > tol) result.Add(points[k]); }
+        return result;
+    }
+
+    static Point2D Project(Point2D p, Point2D linePoint, Vector2D lineDirection)
+    {
+        var v = new Vector2D(linePoint, p); double along = v.X * lineDirection.X + v.Y * lineDirection.Y;
+        return linePoint.GetMoved(lineDirection * along);
+    }
+
+    // Candidate repairs, decided per corner. Returns the two step vertices (end of moved line j, start of moved line k).
+    static bool Repair(List<Point2D> points, Point2D[] lp, Vector2D[] ld, double[] best, int j, int k, Point2D corner, double snapDistance, double tol, out Point2D pj, out Point2D pk)
+    {
+        pj = pk = null;
+        int count = points.Count;
+        Point2D v = points[k];
+        // The corner must stay on the moved edges: along line j it may not pass the far end of edge j's own start
+        // (points[j]) backwards, and along line k it may not pass edge k's end (points[k+1]).
+        Point2D aj = Project(points[j], lp[j], ld[j]);       // start of moved edge j
+        Point2D bk = Project(points[(k + 1) % count], lp[k], ld[k]); // end of moved edge k
+        double alongJ = (corner.X - aj.X) * ld[j].X + (corner.Y - aj.Y) * ld[j].Y; // > 0 keeps edge j forward
+        double alongK = (bk.X - corner.X) * ld[k].X + (bk.Y - corner.Y) * ld[k].Y; // > 0 keeps edge k forward
+        bool runaway;
+        switch (Variant)
+        {
+            case "flip": runaway = alongJ < -tol || alongK < -tol; break;            // a moved edge would turn back
+            case "far": runaway = corner.Distance(v) > snapDistance * 2; break;        // corner moved more than 2x max move
+            default: throw new Exception("variant " + Variant);
+        }
+        if (!runaway) return false;
+        pj = Project(v, lp[j], ld[j]);
+        pk = Project(v, lp[k], ld[k]);
+        return true;
+    }
+}

@@ -1,0 +1,93 @@
+// Panel-level diff of two saved native-replay models (2026-12-07). Scratch only.
+//   modeldiff <base model.json> <base rooms.tsv> <fix model.json> <fix rooms.tsv> <out.txt>
+// Spaces are renamed per run ("Cell N"), so each is keyed by its room set from rooms.tsv (else volume + box).
+// Each panel is keyed by (its spaces, type, construction, plane). Per key the panel count and total area are compared.
+// Panels with an identical twin (same key, area and box to 1e-4) are matched first; the rest are listed.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using SAM.Analytical;
+using SAM.Geometry.Spatial;
+
+static partial class Program
+{
+    sealed class Row { public string Key, Box; public double Area; public string Type, Construction, Spaces; public int Vertices, Holes; }
+
+    static List<Row> ModelRows(string modelJson, string roomsTsv)
+    {
+        // rooms.tsv: room, cell, closed, volume, naked. Cell names are not those of model.json in every run, so label by volume.
+        var rooms = File.ReadAllLines(roomsTsv).Select(l => l.Split('	')).Where(a => a.Length > 3 && a[3] != "-")
+            .GroupBy(a => a[3]).ToDictionary(g => g.Key, g => string.Join(" + ", g.Select(a => a[0]).OrderBy(x => x, StringComparer.Ordinal)));
+        var model = SAM.Core.Convert.ToSAM<AnalyticalModel>(modelJson).First();
+        var ac = model.AdjacencyCluster;
+        string SpaceKey(Space s)
+        {
+            var shell = ac.Shell(s); var b = shell?.GetBoundingBox();
+            if (b == null) return "{" + s.Name + " no shell}";
+            string v = Math.Round(shell.Volume(), 3).ToString("0.###");
+            return $"{{vol {v} min ({b.Min.X:0.00},{b.Min.Y:0.00},{b.Min.Z:0.00}) {(rooms.TryGetValue(v, out string r) ? r : "no room")}}}";
+        }
+        var rows = new List<Row>();
+        foreach (var p in ac.GetPanels())
+        {
+            var f = p.GetFace3D(); var pl = f.GetPlane(); var n = pl.Normal; var b = f.GetBoundingBox();
+            // orientation-free plane key: unit normal made canonical (first non-zero component positive) and offset
+            double nx = n.X, ny = n.Y, nz = n.Z;
+            // sign from the dominant component, so a winding flip or a 1e-6 tilt gives the same key
+            double ax = Math.Abs(nx), ay = Math.Abs(ny), az = Math.Abs(nz);
+            int sgn = ax >= ay && ax >= az ? Math.Sign(nx) : ay >= az ? Math.Sign(ny) : Math.Sign(nz);
+            nx *= sgn; ny *= sgn; nz *= sgn;
+            double d = nx * pl.Origin.X + ny * pl.Origin.Y + nz * pl.Origin.Z;
+            var spaces = string.Join(" | ", (ac.GetSpaces(p) ?? new List<Space>()).Select(SpaceKey).OrderBy(x => x, StringComparer.Ordinal));
+            string construction = p.Construction?.Name ?? "(none)";
+            rows.Add(new Row
+            {
+                Type = p.PanelType.ToString(), Construction = construction, Spaces = spaces, Area = f.GetArea(),
+                Key = ($"{p.PanelType} {construction} plane n({nx:0.000},{ny:0.000},{nz:0.000}) d {d:0.000}").Replace("-0.000", "0.000") + " :: " + spaces,
+                Box = $"({b.Min.X:0.0000},{b.Min.Y:0.0000},{b.Min.Z:0.0000})-({b.Max.X:0.0000},{b.Max.Y:0.0000},{b.Max.Z:0.0000})",
+                Vertices = ((ISegmentable3D)f.GetExternalEdge3D()).GetPoints().Count, Holes = f.GetInternalEdge3Ds()?.Count ?? 0,
+            });
+        }
+        return rows;
+    }
+
+    static int ModelDiff(string baseModel, string baseRooms, string fixModel, string fixRooms, string outFile)
+    {
+        var a = ModelRows(baseModel, baseRooms); var b = ModelRows(fixModel, fixRooms);
+        var lines = new List<string>
+        {
+            $"base {baseModel}: {a.Count} panels, area {a.Sum(r => r.Area):0.0000}",
+            $"fix  {fixModel}: {b.Count} panels, area {b.Sum(r => r.Area):0.0000}",
+            $"panel delta {b.Count - a.Count}, area delta {b.Sum(r => r.Area) - a.Sum(r => r.Area):0.0000}",
+        };
+        foreach (var t in a.Select(r => r.Type).Concat(b.Select(r => r.Type)).Distinct().OrderBy(x => x))
+            lines.Add($"  type {t}: {a.Count(r => r.Type == t)} -> {b.Count(r => r.Type == t)} panels, area {a.Where(r => r.Type == t).Sum(r => r.Area):0.0000} -> {b.Where(r => r.Type == t).Sum(r => r.Area):0.0000}");
+        // one-to-one twins
+        var restA = a.ToList(); var restB = new List<Row>();
+        foreach (var r in b)
+        {
+            int i = restA.FindIndex(x => x.Key == r.Key && x.Box == r.Box && Math.Abs(x.Area - r.Area) < 1e-4);
+            if (i >= 0) restA.RemoveAt(i); else restB.Add(r);
+        }
+        lines.Add($"identical twins: {b.Count - restB.Count}; unmatched base {restA.Count}, unmatched fix {restB.Count}");
+        var keys = restA.Select(r => r.Key).Concat(restB.Select(r => r.Key)).Distinct().OrderBy(x => x, StringComparer.Ordinal).ToList();
+        int conserved = 0;
+        foreach (var k in keys)
+        {
+            var ka = a.Where(r => r.Key == k).ToList(); var kb = b.Where(r => r.Key == k).ToList();
+            double sa = ka.Sum(r => r.Area), sb = kb.Sum(r => r.Area);
+            bool ok = Math.Abs(sa - sb) < 1e-3;
+            if (ok) conserved++;
+            lines.Add("");
+            lines.Add($"KEY {k}");
+            lines.Add($"  base {ka.Count} panels {sa:0.0000} m2 -> fix {kb.Count} panels {sb:0.0000} m2  {(ok ? "AREA CONSERVED" : $"AREA DIFFERS {sb - sa:+0.0000;-0.0000}")}");
+            foreach (var r in restA.Where(r => r.Key == k)) lines.Add($"    - base {r.Area:0.0000} box {r.Box} v{r.Vertices} h{r.Holes}");
+            foreach (var r in restB.Where(r => r.Key == k)) lines.Add($"    + fix  {r.Area:0.0000} box {r.Box} v{r.Vertices} h{r.Holes}");
+        }
+        lines.Insert(3, $"changed keys {keys.Count}: area conserved in {conserved}, differs in {keys.Count - conserved}");
+        File.WriteAllLines(outFile, lines);
+        foreach (var l in lines.Take(12)) Console.WriteLine(l);
+        return 0;
+    }
+}

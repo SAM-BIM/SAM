@@ -1,0 +1,81 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using SAM.Core;
+using SAM.Geometry.Spatial;
+using SAM.Analytical;
+
+static partial class Program
+{
+    static int Main(string[] args)
+    {
+        AppDomain.CurrentDomain.AssemblyResolve += (_, e) => { var path = Path.Combine(args[0], new AssemblyName(e.Name).Name + ".dll"); return File.Exists(path) ? Assembly.LoadFrom(path) : null; };
+        return Run(args);
+    }
+
+    static int Run(string[] args)
+    {
+        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+        foreach (var assembly in new[] { typeof(Panel).Assembly, typeof(Shell).Assembly, typeof(Diagnostics).Assembly })
+            Console.WriteLine($"{assembly.GetName().Name}: {assembly.Location}");
+        if (args[1] == "overlap") return Overlap(args[2], args[3]);
+        if (args[1] == "modeldiff") return ModelDiff(args[2], args[3], args[4], args[5], args[6]);
+        if (args[1] == "synth") return Synth();
+        if (args[1] == "synthdebug") return SynthDebug(double.Parse(args[2]));
+        if (args[1] == "targets") return Targets(args[2], args[3], args[4]);
+        if (args[1] == "copydump") return CopyDump(args[2], args[3], args[4]);
+        if (args[1] == "trace") return TraceSaved(args[2]);
+        if (args[1] == "snapdump") return SnapDump(args[2], args[3]);
+        if (args[1] == "inspect") return Inspect(args[2], args[3], args[4]);
+        if (args[1] == "shared") return Shared(args[2], args[3], args[4]);
+        var shells = SAM.Core.Convert.ToSAM<Shell>(Path.Combine(args[1], "shells.json")).ToList();
+        var openings = SAM.Core.Convert.ToSAM<IJSAMObject>(Path.Combine(args[1], "apertures.json")).OfType<ISAMGeometry3D>().ToList();
+        var stored = Extract(shells, openings);
+        var reversed = Extract(shells.Select(s => s == null ? null : new Shell(s.Face3Ds.AsEnumerable().Reverse().ToList())).ToList(), openings);
+        foreach (var (label, panels) in new[] { ("F", stored), ("R", reversed) })
+            foreach (var source in new[] { "#5", "#85" })
+                Print(label + " extraction", panels.Where(p => Name(p) == source));
+        Snap("F", stored, args[2]);
+        Snap("R", reversed, args[2]);
+        Snap("F minus #5", stored.Where(p => Name(p) != "#5").ToList(), args[2]);
+        var restoredStrip = reversed.ToList();
+        restoredStrip.InsertRange(restoredStrip.FindIndex(p => int.Parse(Name(p).Substring(1)) > 5), stored.Where(p => Name(p) == "#5"));
+        Snap("R plus #5", restoredStrip, args[2]);
+        Snap("R with F #85", reversed.Select(p => Name(p) == "#85" ? stored.Single(q => Name(q) == "#85") : p).ToList(), args[2]);
+        Snap("F with R #85", stored.Select(p => Name(p) == "#85" ? reversed.Single(q => Name(q) == "#85") : p).ToList(), args[2]);
+        return 0;
+    }
+
+    static List<Panel> Extract(List<Shell> shells, List<ISAMGeometry3D> openings)
+    {
+        var diagnostics = new Diagnostics(DiagnosticDetail.Standard);
+        return shells.PanelsBySolids(diagnostics, openings, 0.04, 0.2, true, Enumerable.Range(0, shells.Count).Select(i => "#" + i).ToList(), null, null, 0.01).SelectMany(p => p).ToList();
+    }
+
+    static string Name(Panel panel) => panel.TryGetValue(PanelSourceParameter.SourceName, out string name) ? name : "";
+
+    static void Snap(string label, List<Panel> panels, string output)
+    {
+        var diagnostics = new Diagnostics(DiagnosticDetail.Standard);
+        var result = panels.SnapToJunctions(diagnostics, 0.3);
+        Console.WriteLine($"{label}: {panels.Count} -> {result.Count}");
+        Print(label + " snapped", result.Where(p => Name(p) == "#85"));
+        foreach (var diag in diagnostics.Where(d => d.Subject == "Panel '#85'")) Console.WriteLine($"{diag.Code}: {diag.Message}");
+        if (label == "F" || label == "R") SAM.Core.Convert.ToFile(panels, Path.Combine(output, label + "-extracted.json"));
+    }
+
+    static void Print(string label, IEnumerable<Panel> panels)
+    {
+        foreach (var p in panels)
+        {
+            var face = p.GetFace3D();
+            var bounds = face.GetBoundingBox();
+            var vertices = ((ISegmentable3D)face.GetExternalEdge3D()).GetPoints();
+            Console.WriteLine($"{label} {Name(p)} {p.PanelType} area {p.GetArea():F6}, origin {face.GetPlane().Origin}, normal {face.GetPlane().Normal}, bounds {bounds.Min} to {bounds.Max}, vertices {vertices.Count}");
+        }
+    }
+}
+

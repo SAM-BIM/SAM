@@ -1,0 +1,41 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using SAM.Core;
+using SAM.Geometry.Planar;
+using SAM.Geometry.Spatial;
+using SAM.Analytical;
+
+static partial class Program
+{
+    // Snaps <case>/<label>-extracted.json and prints, for panel <source> (before and after), the outer loop in its own plane
+    // with each edge's length, the signed area, and every pair of non-neighbour edges whose ends lie on opposite sides of
+    // the other's line (with the four side distances).
+    static int Inspect(string casePath, string label, string source)
+    {
+        var panels = SAM.Core.Convert.ToSAM<Panel>(Path.Combine(casePath, label + "-extracted.json")).ToList();
+        var result = panels.SnapToJunctions(new Diagnostics(), 0.3);
+        foreach (var (tag, p) in new[] { ("input", panels.Find(x => Name(x) == source)), ("snapped", result.Find(x => Name(x) == source)) })
+        {
+            if (p == null) { Console.WriteLine($"{tag}: absent"); continue; }
+            var face = p.GetFace3D(); var plane = face.GetPlane();
+            var pts = ((ISegmentable3D)face.GetExternalEdge3D()).GetPoints().ConvertAll(x => plane.Convert(x));
+            double area = 0; for (int k = 0; k < pts.Count; k++) { var a = pts[k]; var b = pts[(k + 1) % pts.Count]; area += a.X * b.Y - b.X * a.Y; }
+            Console.WriteLine($"{tag}: {p.PanelType} area {p.GetArea():R} signed {area / 2:R} holes {face.GetInternalEdge3Ds()?.Count ?? 0} vertices {pts.Count} normal {plane.Normal}");
+            for (int k = 0; k < pts.Count; k++) { var w = plane.Convert(pts[k]); Console.WriteLine($"  {k}: ({pts[k].X:R}, {pts[k].Y:R})  world ({w.X:F6}, {w.Y:F6}, {w.Z:F6})  edge {pts[k].Distance(pts[(k + 1) % pts.Count]):R}"); }
+            int n = pts.Count;
+            for (int i = 0; i < n; i++) for (int j = i + 2; j < n; j++)
+            {
+                if (i == 0 && j == n - 1) continue;
+                Point2D a = pts[i], b = pts[(i + 1) % n], d = pts[j], e = pts[(j + 1) % n];
+                double sd = Side(a, b, d), se = Side(a, b, e), sa = Side(d, e, a), sb = Side(d, e, b);
+                if (sd * se < 0 && sa * sb < 0) Console.WriteLine($"  crossing edges {i}-{(i + 1) % n} and {j}-{(j + 1) % n}: sides {sd:G4} {se:G4} / {sa:G4} {sb:G4}");
+            }
+        }
+        return 0;
+    }
+
+    static double Side(Point2D s, Point2D t, Point2D p) { double l = s.Distance(t); return l > 0 ? ((t.X - s.X) * (p.Y - s.Y) - (t.Y - s.Y) * (p.X - s.X)) / l : 0; }
+}

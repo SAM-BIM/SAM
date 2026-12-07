@@ -1,0 +1,168 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using SAM.Analytical;
+using SAM.Core;
+using SAM.Geometry.Planar;
+using SAM.Geometry.Spatial;
+using Geometry = SAM.Geometry;
+using Plane = SAM.Geometry.Spatial.Plane;
+
+static partial class Program
+{
+    private record SnapTarget(Guid Guid, string Name, Plane Plane, Face2D Face2D);
+    private static readonly double[] EdgeSamples = { 0.5, 0, 1, 0.25, 0.75 };
+
+    static int TraceSaved(string output)
+    {
+        var f = SAM.Core.Convert.ToSAM<Panel>(Path.Combine(output, "F-extracted.json")).ToList();
+        var r = SAM.Core.Convert.ToSAM<Panel>(Path.Combine(output, "R-extracted.json")).ToList();
+        foreach (var panels in new[] { f, r, r.Select(p => Name(p) == "#85" ? f.Single(q => Name(q) == "#85") : p).ToList() })
+        {
+            var settled = panels.SnapToJunctions(new Diagnostics(DiagnosticDetail.Standard), 0.3).Select(p => p.Guid).ToHashSet();
+            var targets = panels.Where(p => p.PanelType != PanelType.Air).Select(p => { var face = p.GetFace3D(); var plane = face.GetPlane(); return new SnapTarget(p.Guid, Name(p), plane, plane.Convert(face)); }).Where(t => t.Face2D != null).ToList();
+            var self = targets.Single(t => t.Name == "#85");
+            var external = new Polygon2D(((ISegmentable2D)self.Face2D.ExternalEdge2D).GetPoints());
+            if (external.GetOrientation() == Geometry.Orientation.Clockwise) external.Reverse();
+            int trim = 0, extend = 0;
+            Console.WriteLine($"comparison input={panels.Count} survives={settled.Contains(self.Guid)} tolerance={Tolerance.Distance:G9}");
+            Console.WriteLine("First pass");
+            TraceSnap(external, self, targets, 0.3, Tolerance.Distance, ref extend, ref trim);
+            Console.WriteLine("Settled pass");
+            TraceSnap(external, self, targets.Where(t => settled.Contains(t.Guid)), 0.3, Tolerance.Distance, ref extend, ref trim);
+        }
+        return 0;
+    }
+        private static Polygon2D TraceSnap(Polygon2D external, SnapTarget self, IEnumerable<SnapTarget> targets, double snapDistance, double tolerance_Distance, ref int extended, ref int trimmed)
+        {
+            List<Point2D> points = external.GetPoints();
+            int count = points.Count;
+            Point2D[] linePoints = new Point2D[count];
+            Vector2D[] lineDirections = new Vector2D[count];
+            for (int k = 0; k < count; k++)
+            {
+                Point2D a = points[k], b = points[(k + 1) % count];
+                Vector2D direction = new Vector2D(a, b).Unit;
+                Vector2D outward = new Vector2D(direction.Y, -direction.X);
+                Point2D middle = new Point2D((a.X + b.X) / 2, (a.Y + b.Y) / 2);
+
+                Point3D middle3D = self.Plane.Convert(middle);
+                Vector3D direction3D = new Vector3D(self.Plane.Convert(a), self.Plane.Convert(b)).Unit;
+                Vector3D outward3D = new Vector3D(middle3D, self.Plane.Convert(middle.GetMoved(outward))).Unit;
+
+                double ahead = 0, behind = double.NegativeInfinity; string aheadName = "none", behindName = "none";
+                foreach (SnapTarget target in targets)
+                {
+                    if (target.Guid == self.Guid)
+                    {
+                        continue;
+                    }
+
+                    Vector3D normal = target.Plane.Normal;
+                    if (System.Math.Abs(direction3D.DotProduct(normal)) > 1e-3)
+                    {
+                        continue; // the edge must run parallel to the target plane
+                    }
+
+                    double denominator = outward3D.DotProduct(normal);
+                    if (System.Math.Abs(denominator) < 0.05)
+                    {
+                        continue;
+                    }
+
+                    double t = new Vector3D(middle3D, target.Plane.Origin).DotProduct(normal) / denominator;
+                    if (System.Math.Abs(t) <= tolerance_Distance || System.Math.Abs(t) > snapDistance)
+                    {
+                        continue;
+                    }
+
+                    // A real junction: the target's face is near the moved edge somewhere along it, not only at its
+                    // middle (a slab with a void at the facade still meets the wall at both ends of its edge).
+                    bool junction = false;
+                    foreach (double factor in EdgeSamples)
+                    {
+                        Point3D sample = self.Plane.Convert(new Point2D(a.X + (b.X - a.X) * factor, a.Y + (b.Y - a.Y) * factor));
+                        Point3D moved = new Point3D(sample.X + outward3D.X * t, sample.Y + outward3D.Y * t, sample.Z + outward3D.Z * t);
+                        if (target.Face2D.Distance(target.Plane.Convert(moved), tolerance_Distance) <= snapDistance)
+                        {
+                            junction = true;
+                            break;
+                        }
+                    }
+
+                    if (!junction)
+                    {
+                        continue; // no real junction there: the target's face is not near this edge
+                    }
+
+                    if (t > 0)
+                    {
+                        if (t > ahead) { ahead = t; aheadName = target.Name; }
+                    }
+                    else
+                    {
+                        if (t > behind) { behind = t; behindName = target.Name; }
+                    }
+                }
+
+                double best = ahead > 0 ? ahead : (double.IsNegativeInfinity(behind) ? 0 : behind);
+                if (best > 0)
+                {
+                    extended++;
+                }
+                else if (best < 0)
+                {
+                    trimmed++;
+                }
+
+                Console.WriteLine($"edge {k} {self.Plane.Convert(a)} -> {self.Plane.Convert(b)} [{aheadName} {ahead:G9}, {behindName} {behind:G9}], move {best:G9} to {self.Plane.Convert(middle.GetMoved(outward * best))}");
+                linePoints[k] = middle.GetMoved(outward * best);
+                lineDirections[k] = direction;
+            }
+
+            List<Point2D> snapped = new List<Point2D>();
+            for (int k = 0; k < count; k++)
+            {
+                int j = (k - 1 + count) % count;
+                double cross = lineDirections[j].X * lineDirections[k].Y - lineDirections[j].Y * lineDirections[k].X;
+                if (System.Math.Abs(cross) < 1e-9)
+                {
+                    // Collinear neighbours: keep the vertex, moved onto line k.
+                    Vector2D offset = new Vector2D(points[k], linePoints[k]);
+                    double along = offset.X * lineDirections[k].X + offset.Y * lineDirections[k].Y;
+                    snapped.Add(linePoints[k].GetMoved(lineDirections[k] * -along));
+                    continue;
+                }
+
+                double s = ((linePoints[k].X - linePoints[j].X) * lineDirections[k].Y - (linePoints[k].Y - linePoints[j].Y) * lineDirections[k].X) / cross;
+                snapped.Add(linePoints[j].GetMoved(lineDirections[j] * s));
+            }
+
+            // Opposite edges trimmed onto one junction (or past each other): the panel lies within its neighbours'
+            // thickness and nothing of it is left. Dropped, never returned as a degenerate face. Collapsed means its mean
+            // width (twice the area over the perimeter, a length) is within the distance tolerance, or the outline is
+            // turned inside out; a small but real face is many tolerances wide and is kept.
+            Polygon2D polygon2D = new Polygon2D(snapped);
+            double perimeter = polygon2D.Perimeter();
+            Console.WriteLine($"area={polygon2D.GetArea():G12} perimeter={perimeter:G12} mean width={2 * polygon2D.GetArea() / perimeter:G12} orientation={polygon2D.GetOrientation()}");
+            double signedArea = 0;
+            for (int i = 0; i < snapped.Count; i++)
+            {
+                var vertex = snapped[i];
+                var next = snapped[(i + 1) % snapped.Count];
+                signedArea += vertex.X * next.Y - next.X * vertex.Y;
+            }
+            var rotations = Enumerable.Range(0, snapped.Count).Select(i => new Polygon2D(snapped.Skip(i).Concat(snapped.Take(i)).ToList()).GetOrientation());
+            Console.WriteLine($"signed area={signedArea / 2:G12}; cyclic orientations={string.Join(", ", rotations)}");
+            foreach (var vertex in snapped) Console.WriteLine(self.Plane.Convert(vertex));
+            if (!(perimeter > 0) || 2 * polygon2D.GetArea() / perimeter <= tolerance_Distance || polygon2D.GetOrientation() != Geometry.Orientation.CounterClockwise)
+            {
+                return null;
+            }
+
+            return polygon2D;
+        }
+
+}
+

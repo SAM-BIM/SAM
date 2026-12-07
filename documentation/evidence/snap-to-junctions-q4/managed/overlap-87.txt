@@ -1,0 +1,16 @@
+F unsnapped: #87 SAM area 12.330541, shoelace 12.330541, outline valid True, covered region 12.330541 m2, 10 vertices
+    with #75 (Floor, 5.926201 m2): overlap 0.000000 m2
+F 012ff88a: #87 SAM area 12.410374, shoelace 12.410374, outline valid False, covered region 12.599749 m2, 10 vertices
+    with #69 (Floor, 2.891453 m2): overlap 0.000001 m2 in x -2.1578..-2.1499 y 2.6501..2.6503; vertices (-2.1578,2.6503) (-2.1499,2.6501) (-2.1578,2.6501) (-2.1578,2.6503)
+    with #75 (Floor, 7.287098 m2): overlap 0.000000 m2
+F be843c6b: #87 SAM area 12.899659, shoelace 12.899659, outline valid True, covered region 12.899659 m2, 11 vertices
+    with #69 (Floor, 2.891453 m2): overlap 0.000001 m2 in x -2.1578..-2.1499 y 2.6501..2.6503; vertices (-2.1578,2.6503) (-2.1499,2.6501) (-2.1578,2.6501) (-2.1578,2.6503)
+    with #75 (Floor, 7.287098 m2): overlap 0.214488 m2 in x -3.5517..-3.3811 y -0.0671..1.5549; vertices (-3.3811,-0.0671) (-3.5517,-0.0591) (-3.4754,1.5549) (-3.3811,1.5549) (-3.3811,-0.0671)
+R unsnapped: #87 SAM area 12.330541, shoelace 12.330541, outline valid True, covered region 12.330541 m2, 10 vertices
+    with #75 (Floor, 5.926201 m2): overlap 0.000000 m2
+R 012ff88a: #87 SAM area 12.410374, shoelace 12.410374, outline valid False, covered region 12.599749 m2, 10 vertices
+    with #69 (Floor, 2.891453 m2): overlap 0.000001 m2 in x -2.1578..-2.1499 y 2.6501..2.6503; vertices (-2.1578,2.6503) (-2.1499,2.6501) (-2.1578,2.6501) (-2.1578,2.6503)
+    with #75 (Floor, 7.287098 m2): overlap 0.000000 m2
+R be843c6b: #87 SAM area 12.899659, shoelace 12.899659, outline valid True, covered region 12.899659 m2, 11 vertices
+    with #69 (Floor, 2.891453 m2): overlap 0.000001 m2 in x -2.1578..-2.1499 y 2.6501..2.6503; vertices (-2.1578,2.6503) (-2.1499,2.6501) (-2.1578,2.6501) (-2.1578,2.6503)
+    with #75 (Floor, 7.287098 m2): overlap 0.214488 m2 in x -3.5517..-3.3811 y -0.0671..1.5549; vertices (-3.3811,-0.0671) (-3.5517,-0.0591) (-3.4754,1.5549) (-3.3811,1.5549) (-3.3811,-0.0671)

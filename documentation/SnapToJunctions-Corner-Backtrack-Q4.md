@@ -1,8 +1,13 @@
 # SnapToJunctions corner backtrack (Softhouse C109/C203) — Q4 (2026-12-07)
 
-Status: local branch `fix/snap-to-junctions-orientation-q4` from `sow/2026-Q4` `f8f8eb64`, **not pushed, no PR yet**.
-**Tested content `012ff88a`** (corner backtrack) and **`be843c6b`** (near-parallel step for floors `#87`/`#59`, owner-approved
-2026-12-07; section "Near-parallel step" below). Later commits change this record only. Not merged; no merge is authorised.
+Status: **draft PR SAM-BIM/SAM#234** (branch `fix/snap-to-junctions-orientation-q4` into `sow/2026-Q4`, from `f8f8eb64`).
+It contains two fixes, each separately tested:
+- **`012ff88a`**: corner backtrack.
+- **`be843c6b`**: near-parallel step for floors `#87`/`#59`, owner-approved 2026-12-07 (section "Near-parallel step" below).
+
+Later commits change documentation and evidence only. Hosted CI at `2f389fc7` passed (build, SPDX, test 4049/4049).
+The owner approved the push and the draft PR on 2026-12-07. The PR stays draft: no merge or deployment until the
+remaining evidence has been independently reviewed (section "Owner conditions").
 Investigation and bounded task: SAM-BIM parent `.issue233/softhouse-c109-c203-20261206/REVIEW.md` (machine-local).
 
 ## Problem
@@ -146,19 +151,107 @@ longer than the tolerance alone (6 panels in F and 5 in R); the same with a corn
 | Native Q/A/B, F and R (`438089F8`, 0 `FALLBACK`, all six fix runs load the `be843c6b` build) | gates 47/47, 48/48, 18/18 in all six; **all six room partitions identical to `012ff88a`** (cells, closure, volume, naked); C109/C203 separation kept |
 | Stair Air | complete and identical (5.9072, 5.7423, 5.7141 m2) |
 
-Native effect: 6 or 7 fewer panels per run (for example A-F 347 → 341). The house-D slab between the 79.389 m3 first-floor
-cell and the 216.913 / 217.02 m3 ground cell was two FloorInternal panels: 22.1437 m2 plus a 1.4876 m2 fragment at
-x -3.381..-2.82, y 2.11..4.89 under the old `#87` lobe. It is now one 23.6313 m2 panel, the same total (B-F
-16.4296 + 1.4876 → 17.9172). The house-D ground 216.913 / 217.02 and D102 9.6 / 9.493 order differences remain.
+**Why "backwards run longer than the step" (geometric justification).** The two edges are near-parallel lines j and k at
+angle θ. Line k moves by d_k onto its target, and line j moves by d_j (d_j = 0 for `#87` and `#59`).
+- Their miter corner slides about (d_k − d_j)/tan θ along line k. When that exceeds the edge length L, the corner is past
+  the far end of the edge. The snapped edge then has negative length: it runs backwards by r = (d_k − d_j)/tan θ − L.
+  This is `-along` in the code.
+- There are two outlines to choose from:
+  - **Keep the miter.** The outline folds back over itself by r, and can cross a neighbouring edge (`#87`) or leave a
+    spike (`#59`).
+  - **Step at the vertex.** The moved line j ends at the vertex's foot on it, and the moved line k starts at the vertex's
+    foot on it. The inserted segment has length h, the distance between the two moved lines at the vertex
+    (≈ |d_k − d_j|).
+- Each outline departs from the target lines by one length: the miter by r, the step by h. The rule keeps the smaller
+  departure: it steps if and only if r > h.
 
-Residual, not addressed: under the whole-edge rule, `#87`'s moved edge stays on the skew line south of the wall `#173`
-face, overlapping floor `#75` by about 0.21 m2 (estimate). The unmoved 0–0.03 m gap to wall `#262` is as before. The
-3D solver resolves both, and no room changes.
+Consequences:
+- **No new tolerance.** r and h both come from the snapping itself and scale with the move. The comparison has no
+  threshold, and `tolerance_Distance` still only decides whether an edge runs backwards at all, as before.
+- **Degenerate miters always step.** As θ → 0, r grows like d/θ while h stays about d. For `#87`, d = 0.1998, θ = 2.34°
+  and L = 2.747, so r = 2.155 against h = 0.1998. For `#59`, r = 0.75 against h = 0.175.
+- **Short backtracks are kept.** These are rounding where three lines nearly meet (r of µm) and short edges taken up by a
+  neighbour's 50 mm move (r = 13–41 mm < h = 50 mm). Their outcomes stay as before, confirmed by the per-panel snapdump
+  diff.
+- **The step is bounded.** The outline keeps the original vertex and departs from the target lines by at most h.
+- **Order-independent.** The runaway corner is the one that moved farther from its own vertex, decided per edge on the
+  closed outline, so the result does not depend on the start vertex or the winding.
 
-Reproduce: evidence root `C:\Users\michal\Documents\SAM_daily\2026-10-25-Softthouse\handover\evidence\2026-12-07-snap-near-parallel\`
-(`scripts/build.sh`, `scripts/run.sh fix`, `scripts/compare.sh`). `runs/base-*` are copies of the `012ff88a` runs from
-`2026-12-06-snap-corner-backtrack`. Managed: SAM-BIM parent `.issue233/softhouse-c109-c203-20261206/snap87/`
-(`probe/` with modes `targets`, `copydump`, `synth`; `snapdump-diff-be843c6b.txt`; `tests/`). Both are machine-local.
+**Native effect: every removed panel accounted for** (`documentation/evidence/snap-to-junctions-q4/native/paneldiff-*`,
+probe mode `modeldiff`, `012ff88a` → `be843c6b`):
+- Total panel area and every per-type total (Air, FloorExposed, FloorInternal, Roof, WallExternal, WallInternal) are
+  identical in all six runs.
+- Only the FloorInternal count changes: −7 in Q and B, −6 in A (Q-F 351 → 344, Q-R 354 → 347, A-F 347 → 341,
+  A-R 348 → 342, B-F 354 → 347, B-R 358 → 351).
+- Every other panel has an identical twin: same spaces, type, construction, plane, box and area to 1e-4.
+- The removed panels are seven merges at z 3.475 in house D. Each keeps the same two spaces, construction
+  (`SIM_INT_SLD_FLR`) and plane, and conserves area to 1e-4:
+
+| Below / above (F volumes, m3) | `012ff88a` panels (m2) | `be843c6b` |
+| --- | --- | --- |
+| 216.913 D103+D107+D105-6 / 79.389 D206 + Kitchen 1 z3.5 (stair slab) | Q 22.1437 + 1.4876; B 16.4296 + 1.4876 | Q 23.6313; B 17.9172 |
+| 216.913 / 31.601 Bath 1 D202 | 1.0930 + 5.5723 | 6.6653 |
+| 216.913 / 39.323 Bed 1 D204 | 4 panels, 7.3804 (0.0299 + 0.0462 merge) | 3 panels, 7.3804 |
+| 12.332 Tech-Electro D110 / 39.323 | 0.2716 + 3.3029 | 3.5745 |
+| 67.694 Carpark 1 D109 / 31.601 | 1.2208 + 0.8453 | 2.0661 |
+| 67.694 / 39.323 | 0.3332 + 1.8197 | 2.1529 |
+| 67.694 / 43.677 Bed 2 D203 | 0.7355 + 13.8224 | 14.5579 |
+
+- **Why A has 6.** In variant A (stair openings without Air), the ground and first-floor cells merge into one 296.302 /
+  296.409 m3 cell in both builds, so the stair-slab row has no panel there.
+- **Where the split lines came from.** They are the old outlines' lines carried into the slab by the 3D solver. For
+  example, the 0.2716/3.3029 split runs from (-3.4484, 2.1265) to (-3.4226, 2.6751). That is the extension, to within 0.2 mm,
+  of the old runaway edge of `#87` (through (-3.4222, 2.6798) and (-3.3204, 4.8328)).
+
+**Stair slab reconciliation (23.6313 vs 17.9172 m2).** Both figures are for the same slab: between the 216.913 m3
+ground cell (D103/D107/D105-6) and the 79.389 m3 first-floor cell (D206 + Kitchen 1 z3.5).
+- **Q (no stair opening), F:** 22.1437 + 1.4876 → 23.6313 FloorInternal.
+- **B, F:** the stair Air panel takes its rectangle out of the slab. FloorInternal 16.4296 + 1.4876 → 17.9172 plus Air
+  5.7141 (x -6.64..-3.381, y -2.434..-0.681, same two cells) = 23.6313, the Q slab exactly. The 1.4876 m2 fragment is
+  the same panel in Q and B.
+- **R:** Q 23.6623, and B 17.9482 + Air 5.7141 = 23.6623.
+- **F vs R:** the slab differs by 0.0310 m2, identical before and after this change. That matches the ground cell's
+  pre-existing 216.913 / 217.02 m3 (0.107 m3 over the 3.45 m storey).
+- **Air:** Air totals are unchanged (17.3636 m2 in B, both orders), and each Air panel has an identical twin.
+
+Heat-transfer surface area is conserved per zone pair, per type and in total. Only the number of panels that carry it
+changes.
+
+**`#87` / `#75` overlap, exact** (`managed/overlap-87.txt`, probe mode `overlap`). The plan intersection is computed with
+NTS on the region each outline covers; a self-crossing outline is made valid with every lobe kept. F and R are identical.
+
+| State | `#87` area (m2) | `#87` ∩ `#75` (m2) |
+| --- | --- | --- |
+| Unsnapped extraction | 12.330541 | 0 |
+| `012ff88a` | 12.410374 shoelace; 12.599749 covered (self-crossing) | 0 |
+| `be843c6b` | 12.899659 | **0.214488**, in x -3.5517..-3.3811, y -0.0671..1.5549 |
+
+- **The overlap is introduced by `be843c6b`;** it was not there before.
+- **Cause.** The step lets edge 8-9 move over its whole length (whole-edge snapping), as an edge without a runaway
+  always does. Its southern part, from the original vertex 8 at (-3.352, -0.069) to y 1.55, now lies 0.2 m west of its
+  original line. That puts it up to 0.17 m past `#75`'s snapped east edge at x -3.381 (wall `#262`). The stepped outline
+  runs (-3.352, -0.069) → (-3.552, -0.059) → (-3.422, 2.680). In `012ff88a` that part did not move, because the edge collapsed
+  into the backwards bow-tie, whose north lobe overlapped no other panel.
+- **Other overlaps.** A 1e-6 m2 touch with `#69` is unchanged.
+- **Native effect: none.** The solver fuses the coplanar overlap. FloorInternal totals and every per-zone-pair area are
+  unchanged (above), and no room changes.
+- **Not addressed in this PR.** The owner ruled out edge splitting and additional tolerances. The unmoved 0–0.03 m gap to
+  wall `#262` is as before.
+
+**Pre-existing F/R limitations, recorded and not fixed in this PR.** Each is identical in `012ff88a` and `be843c6b`. The
+first two are also present in `f8f8eb64` (2026-12-06 compare).
+- House-D ground cell: 216.913 m3 (F) vs 217.02 m3 (R). Its stair slab differs to match: 23.6313 / 23.6623 m2 in Q,
+  17.9172 / 17.9482 in B.
+- Toilet 1 D102: 9.6 m3 (F) vs 9.493 m3 (R).
+- Variant B, house A stair Air: one 5.9072 m2 panel in F, split 5.7739 + 0.1333 in R (same total and cells).
+- Native panel counts differ between orders (for example Q 344 F vs 347 R) through a different split of the same areas.
+
+Reproduce:
+- Committed evidence: `documentation/evidence/snap-to-junctions-q4/`. Its README has the commands, the run and file
+  index, and `provenance.sha256` (inputs, pinned native and adapter, driver, the three SAM builds).
+- Machine-local roots: `SAM_daily/2026-10-25-Softthouse/handover/evidence/2026-12-07-snap-near-parallel/` (with
+  `runs/base-*` copied from `2026-12-06-snap-corner-backtrack`) and SAM-BIM parent
+  `.issue233/softhouse-c109-c203-20261206/snap87/`.
 
 ## Decisions and assumptions
 
@@ -179,15 +272,36 @@ Reproduce: evidence root `C:\Users\michal\Documents\SAM_daily\2026-10-25-Softtho
   panel was dropped by start order or carried a sub-tolerance duplicate vertex. Whether this warrants a version bump
   under GH-H2 is the owner's decision. Deployed Grasshopper needs a coherent `SAM.Analytical.dll` redeploy to see it.
 
+## Owner conditions before final merge approval (2026-12-07)
+
+The owner approved the push and draft PR, and set these conditions. The PR stays draft; no merge or deployment until
+the evidence has been independently reviewed. No edge splitting, additional tolerances or unrelated corrections.
+
+| # | Condition | Status |
+| --- | --- | --- |
+| 1 | House-D stair slab area and adjacency reconciliation, 23.6313 vs 17.9172 m2 | done: "Stair slab reconciliation" |
+| 2 | Account for all 6–7 fewer panels per native run | done: "every removed panel accounted for" (7 merges, area conserved) |
+| 3 | Exact `#87`/`#75` overlap, unsnapped and both builds | done: 0 / 0 / 0.214488 m2, **introduced by `be843c6b`**, no native effect |
+| 4 | Geometric justification of reversal length vs step length | done: "Why backwards run longer than the step" |
+| 5 | F/R differences recorded as pre-existing limitations, not fixed | done: "Pre-existing F/R limitations" |
+| 6 | Reproducible, accessible evidence without binaries or large data | done: `documentation/evidence/snap-to-junctions-q4/` (text only, about 0.3 MB; hashes, commands, gates, reports, probe source) |
+| 7 | Hosted CI and independent review | CI passed at `2f389fc7`; rerun at the final head; independent review requested (see PR) |
+| 8 | Targeted Tas validation prepared | prepared, not run: `evidence/snap-to-junctions-q4/TAS-VALIDATION-PLAN.md` |
+
 ## Unresolved / separate
 
-- Floor `#87`: fixed by the near-parallel step. The residual 0.21 m2 overlap with `#75` comes from whole-edge snapping,
-  where an edge is not split at the end of a target face. That is a separate design decision.
-- The house-D ground and D102 order differences remain, as before.
-- No Tas, deployment or hosted CI yet.
+- The `#87`/`#75` overlap of 0.214488 m2 is introduced by the step. It comes from whole-edge snapping, where an edge is
+  not split at the end of a target face. The solver absorbs it in Softhouse. Edge splitting is a separate design
+  decision, excluded from this PR by the owner.
+- Pre-existing F/R differences (house-D ground, D102, house-A Air split in B-R) remain, as recorded above.
+- Not done: the Tas validation run (plan prepared), the independent review result and any deployment.
 
 ## Next step
 
-Owner decision on pushing the branch (both fixes) and opening a draft PR into `sow/2026-Q4` for independent review and hosted CI. Merge
-only on owner approval, then the `PROJECT_PROGRESS.md` closeout with the merge SHA. Recommended: Claude Opus 5.5, medium
-effort, this session, Build mode.
+1. An independent review of the code and evidence at the final PR head.
+2. The owner decides whether to run the prepared Tas validation.
+3. The owner reviews the findings and gives merge approval.
+
+Merge only on owner approval, then add the `PROJECT_PROGRESS.md` closeout with the merge SHA. Recommended for the review:
+Claude Opus 5.5, high effort, a fresh session with no shared context, Plan mode (read-only), so the review is
+independent of this one.

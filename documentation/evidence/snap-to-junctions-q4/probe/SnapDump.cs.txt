@@ -1,0 +1,37 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using SAM.Core;
+using SAM.Geometry.Spatial;
+using SAM.Analytical;
+
+static partial class Program
+{
+    // Snaps the saved F and R extractions (<case>/F-extracted.json, R-extracted.json) with the loaded SAM build and writes one
+    // line per output panel (sorted by source name and Guid) plus the collapse warnings, for a base/fix diff.
+    static int SnapDump(string casePath, string output)
+    {
+        Directory.CreateDirectory(output);
+        foreach (var label in new[] { "F", "R" })
+        {
+            var panels = SAM.Core.Convert.ToSAM<Panel>(Path.Combine(casePath, label + "-extracted.json")).ToList();
+            var diagnostics = new Diagnostics(DiagnosticDetail.Standard);
+            var result = panels.SnapToJunctions(diagnostics, 0.3);
+            var lines = new List<string>();
+            foreach (var p in result.OrderBy(x => Name(x), StringComparer.Ordinal).ThenBy(x => x.Guid))
+            {
+                var face = p.GetFace3D();
+                var b = face.GetBoundingBox();
+                var v = ((ISegmentable3D)face.GetExternalEdge3D()).GetPoints();
+                int holes = face.GetInternalEdge3Ds()?.Count ?? 0;
+                lines.Add(string.Format(CultureInfo.InvariantCulture, "{0}\t{1}\t{2}\t{3:F6}\tv{4}\th{5}\t{6:F6},{7:F6},{8:F6}\t{9:F6},{10:F6},{11:F6}", Name(p), p.Guid, p.PanelType, p.GetArea(), v.Count, holes, b.Min.X, b.Min.Y, b.Min.Z, b.Max.X, b.Max.Y, b.Max.Z));
+            }
+            File.WriteAllLines(Path.Combine(output, label + "-snapped.tsv"), lines);
+            File.WriteAllLines(Path.Combine(output, label + "-diagnostics.txt"), diagnostics.Select(d => $"{d.Severity}\t{d.Code}\t{d.Subject}\t{d.Message}"));
+            Console.WriteLine($"{label}: {panels.Count} -> {result.Count}; collapsed {diagnostics.Count(d => d.Code == BySolidsDiagnosticCode.SnapCollapsed)}");
+        }
+        return 0;
+    }
+}

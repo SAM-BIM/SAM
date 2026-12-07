@@ -1,0 +1,30 @@
+# SHA-256 of every input, tool and build used (machine-local paths; H = SAM_daily/2026-10-25-Softthouse/handover, K = SAM-BIM/_kink_build, I = SAM-BIM/.issue233/softhouse-c109-c203-20261206)
+4c51b625dadf95b5df54031eb2b2c466b1e01de5cc32591e2d8405c3761a8aba  H/inputs/solids_panels_392.3dm
+00b31a93e0c590f9814088e848e9b41d356057c301acb75b4fca9601b80f803d  H/inputs/windows_201.3dm
+e77e7ca49d26a1d3ae9c984e00adffa073ecfea4b6212bc9934a0fa941a1b651  SAM_daily/2026-10-24-OCCT-models/000000/softhouse3.xml (gbXML, Air source)
+58ca590095a3468f62df68f26e8fc5d0440ad41d67a3ed82b86d943eab41f845  H/evidence/2026-11-19-face2d-orientation-fix/evidence/gbxml-air.tsv
+2ac315fde67b5b72f49001a5311bbf6dd2ad850323a2077e44805b234e0ea215  H/evidence/2026-10-27-combined/frozen/good48.tsv (gate reference)
+8223ccf7043556c492e0565ce251c3bfea74b17a6de78604454c48c7b0ccad7b  I/F-extracted.json (managed replay input, stored order)
+8928dcda9cc837b66b7cd214d87af4c3c66d34229b0acf4480ae83e9802b5627  I/R-extracted.json (managed replay input, reversed order)
+438089f8635188c772918b0d75f27a3d0bb53013f2eeaf6f71817a5019db1929  K/native-frozen/SAM.Occt.Native.dll (pinned native 438089f8)
+438089f8635188c772918b0d75f27a3d0bb53013f2eeaf6f71817a5019db1929  K/SAM_OCCT_bvfinal4/build/SAM.Occt.Native.dll (adapter)
+cc43d447da3219c8af2602c1b4bbd1d6f49514c6cae4779dde21924d808a1346  K/SAM_OCCT_bvfinal4/build/SAM.Geometry.OCCT.Solver.dll (adapter)
+0a9d285761937ced625d4a46a27bdade867ce24c16074d648db96b5bcabbbd2e  K/SAM_OCCT_bvfinal4/build/SAM.Analytical.OCCT.Solver.dll (adapter)
+3c5e431287365413675451a38b51b0ddc858ba6e43f85ca362a3841ce02e8f58  H/tools-2026-10-27-combined/pipe/bin/Release/net8.0-windows/pipe.exe (driver)
+2f5eb57a56c2951b7f5aabcea2ba163c4a711d694a2fa628de61a506624c0cef  H/tools-2026-10-27-combined/pipe/bin/Release/net8.0-windows/pipe.dll
+f6711e5bf20fe8430885c97e8d7acd6292bd5c4115776af9186105a61803c400  H/tools-2026-10-27-combined/scripts/softhouse.sh
+c395ef441ffc003d86fce74aa2e094ee9726ea0d2bdd82f976a277d29f381ae7  H/evidence/2026-11-16-pr84-q4-remeasure/scripts/gates.sh
+ef772c3ed53eb3292d0478b349430d9ae1930f3d28b144f79694286b68610c8a  H/evidence/2026-11-19-face2d-orientation-fix/probe/bin/SAM.OCCT.UnitTests.exe (variants, stairs)
+e15211c224a187d8be1a9d81d9aa5752e8d91272c7e8b7707dffdd33220eb769  H/evidence/2026-11-19-face2d-orientation-fix/probe/bin/SAM.OCCT.UnitTests.dll
+b3976196badea9c4218c68c00ba30b1d6a1068cf477d2c371fed9c55be803304  SAM f8f8eb64 build SAM.Core.dll
+f4da239a0c041b75a1268e229036957c6cbea5a4a069b28bddfed61de8d7f079  SAM f8f8eb64 build SAM.Geometry.dll
+4c453dda55a55b155c17ff97ec4b470830ae8352e01ad9aa2c2d76f28514ab44  SAM f8f8eb64 build SAM.Analytical.dll
+6b06f3cfb3f323743d568fde13221458e8b5498f7f0b72391f7cf896165e4806  SAM f8f8eb64 build SAM.Math.dll
+8f6916e1058487b03e514c0197bf00eebc4a7a3d824e542c15fea80c0fe0b6f2  SAM 012ff88a build SAM.Core.dll
+4ec986ea06944e47544cfe03d65d5ef56d970ecd531b348b4d449fe10663103a  SAM 012ff88a build SAM.Geometry.dll
+01f57e84f17e88461e1e6fd947eb7e7e1c86fa2fe2849be27a47071d252f96ea  SAM 012ff88a build SAM.Analytical.dll
+7baec9f0ceec4030a23cca228e2fad7aaa15fab4ca5cbebf5aad0bb2f032a1dc  SAM 012ff88a build SAM.Math.dll
+210d7247ba1e291540b592443e40bc1f2070ee4a1ad8beab35ff919146703328  SAM be843c6b build SAM.Core.dll
+dd64d397531b60635d8c9d29aa04ea8f56fc1d2537828b88eb78131c5b86c15e  SAM be843c6b build SAM.Geometry.dll
+8e9baef01236a7ab6b139d0f9e303088839982a1c252de3fe1135cceab53839d  SAM be843c6b build SAM.Analytical.dll
+7c0eb27fbf79a988c17057ca567bd181158578ec71c048fc33adb35510c12f6e  SAM be843c6b build SAM.Math.dll
