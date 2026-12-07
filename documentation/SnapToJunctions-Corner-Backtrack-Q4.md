@@ -1,7 +1,8 @@
 # SnapToJunctions corner backtrack (Softhouse C109/C203) — Q4 (2026-12-07)
 
 Status: local branch `fix/snap-to-junctions-orientation-q4` from `sow/2026-Q4` `f8f8eb64`, **not pushed, no PR yet**.
-**Tested content `012ff88a`** (code and tests); later commits change this record only. Not merged; no merge is authorised.
+**Tested content `012ff88a`** (corner backtrack) and **`be843c6b`** (near-parallel step for floors `#87`/`#59`, owner-approved
+2026-12-07; section "Near-parallel step" below). Later commits change this record only. Not merged; no merge is authorised.
 Investigation and bounded task: SAM-BIM parent `.issue233/softhouse-c109-c203-20261206/REVIEW.md` (machine-local).
 
 ## Problem
@@ -99,6 +100,66 @@ Both are machine-local; copy before switching machines. Prerequisites as for the
 (`_kink_build/{SAM_OCCT_bvfinal4/build,native-frozen,profile}`, `tools-2026-10-27-combined`, `handover/inputs`, the
 2026-11-19 probe and `gbxml-air.tsv`).
 
+## Near-parallel step (floors `#87`, `#59`), tested content `be843c6b`
+
+**Defect (pre-existing in `f8f8eb64` and `012ff88a`).** On floor `#87`, edge 8-9 (counter-clockwise order, F; 2.747 m) moves
+0.1998 m onto the skewed ground-floor wall `#173`/`#116`. The edge is parallel to the wall within 1.3e-4, and the wall's
+face reaches only the north end of the edge. The neighbouring edge 7-8 does not move: it is 0.37° off the first-floor wall
+`#262` (x -3.381), outside the 1e-3 parallel limit, and 2.34° from edge 8-9. The corner of the two lines slides 0.1998 /
+sin 2.34° = 4.90 m. That passes the far end of the moved edge, which then runs 2.155 m backwards and crosses the north
+edge. The outline was a 12.41 m2 bow-tie reaching y 4.83. Floor `#59` has the same runaway without a crossing: a 0.175 m
+move next to a neighbour 4.8° away. Its edge runs 0.75 m back, leaving a 0.1 m spike past wall `#263` over y 3.56..5.63.
+The full diagnosis is in SAM-BIM parent `.issue233/softhouse-c109-c203-20261206/snap87/DIAGNOSIS-87.md` (machine-local).
+
+**Change (private `Snap` only, new `StepRunawayCorners` and `FootOnLine`).** It runs after the corners are computed and
+before `MergeCoincident`:
+- An edge whose snapped corners run backwards along it by more than `tolerance_Distance` has a runaway corner: the one of
+  its two corners that moved farther from its own vertex.
+- That corner becomes a step. The moved line before it ends at the foot of the vertex, and the moved line after it starts
+  at the foot of the vertex.
+- The step is applied only when the backwards run is longer than the step. A shorter backtrack is the smaller
+  distortion and is left as before. That covers rounding where three junction lines nearly meet (`#5` F 4.3 µm,
+  `#59` R 4.5 µm), short edges taken up by a neighbour's 50 mm move (`#133`/`#135`/`#136`, 13–41 mm) and the 10 mm test.
+- It is decided once, on the closed outline, so it does not depend on the start vertex or the winding.
+
+Unchanged: target selection, the parallel limit, tolerances, settlement, holes, diagnostics, public API. The public
+summary gains one sentence. Rejected rules, measured on the same probe: a corner passing its projected far vertex
+(7 panels in F and 9 in R, order-dependent); a corner moving more than 2 × the snap distance (8 panels); a backwards run
+longer than the tolerance alone (6 panels in F and 5 in R); the same with a corner moving more than the snap distance
+(order-dependent).
+
+**Tests (`SAM/SAM.Tests/SnapToJunctionsNearParallelTests.cs`, new).** A miniature of `#87`: the west boundary is S-M (slope
+0.0065) and M-N (slope 0.047). A skew wall covers y 3.8..5 only. All 5 start vertices are run in both windings.
+- A 0.2 m move: kept with 6 vertices, the step at M, the exact area, no crossing and no collapse. **Fail-first on
+  `012ff88a`: fails in 10/10 variants** (5 vertices, crossing).
+- A 0.05 m move: the corner stays on its edge (a legitimate miter) and is unchanged. It passes before and after.
+- The existing 10 mm test only has its comment updated.
+
+**Validation (local, 2026-12-07).**
+
+| Check | Result |
+| --- | --- |
+| Focused `~SnapToJunctions` (Release) | 34 / 34 |
+| Full `SAM.Tests` (Release) at `be843c6b` content | **4049 / 4049** (3 m 6 s) |
+| `SAM.sln` Release, isolated profile | 0 errors; `%APPDATA%\SAM` unchanged (newest 2026-11-23) |
+| Managed snapdump, saved F/R | only `#87` (12.410374 → 12.899659 m2, max y 4.832780 → 2.679750) and `#59` (15.148919 / 15.148928 → 14.967100 in both orders) change; F 369 and R 368 other lines byte-identical; dropped set and diagnostics identical; equals the probe prediction |
+| Native Q/A/B, F and R (`438089F8`, 0 `FALLBACK`, all six fix runs load the `be843c6b` build) | gates 47/47, 48/48, 18/18 in all six; **all six room partitions identical to `012ff88a`** (cells, closure, volume, naked); C109/C203 separation kept |
+| Stair Air | complete and identical (5.9072, 5.7423, 5.7141 m2) |
+
+Native effect: 6 or 7 fewer panels per run (for example A-F 347 → 341). The house-D slab between the 79.389 m3 first-floor
+cell and the 216.913 / 217.02 m3 ground cell was two FloorInternal panels: 22.1437 m2 plus a 1.4876 m2 fragment at
+x -3.381..-2.82, y 2.11..4.89 under the old `#87` lobe. It is now one 23.6313 m2 panel, the same total (B-F
+16.4296 + 1.4876 → 17.9172). The house-D ground 216.913 / 217.02 and D102 9.6 / 9.493 order differences remain.
+
+Residual, not addressed: under the whole-edge rule, `#87`'s moved edge stays on the skew line south of the wall `#173`
+face, overlapping floor `#75` by about 0.21 m2 (estimate). The unmoved 0–0.03 m gap to wall `#262` is as before. The
+3D solver resolves both, and no room changes.
+
+Reproduce: evidence root `C:\Users\michal\Documents\SAM_daily\2026-10-25-Softthouse\handover\evidence\2026-12-07-snap-near-parallel\`
+(`scripts/build.sh`, `scripts/run.sh fix`, `scripts/compare.sh`). `runs/base-*` are copies of the `012ff88a` runs from
+`2026-12-06-snap-corner-backtrack`. Managed: SAM-BIM parent `.issue233/softhouse-c109-c203-20261206/snap87/`
+(`probe/` with modes `targets`, `copydump`, `synth`; `snapdump-diff-be843c6b.txt`; `tests/`). Both are machine-local.
+
 ## Decisions and assumptions
 
 - **No crossing rejection.** The task asked that materially self-crossing outcomes be rejected. A non-neighbour crossing
@@ -107,7 +168,11 @@ Both are machine-local; copy before switching machines. Prerequisites as for the
   (`inspect-87-F-base.txt`). That is a separate, pre-existing snapping defect, and base keeps the panel. Dropping it would
   change the room set, so commit `012ff88a` removed the check. Crossed outlines keep their earlier treatment, now decided
   start-independently by signed area. An earlier fold-back rule was also removed before commit, because it dropped a
-  `GF_Wall_Internal` panel in the complex-house golden.
+  `GF_Wall_Internal` panel in the complex-house golden. The `#87` overshoot is now repaired at its cause by the
+  near-parallel step (`be843c6b`), still without a crossing rejection.
+- Near-parallel step: chosen with the owner's constraints (no sliver suppression, no global tolerance change, other room
+  outcomes preserved). The step-versus-backtrack comparison uses only lengths the snapping already produces. It adds no
+  tolerance.
 - The repair is tolerance-scale only (1 µm). The first vertex of a run is kept, so a merged corner moves by less than the
   tolerance.
 - Grasshopper: no component, parameter or GUID change. Outputs of `CreatePanelsBySolids` / snapping change only where a
@@ -116,13 +181,13 @@ Both are machine-local; copy before switching machines. Prerequisites as for the
 
 ## Unresolved / separate
 
-- Floor `#87`: near-parallel neighbouring lines give a far intersection, and the snapped outline overshoots and crosses
-  itself. Pre-existing, not touched here; it needs its own bounded task.
+- Floor `#87`: fixed by the near-parallel step. The residual 0.21 m2 overlap with `#75` comes from whole-edge snapping,
+  where an edge is not split at the end of a target face. That is a separate design decision.
 - The house-D ground and D102 order differences remain, as before.
 - No Tas, deployment or hosted CI yet.
 
 ## Next step
 
-Owner decision on pushing the branch and opening a draft PR into `sow/2026-Q4` for independent review and hosted CI. Merge
+Owner decision on pushing the branch (both fixes) and opening a draft PR into `sow/2026-Q4` for independent review and hosted CI. Merge
 only on owner approval, then the `PROJECT_PROGRESS.md` closeout with the merge SHA. Recommended: Claude Opus 5.5, medium
 effort, this session, Build mode.
