@@ -7,10 +7,11 @@ It contains three code changes, each separately tested:
 - **`cafe6655`**: second-review correction of the step: fixed point, exact ties and take-up (section "Second review"
   below). **This is the tested content.** Softhouse output is byte-identical to `be843c6b`.
 
-Other commits change documentation and evidence only. Hosted CI passed at `2f389fc7` and `7b305412`. The final head
-and its checks are given in the PR description. The owner approved the push and the draft PR on 2026-12-07. The PR
-stays draft: no merge or deployment until the revised implementation and evidence have had a second independent review
-(section "Owner conditions").
+Other commits change documentation and evidence only. Hosted CI passed at `2f389fc7`, `7b305412` and `76d99d0c`
+(build, SPDX and test, all Release; `76d99d0c` carries the tested content `cafe6655`). The final head and its checks are
+given in the PR description. The owner approved the push and the draft PR on 2026-12-07, and conditionally approved the
+take-up (edge removal) in `cafe6655`. The PR stays draft until three things are complete: the second independent
+review, hosted CI at the final head, and the targeted Tas validation (section "Owner conditions").
 Investigation and bounded task: SAM-BIM parent `.issue233/softhouse-c109-c203-20261206/REVIEW.md` (machine-local).
 
 ## Problem
@@ -319,6 +320,10 @@ is examined further:
 - **What it adds.** The take-up uses only intersections of the moved lines. It adds no tolerance, splits no edge and
   rejects no panel.
 - **Effect.** It makes the asymmetric chamfer (no tie) give the same outline as the tie.
+- **Owner decision (2026-12-07): conditionally approved.** Removing the intervening edge and joining the crossing edges
+  is acceptable where stepping both corners would otherwise leave an invalid polygon. It is a boundary-topology
+  modification, so it must receive **explicit independent review** before merge. No further algorithmic expansion is to
+  be made without explicit approval.
 
 **Tests (`SAM/SAM.Tests/SnapToJunctionsRunawayCornerTests.cs`, new).** Each case runs for every start vertex, both
 windings and three placements: as given; rotated 37° and moved; mirrored, then rotated 120° and moved. That is 30–42
@@ -378,8 +383,9 @@ So every Softhouse acceptance gate is met with no deviation from `be843c6b` to e
   - The per-corner rule was rejected because it changes Softhouse on nanometre margins.
   - The fixed point was chosen because its round 1 is the `be843c6b` rule.
   - The take-up was added because the owner accepted "step both" only if the polygon is valid, and in probe C it was
-    not. The take-up is the one addition beyond the reviewer's suggestions. It is flagged for the second review and for
-    the owner.
+    not. The take-up is the one addition beyond the reviewer's suggestions.
+  - The owner conditionally approved the take-up (edge removal) on 2026-12-07, subject to explicit independent review
+    as a boundary-topology modification. There is to be no further algorithmic expansion without explicit approval.
 - The repair is tolerance-scale only (1 µm). The first vertex of a run is kept, so a merged corner moves by less than the
   tolerance.
 - Grasshopper: no component, parameter or GUID change. Outputs of `CreatePanelsBySolids` / snapping change only where a
@@ -400,7 +406,7 @@ tolerances or unrelated corrections.
 | 4 | Justification of reversal length vs step length | done, now worded as a geometric heuristic with exact formulas |
 | 5 | F/R differences recorded as pre-existing limitations, not fixed | done: "Pre-existing F/R limitations" |
 | 6 | Reproducible, accessible evidence without binaries or large data | done: `documentation/evidence/snap-to-junctions-q4/` (text only, about 0.5 MB) |
-| 7 | Hosted CI and independent review | first review done (`review-pr234`); CI at the final head is in the PR description; second review requested |
+| 7 | Hosted CI and independent review | first review done (`review-pr234`); CI passed at `76d99d0c`; the final head's checks are in the PR description; second review **open** |
 | 8 | Targeted Tas validation prepared | prepared, not run; revised after the second review |
 
 Second round (owner, 2026-12-07, after the first review):
@@ -419,7 +425,17 @@ Second round (owner, 2026-12-07, after the first review):
 | Provenance: commit, clean tree, configuration, native, DLL hashes together | done: `provenance-builds.txt` (the `be843c6b` HEAD line was not kept; see there) |
 | Tas plan: C109/C203, house-D stair coupling, constructions, areas by adjacency and construction, overlap region, slab reconciliation | done: `TAS-VALIDATION-PLAN.md` T1–T10 |
 | Conditional acceptance of the overlap; separate issue for edge splitting | recorded; SAM-BIM/SAM#235 |
-| Second independent review, rerunning the original probes and looking for further pathological cases | requested (see PR) |
+| Second independent review, rerunning the original probes and looking for further pathological cases | **open**: running in the first reviewer's session (`review-pr234`); report `review-pr234-r2.md` |
+
+Owner decision on the take-up (2026-12-07): **conditionally approved**. Removing the intervening edge and joining the
+crossing edges is acceptable where stepping both corners would otherwise leave an invalid polygon. It is a
+boundary-topology modification and must receive explicit independent review. No further algorithmic expansion without
+explicit approval. The 0.214488 m2 overlap remains conditionally accepted and is tracked in SAM-BIM/SAM#235.
+
+**Open merge conditions.** The PR stays draft until all three are complete:
+1. The second independent review, including explicit review of the take-up as a boundary-topology modification.
+2. Hosted CI at the final head. It passed at `76d99d0c`; later docs-only heads are in the PR description.
+3. The targeted Tas validation (`TAS-VALIDATION-PLAN.md` T1–T10). It has not been run.
 
 ## Unresolved / separate
 
@@ -427,16 +443,17 @@ Second round (owner, 2026-12-07, after the first review):
   T8. Edge splitting is SAM-BIM/SAM#235.
 - Pre-existing F/R differences (house-D ground, D102, house-A Air split in B-R) remain, as recorded above.
 - General limitations of the step rule are listed under "Second review".
-- Not done: the second independent review, the Tas validation run (plan prepared, needs the owner's go-ahead) and any
-  deployment.
+- Not done: the second independent review (running), the Tas validation run (plan prepared, needs the owner's
+  go-ahead) and any deployment.
 
 ## Next step
 
-1. Second independent review of `cafe6655` and the evidence at the final PR head. It should rerun the original probes
-   and look for further pathological cases.
-2. The owner decides whether to run the prepared Tas validation.
-3. The owner reviews the findings and gives merge approval.
+1. The second independent review of `cafe6655` and the evidence. It is running in `review-pr234`, and its report will
+   be `review-pr234-r2.md`. It must explicitly review the take-up, rerun the original probes and look for further
+   pathological cases. Address its valid findings within the approved scope only; no further algorithmic expansion
+   without explicit approval.
+2. Confirm hosted CI at the final head.
+3. Run the targeted Tas validation once the owner gives the go-ahead (plan T1–T10).
+4. The owner reviews the results and gives merge approval.
 
-Merge only on owner approval, then add the `PROJECT_PROGRESS.md` closeout with the merge SHA. Recommended for the review:
-Claude Opus 5.5, high effort, a fresh session with no shared context, Plan mode (read-only), so the review is
-independent of this one.
+Merge only on owner approval, then add the `PROJECT_PROGRESS.md` closeout with the merge SHA.
