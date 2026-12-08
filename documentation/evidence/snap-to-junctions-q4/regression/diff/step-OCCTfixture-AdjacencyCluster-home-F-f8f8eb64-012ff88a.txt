@@ -1,0 +1,12 @@
+a: input 106 panels; output 103; collapsed 3
+b: input 106 panels; output 106; collapsed 0
+identical panels 102; changed or unmatched: a 1, b 4
+not simple: a 6, b 8
+net area FloorExposed: a 10.7800 b 256470.5591 (b-a +256459.7791)
+net area FloorInternal: a 78.7238 b 95.3712 (b-a +16.6475)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a WallExternal area 4.6850 holes 0.0000 vertices 9 NOT SIMPLE (edge 8 shorter than 1e-6 m) centroid (-1.351, 4.800, 3.306)
+  b WallExternal area 4.6850 holes 0.0000 vertices 8 simple centroid (-1.162, 4.800, 3.344)
+ONLY IN b FloorExposed area 256459.7791 holes 0.0000 vertices 22 NOT SIMPLE (edges 0 and 3 meet) centroid (-1.714, 103619.505, 3.002)
+ONLY IN b FloorInternal area 8.7500 holes 0.0000 vertices 7 NOT SIMPLE (edges 0 and 2 meet) centroid (6.280, 3.068, 3.000)
+ONLY IN b FloorInternal area 7.8975 holes 0.0000 vertices 10 NOT SIMPLE (edges 2 and 9 meet) centroid (7.932, -0.385, 3.000)

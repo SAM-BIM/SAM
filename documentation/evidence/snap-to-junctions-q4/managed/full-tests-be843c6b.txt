@@ -1,0 +1,19 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  SAM.Units -> C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\build\SAM.Units.dll
+  SAM.Core -> C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\build\SAM.Core.dll
+  SAM.Core.Optimisation -> C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\build\SAM.Core.Optimisation.dll
+  SAM.Core.Reporting -> C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\build\SAM.Core.Reporting.dll
+  SAM.Weather -> C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\build\SAM.Weather.dll
+  SAM.Math -> C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\build\SAM.Math.dll
+  SAM.Core.Reporting.Pdf -> C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\build\SAM.Core.Reporting.Pdf.dll
+  SAM.Geometry -> C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\build\SAM.Geometry.dll
+  SAM.Architectural -> C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\build\SAM.Architectural.dll
+  SAM.Analytical -> C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\build\SAM.Analytical.dll
+  SAM.Analytical.Reporting -> C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\build\SAM.Analytical.Reporting.dll
+  SAM.Tests -> C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\SAM\SAM.Tests\bin\Release\net8.0\SAM.Tests.dll
+Test run for C:\Users\michal\Documents\GitHub\SAM-BIM\SAM-wt-snap-orientation\SAM\SAM.Tests\bin\Release\net8.0\SAM.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\michal\Documents\GitHub\SAM-BIM\.issue233\softhouse-c109-c203-20261206\snap87\tests\full.trx
+
+Passed!  - Failed:     0, Passed:  4049, Skipped:     0, Total:  4049, Duration: 3 m 6 s - SAM.Tests.dll (net8.0)

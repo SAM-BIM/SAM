@@ -1,0 +1,35 @@
+a: input 106 panels; output 106; collapsed 0
+b: input 106 panels; output 106; collapsed 0
+identical panels 96; changed or unmatched: a 10, b 10
+not simple: a 8, b 3
+net area FloorExposed: a 256470.5591 b 12.7519 (b-a -256457.8072)
+net area FloorInternal: a 95.3712 b 95.3713 (b-a +0.0000)
+net area Roof: a 143.2120 b 143.2117 (b-a -0.0003)
+CHANGED outline shift 2.067839 m, area b-a 0.0000 m2
+  a FloorExposed area 7.4480 holes 0.0000 vertices 17 NOT SIMPLE (edges 6 and 8 meet) centroid (4.245, -2.177, 3.000)
+  b FloorExposed area 7.4480 holes 0.0000 vertices 18 simple centroid (4.294, -2.199, 3.000)
+CHANGED outline shift 2.751363 m, area b-a 0.0000 m2
+  a FloorExposed area 3.3320 holes 0.0000 vertices 13 NOT SIMPLE (edges 7 and 9 meet) centroid (10.177, -2.176, 3.000)
+  b FloorExposed area 3.3320 holes 0.0000 vertices 14 simple centroid (10.056, -2.205, 3.000)
+CHANGED outline shift 1.307226 m, area b-a 0.0000 m2
+  a FloorInternal area 12.3050 holes 0.0000 vertices 11 NOT SIMPLE (edges 0 and 9 meet) centroid (2.613, 1.279, 3.000)
+  b FloorInternal area 12.3050 holes 0.0000 vertices 12 simple centroid (2.539, 1.208, 3.000)
+CHANGED outline shift 2.400005 m, area b-a +3.2626 m2
+  a FloorInternal area 4.6349 holes 0.0000 vertices 8 simple centroid (6.688, 1.346, 3.000)
+  b FloorInternal area 7.8975 holes 0.0000 vertices 11 NOT SIMPLE (edges 0 and 2 meet) centroid (5.929, -0.312, 3.000)
+CHANGED outline shift 3.616904 m, area b-a 0.0000 m2
+  a FloorInternal area 21.7600 holes 0.0000 vertices 20 NOT SIMPLE (edges 7 and 9 meet) centroid (9.640, 2.086, 3.000)
+  b FloorInternal area 21.7600 holes 0.0000 vertices 21 simple centroid (10.064, 2.215, 3.000)
+CHANGED outline shift 19.312991 m, area b-a -4.1151 m2
+  a FloorInternal area 8.7500 holes 0.0000 vertices 7 NOT SIMPLE (edges 0 and 2 meet) centroid (6.280, 3.068, 3.000)
+  b FloorInternal area 4.6349 holes 0.0000 vertices 9 simple centroid (6.758, 1.244, 3.000)
+CHANGED (paired by area) outline shift 174.177600 m, area b-a 0.0000 m2
+  a FloorInternal area 4.1457 holes 0.0000 vertices 7 NOT SIMPLE (edges 3 and 6 meet) centroid (-12.827, 4.235, 3.000)
+  b FloorInternal area 4.1457 holes 0.0000 vertices 9 NOT SIMPLE (edges 4 and 6 meet) centroid (4.320, 4.361, 3.000)
+CHANGED (paired by area) outline shift 27.165278 m, area b-a -0.0003 m2
+  a Roof area 30.7828 holes 0.0000 vertices 8 simple centroid (8.887, -0.158, 6.427)
+  b Roof area 30.7825 holes 0.0000 vertices 9 simple centroid (4.927, -0.093, 6.482)
+ONLY IN a FloorExposed area 256459.7791 holes 0.0000 vertices 22 NOT SIMPLE (edges 0 and 3 meet) centroid (-1.714, 103619.505, 3.002)
+ONLY IN a FloorInternal area 7.8975 holes 0.0000 vertices 10 NOT SIMPLE (edges 2 and 9 meet) centroid (7.932, -0.385, 3.000)
+ONLY IN b FloorExposed area 1.9719 holes 0.0000 vertices 25 NOT SIMPLE (edges 2 and 14 meet) centroid (-2.194, -0.194, 3.000)
+ONLY IN b FloorInternal area 8.7500 holes 0.0000 vertices 8 simple centroid (2.723, 3.284, 3.000)

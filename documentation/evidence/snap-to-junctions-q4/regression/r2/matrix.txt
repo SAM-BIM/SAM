@@ -1,0 +1,18 @@
+# f8f8eb64 vs e7c0ff54: '=' byte-identical, '*' differs (per-panel diff in diff/)
+* full-F.txt
+* full-R.txt
+* no-8efb-F.txt
+* no-8efb-R.txt
+* no-all3-F.txt
+* no-all3-R.txt
+* no-e13d-F.txt
+* no-e13d-R.txt
+* no-ea0a-F.txt
+* no-ea0a-R.txt
+
+# counts (F; R gives the same counts)
+full                                                                   input 39 panels; output 39; collapsed 0        -> output 37; collapsed 2
+no-8efb                                                                input 38 panels; output 38; collapsed 0        -> output 37; collapsed 1
+no-e13d                                                                input 38 panels; output 38; collapsed 0        -> output 38; collapsed 0
+no-ea0a                                                                input 38 panels; output 37; collapsed 1        -> output 37; collapsed 1
+no-all3                                                                input 36 panels; output 36; collapsed 0        -> output 36; collapsed 0

@@ -1,0 +1,2 @@
+# Full SAM.Tests at e7c0ff54 (Release, APPDATA redirected; %APPDATA%\SAM unchanged, newest 2026-11-23)
+Passed!  - Failed:     0, Passed:  4063, Skipped:     0, Total:  4063, Duration: 2 m 45 s - SAM.Tests.dll (net8.0)

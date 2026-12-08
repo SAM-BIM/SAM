@@ -1,0 +1,10 @@
+scored 70  G1 45/47  G2 46/48  G3a 18/18
+  G1 Carpark 2 C109|z0.05: shared(2) leak 2.133%
+  G1 Bed 4 1OG C203|z3.55: shared(2) leak 6.8%
+  G2 Carpark 2 C109|z0.05: d(shared 2)
+  G2 Bed 4 1OG C203|z3.55: d(shared 2)
+  D Circulation 10 1OG C206|z3.55: not shared(2)
+  D Bed 3 1OG C205|z3.55: not shared(2) leak 15.333%
+  D Bed 13 2OG A304|z6.55: GOOD -
+  D Bath 7 2OG B302|z6.55: GOOD -
+  D Bed 11 2OG B304|z6.55: GOOD -

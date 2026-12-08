@@ -1,0 +1,10 @@
+# Managed snapdump of the saved Softhouse F/R extractions: be843c6b build vs cafe6655 build (probe mode snapdump, outlines added)
+# -snapped.tsv: name, Guid, type, area, vertex count, hole count, bounds; -outlines.tsv: every vertex of every loop to 1e-9 m; -diagnostics.txt: all records
+F-snapped.tsv: IDENTICAL (371 lines) be843c6b bedbb84191efff590843fcce2c38023879eac4e44bca4e0ff7fdad5863b0d41e cafe6655 bedbb84191efff590843fcce2c38023879eac4e44bca4e0ff7fdad5863b0d41e
+R-snapped.tsv: IDENTICAL (370 lines) be843c6b f151111030397ba09df95c3be68ac434c2d5739c0e84b6d90feb177a1ff8a6a0 cafe6655 f151111030397ba09df95c3be68ac434c2d5739c0e84b6d90feb177a1ff8a6a0
+F-outlines.tsv: IDENTICAL (371 lines) be843c6b 0999cb401718912dbb0de18c8103f6b1498732d6e27eb508d8c08018f43ed297 cafe6655 0999cb401718912dbb0de18c8103f6b1498732d6e27eb508d8c08018f43ed297
+R-outlines.tsv: IDENTICAL (370 lines) be843c6b 93384fb15d81b39e7f30deec0c4b12b91a5e0c1ae458b7c1a486f682fc251dc3 cafe6655 93384fb15d81b39e7f30deec0c4b12b91a5e0c1ae458b7c1a486f682fc251dc3
+F-diagnostics.txt: IDENTICAL (14 lines) be843c6b 499c4652e18e1030601b3139c23e8aae65e142f046c9b7dbac1180b95a94bc9c cafe6655 499c4652e18e1030601b3139c23e8aae65e142f046c9b7dbac1180b95a94bc9c
+R-diagnostics.txt: IDENTICAL (14 lines) be843c6b fe449d24a91b16c9ce8e8dc0e276cff3b2c9495b6abe1ab5c8f86518ffd53aa8 cafe6655 fe449d24a91b16c9ce8e8dc0e276cff3b2c9495b6abe1ab5c8f86518ffd53aa8
+F: 384 -> 371, collapsed 13; R: 383 -> 370, collapsed 13 (both builds)
+be843c6b snapped.tsv also equals the committed 2026-12-07 snapdump (snapdump-be843c6b)

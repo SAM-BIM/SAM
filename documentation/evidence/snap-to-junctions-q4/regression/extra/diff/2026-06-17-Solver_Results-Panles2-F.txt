@@ -1,0 +1,10 @@
+a: input 16 panels; output 16; collapsed 0
+b: input 16 panels; output 16; collapsed 0
+identical panels 14; changed or unmatched: a 2, b 2
+not simple: a 2, b 0
+net area Roof: a 93.8046 b 91.8934 (b-a -1.9111)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Wall area 23.7600 holes 0.0000 vertices 7 NOT SIMPLE (edge 1 shorter than 1e-6 m) centroid (8.304, -22.108, 1.313)
+  b Wall area 23.7600 holes 0.0000 vertices 6 simple centroid (8.304, -21.391, 1.525)
+ONLY IN a Roof area 30.2526 holes 0.0000 vertices 10 NOT SIMPLE (edges 0 and 3 meet) centroid (9.422, -19.377, 3.010)
+ONLY IN b Roof area 28.3414 holes 0.0000 vertices 11 simple centroid (9.329, -23.388, 3.010)

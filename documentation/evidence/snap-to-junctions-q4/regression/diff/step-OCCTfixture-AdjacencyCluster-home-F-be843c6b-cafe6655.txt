@@ -1,0 +1,15 @@
+a: input 106 panels; output 106; collapsed 0
+b: input 106 panels; output 106; collapsed 0
+identical panels 103; changed or unmatched: a 3, b 3
+not simple: a 3, b 1
+net area FloorInternal: a 95.3713 b 95.3713 (b-a -+0.0000)
+net area Roof: a 143.2117 b 143.2117 (b-a -+0.0000)
+CHANGED outline shift 0.000001 m, area b-a 0.0000 m2
+  a FloorInternal area 7.8975 holes 0.0000 vertices 11 NOT SIMPLE (edges 0 and 2 meet) centroid (5.929, -0.312, 3.000)
+  b FloorInternal area 7.8975 holes 0.0000 vertices 12 simple centroid (6.044, -0.250, 3.000)
+CHANGED (paired by area) outline shift 21.940872 m, area b-a 0.0000 m2
+  a FloorInternal area 4.1457 holes 0.0000 vertices 9 NOT SIMPLE (edges 4 and 6 meet) centroid (4.320, 4.361, 3.000)
+  b FloorInternal area 4.1457 holes 0.0000 vertices 10 simple centroid (6.865, 4.405, 3.000)
+CHANGED outline shift 3.523692 m, area b-a 0.0000 m2
+  a Roof area 30.7825 holes 0.0000 vertices 9 simple centroid (4.927, -0.093, 6.482)
+  b Roof area 30.7825 holes 0.0000 vertices 10 simple centroid (3.995, -0.041, 6.525)

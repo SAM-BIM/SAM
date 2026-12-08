@@ -1,0 +1,37 @@
+spaces=49 panels=333 apertures=100
+boundary adiabatic: 43 panels, 96.83 m2
+boundary air-interzone: 3 panels, 17.36 m2
+boundary external: 76 panels, 1025.85 m2
+boundary ground: 20 panels, 355.18 m2
+boundary interzone: 191 panels, 1462.58 m2
+type Air: 3
+type FloorInternal: 80
+type Roof: 19
+type SlabOnGrade: 20
+type WallExternal: 57
+type WallInternal: 154
+construction <none>: 3 panels 17.36 m2
+construction Aussenwand OG: 50 panels 600.46 m2
+construction Boden gegen Erdreich: 16 panels 276.25 m2
+construction Boden gegen Garage: 4 panels 78.94 m2
+construction Dach: 15 panels 258.77 m2
+construction Dach gegen Terrasse: 4 panels 91.05 m2
+construction Innenwand Garage gegen Flur: 4 panels 80.77 m2
+construction Innenwand Garage gegen Nachbar: 12 panels 71.95 m2
+construction Innenwand Technik gegen Kuche: 8 panels 59.73 m2
+construction Internal Floor: 80 panels 507.79 m2
+construction Internal Wall: 129 panels 834.88 m2
+construction Vehicle Door: 8 panels 79.87 m2
+aperture g=0.58 U=0.6: 38 92.03 m2
+aperture g=0.54 U=0.6: 58 147.60 m2
+aperture Vehicle Door: 4 22.46 m2
+ic <none>: 4 spaces
+ic Car park: 4 spaces
+ic Dwell_DomBath_v4.1.4: 8 spaces
+ic Dwell_DomBed_v4.1.4: 11 spaces
+ic Dwell_DomCirculation_v4.1.4: 6 spaces
+ic Dwell_DomKitchen_v4.1.4: 4 spaces
+ic Dwell_DomToilet_v4.1.4: 4 spaces
+ic Electro: 4 spaces
+ic Unoccupied and Unconditioned_v4.1.4: 4 spaces
+weather=DEU_Hamburg.101470_IWEC 53.630001068115234,10

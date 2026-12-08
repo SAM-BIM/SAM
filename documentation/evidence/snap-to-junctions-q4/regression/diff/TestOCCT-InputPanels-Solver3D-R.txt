@@ -1,0 +1,7 @@
+a: input 151 panels; output 143; collapsed 8
+b: input 151 panels; output 143; collapsed 8
+identical panels 142; changed or unmatched: a 1, b 1
+not simple: a 1, b 1
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Floor area 25.5284 holes 0.0000 vertices 10 NOT SIMPLE (edge 7 shorter than 1e-6 m) centroid (8.420, 2.876, 0.000)
+  b Floor area 25.5284 holes 0.0000 vertices 9 NOT SIMPLE (edges 6 and 8 meet) centroid (8.452, 2.775, 0.000)

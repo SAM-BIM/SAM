@@ -1,0 +1,39 @@
+# SAM builds used for the evidence: source commit, working-tree state, configuration, native dependency and DLL hashes.
+# All builds: SAM.sln Release via tools-2026-10-27-combined/scripts/safebuild.sh, isolated profile _kink_build/profile.
+# Native for every replay: SAM.Occt.Native.dll 438089f8635188c772918b0d75f27a3d0bb53013f2eeaf6f71817a5019db1929 (pinned;
+# scripts/run.sh stops if the adapter's native differs), adapter _kink_build/SAM_OCCT_bvfinal4 (hashes in provenance.sha256).
+
+## e7c0ff54 (tested content, near-tie correction)
+source: e7c0ff541f1780ceff6073ac2dea5f7be35ba342, branch fix/snap-to-junctions-orientation-q4, worktree SAM-wt-snap-orientation
+working tree: clean (build script printed "fix HEAD e7c0ff541f1780ceff6073ac2dea5f7be35ba342 dirty: " with an empty list)
+script: scripts/build-2026-12-07-near-tie.sh (as run); evidence root SAM_daily/.../evidence/2026-12-07-snap-near-tie
+result: build exit 0, 0 errors
+505d5e9eaa57368c763ed3d55c4b93f106751fa874e810d6d4fb306545af620b  SAM.Core.dll
+53123cf623f5ce9abb6247c1183992f0e599586932359a8e42fc919b9c2ae47a  SAM.Geometry.dll
+7890553042f2650cf03ce66d4c2a79279550cb8a0a21819c38928023cd82944a  SAM.Analytical.dll
+0159afb6c13fab2d75657be3c3dcdffd40307718c66e2782f81507b4e45d1959  SAM.Math.dll
+
+## cafe6655 (second review: fixed point, ties, take-up)
+source: cafe66559963629060ed99de90e75fcc89392a0b, branch fix/snap-to-junctions-orientation-q4, worktree SAM-wt-snap-orientation
+working tree: clean (build script printed "fix HEAD cafe66559963629060ed99de90e75fcc89392a0b dirty: " with an empty list)
+script: scripts/build-2026-12-07-fixed-point.sh (as run); evidence root SAM_daily/.../evidence/2026-12-07-snap-fixed-point
+result: build exit 0, 0 errors
+babc0c33f6238f5df2508fb88ce8a1570c91df85b6c1e28f25f703f8e9a65cfb  SAM.Core.dll
+27a1bd17e3a24caf948492b87aa67ede27a89df06c9f1faaf0005910b3b9bc93  SAM.Geometry.dll
+0f7e69f65120d55210f476dcaa00570e7a28c89c3cc638dca22426bb96aee896  SAM.Analytical.dll
+bdeae105612a98638aaf041b82ef15537cb6f5b57dc4e4c083803b4b0c30cbd1  SAM.Math.dll
+
+## be843c6b (near-parallel step)
+source: be843c6b, same branch and worktree; script scripts/build.sh; evidence root .../2026-12-07-snap-near-parallel
+working tree: the HEAD/dirty line was printed to the console and not kept. cafe6655 reproduces its managed snapdump
+(every vertex to 1e-9 m, dropped set, diagnostics) and its native partitions and per-panel areas exactly.
+DLL hashes: provenance.sha256 ("SAM be843c6b build")
+
+## 012ff88a (corner backtrack)
+source: 012ff88a712adb17f61e3412f77cbce64479cc94, same branch and worktree; script scripts/build-2026-12-06.sh
+working tree: clean (builds/fix-head.txt: "fix HEAD 012ff88a712adb17f61e3412f77cbce64479cc94 dirty: []")
+DLL hashes: provenance.sha256 ("SAM 012ff88a build")
+
+## f8f8eb64 (base, sow/2026-Q4)
+source: git archive of f8f8eb64 into builds/src-base (no working tree); script scripts/build-2026-12-06.sh
+DLL hashes: provenance.sha256 ("SAM f8f8eb64 build")

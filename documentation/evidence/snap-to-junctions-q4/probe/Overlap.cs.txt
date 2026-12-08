@@ -1,0 +1,67 @@
+// Exact plan overlap of floor #87 with the other horizontal panels at its level (2026-12-07). Scratch only.
+//   overlap <casePath with F-/R-extracted.json> <out.txt>
+// Three states per order: unsnapped extraction; 012ff88a (SnapCopy variant "none", byte-identical to the 012ff88a
+// snapdump); the loaded SAM build (be843c6b). A self-crossing outline is made valid with NTS GeometryFixer, which keeps
+// every lobe, so the region it covers is measured (not the shoelace difference of the lobes).
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using NetTopologySuite.Geometries;
+using NetTopologySuite.Geometries.Utilities;
+using SAM.Analytical;
+using SAM.Core;
+using SAM.Geometry.Spatial;
+
+static partial class Program
+{
+    static Geometry Plan(Panel p, GeometryFactory gf, out double shoelace, out bool valid)
+    {
+        var pts = ((ISegmentable3D)p.GetFace3D().GetExternalEdge3D()).GetPoints();
+        var cs = pts.Select(x => new Coordinate(x.X, x.Y)).ToList(); cs.Add(cs[0]);
+        var ring = gf.CreateLinearRing(cs.ToArray());
+        Geometry g = gf.CreatePolygon(ring);
+        double s = 0; for (int i = 0; i < pts.Count; i++) { var a = pts[i]; var b = pts[(i + 1) % pts.Count]; s += a.X * b.Y - b.X * a.Y; }
+        shoelace = Math.Abs(s / 2);
+        foreach (var h in p.GetFace3D().GetInternalEdge3Ds() ?? new List<IClosedPlanar3D>())
+        {
+            var hp = ((ISegmentable3D)h).GetPoints().Select(x => new Coordinate(x.X, x.Y)).ToList(); hp.Add(hp[0]);
+            g = g.Difference(GeometryFixer.Fix(gf.CreatePolygon(hp.ToArray())));
+        }
+        valid = g.IsValid;
+        return valid ? g : GeometryFixer.Fix(g);
+    }
+
+    static int Overlap(string casePath, string outFile)
+    {
+        var gf = new GeometryFactory();
+        var lines = new List<string>();
+        foreach (var label in new[] { "F", "R" })
+        {
+            var extracted = SAM.Core.Convert.ToSAM<Panel>(Path.Combine(casePath, label + "-extracted.json")).ToList();
+            Variant = "none"; Log = new List<string>();
+            var v012 = CopySnapAll(extracted, out _);
+            var v843 = extracted.SnapToJunctions(new Diagnostics(DiagnosticDetail.Standard), 0.3);
+            foreach (var (state, panels) in new[] { ("unsnapped", extracted), ("012ff88a", v012), ("be843c6b", v843) })
+            {
+                var level = panels.Where(p => { var b = p.GetFace3D().GetBoundingBox(); return Math.Abs(b.Min.Z - 3.475) < 0.01 && Math.Abs(b.Max.Z - 3.475) < 0.01; }).ToList();
+                var p87 = level.Single(p => Name(p) == "#87");
+                var g87 = Plan(p87, gf, out double s87, out bool ok87);
+                lines.Add(string.Format(CultureInfo.InvariantCulture, "{0} {1}: #87 SAM area {2:F6}, shoelace {3:F6}, outline valid {4}, covered region {5:F6} m2, {6} vertices",
+                    label, state, p87.GetArea(), s87, ok87, g87.Area, ((ISegmentable3D)p87.GetFace3D().GetExternalEdge3D()).GetPoints().Count));
+                foreach (var q in level.Where(x => x != p87).OrderBy(x => Name(x), StringComparer.Ordinal))
+                {
+                    var gq = Plan(q, gf, out _, out bool okq);
+                    var gi = g87.Intersection(gq); double a = gi.Area;
+                    string where = a > 1e-9 ? string.Format(CultureInfo.InvariantCulture, " in x {0:F4}..{1:F4} y {2:F4}..{3:F4}; vertices {4}", gi.EnvelopeInternal.MinX, gi.EnvelopeInternal.MaxX, gi.EnvelopeInternal.MinY, gi.EnvelopeInternal.MaxY, string.Join(" ", gi.Coordinates.Select(c => string.Format(CultureInfo.InvariantCulture, "({0:F4},{1:F4})", c.X, c.Y)))) : "";
+                    if (a > 1e-9 || Name(q) == "#75")
+                        lines.Add(string.Format(CultureInfo.InvariantCulture, "    with {0} ({1}, {2:F6} m2{3}): overlap {4:F6} m2{5}", Name(q), q.PanelType, q.GetArea(), okq ? "" : ", made valid", a, where));
+                }
+            }
+        }
+        File.WriteAllLines(outFile, lines);
+        foreach (var l in lines) Console.WriteLine(l);
+        return 0;
+    }
+}

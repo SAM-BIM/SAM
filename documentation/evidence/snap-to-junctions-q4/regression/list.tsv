@@ -1,0 +1,42 @@
+complex-house-golden	golden	SAM-repo/SAM/SAM.Tests/Golden/PanelsBySolid/contemporary1_solids.json
+Tower-panel-input	panels	Documents/SAM_daily/2026-10-24-OCCT-models/Tower-panel-input.sam
+TowerTilted-panel-input	panels	Documents/SAM_daily/2026-10-24-OCCT-models/TowerTilted-panel-input.sam
+Tower-adjacencycluster-output	panels	Documents/SAM_daily/2026-10-24-OCCT-models/Tower-adjacencycluster-output.sam
+TowerTilted-adjacencycluster-output	panels	Documents/SAM_daily/2026-10-24-OCCT-models/TowerTilted-adjacencycluster-output.sam
+Generic-LShape-panel-input	panels	Documents/SAM_daily/2026-10-24-OCCT-models/Generic-LShape-PitchedRoof/Generic-LShape-panel-input.sam
+Validated-Generic-LShape-PitchedRoof-Audited	panels	Documents/SAM_daily/2026-10-24-OCCT-models/Validated-Generic-Examples-20261024/Generic-LShape-PitchedRoof-Audited/method-input.sam
+Validated-Generic-NarrowShaft	panels	Documents/SAM_daily/2026-10-24-OCCT-models/Validated-Generic-Examples-20261024/Generic-NarrowShaft/method-input.sam
+Validated-Generic-SplitLevels	panels	Documents/SAM_daily/2026-10-24-OCCT-models/Validated-Generic-Examples-20261024/Generic-SplitLevels/method-input.sam
+MissingWalls-Debug-SAMOCCT.MergeSmallSpaces	panels	Documents/SAM_daily/2026-07-06-MissingWalls/Debug-SAMOCCT.MergeSmallSpaces.sam
+MissingWalls-Input-Panels-Test0-3spaces	panels	Documents/SAM_daily/2026-07-06-MissingWalls/Input-Panels-Test0-3spaces.sam
+MissingWalls-Input-Panels-Test0a-3spaces	panels	Documents/SAM_daily/2026-07-06-MissingWalls/Input-Panels-Test0a-3spaces.sam
+MissingWalls-Input-Panels-Test1	panels	Documents/SAM_daily/2026-07-06-MissingWalls/Input-Panels-Test1.sam
+MissingWalls-Input-Panels-Test2	panels	Documents/SAM_daily/2026-07-06-MissingWalls/Input-Panels-Test2.sam
+MissingWalls-Panels-8SpacesModel	panels	Documents/SAM_daily/2026-07-06-MissingWalls/Panels-8SpacesModel.sam
+MissingWalls-Panels-9SpacesModel	panels	Documents/SAM_daily/2026-07-06-MissingWalls/Panels-9SpacesModel.sam
+MissingWalls-Spaces-9SpacesModel	panels	Documents/SAM_daily/2026-07-06-MissingWalls/Spaces-9SpacesModel.sam
+TestOCCT-InputPanels-Solver3D	panels	Documents/SAM_daily/2026-06-18-TestOCCT/InputPanles-SOlver3D.sam
+Dec02-model-change	panels	Documents/SAM_daily/2026-12-02 test/model-change.sam
+Dec02-model-change1	panels	Documents/SAM_daily/2026-12-02 test/model-change1.sam
+Dec02-model	panels	Documents/SAM_daily/2026-12-02 test/model.sam
+OCCTfixture-AdjacencyCluster-home	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/AdjacencyCluster-home.sam
+OCCTfixture-Face3D-home	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/Face3D-home.sam
+OCCTfixture-Revit-home-panels	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/Revit-home-panels.sam
+OCCTfixture-three-spaces	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/three-spaces.sam
+OCCTfixture-tilted-two-spaces	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/tilted-two-spaces.sam
+OCCTfixture-two-level-tilted	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/two-level-tilted.sam
+OCCTfixture-whole-level-flat	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/whole-level-flat.sam
+OCCTfixture-whole-level-tilted	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/whole-level-tilted.sam
+OCCTfixture-whole-level-towers	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/whole-level-towers.sam
+OCCTfixture-Panels-9SpacesModel	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/ControlledWorkflow/Panels-9SpacesModel.sam
+OCCTfixture-Panels-EastSouth-Isolated	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/ControlledWorkflow/Panels-EastSouth-Isolated.sam
+OCCTfixture-Spaces-9SpacesModel	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/ControlledWorkflow/Spaces-9SpacesModel.sam
+OCCTfixture-Spaces-EastSouth-Isolated	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/ControlledWorkflow/Spaces-EastSouth-Isolated.sam
+OCCTfixture-PR49-Test0-3spaces	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/Extend3D-Regression/PR49-Test0-3spaces.sam
+OCCTfixture-PR49-Test0a-3spaces	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/Extend3D-Regression/PR49-Test0a-3spaces.sam
+OCCTfixture-PR49-Test1	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/Extend3D-Regression/PR49-Test1.sam
+OCCTfixture-PR49-Test2	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/Extend3D-Regression/PR49-Test2.sam
+OCCTfixture-House-TwoStorey-23panels	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/House-Regression/House-TwoStorey-23panels.sam
+OCCTfixture-Revit-home-solved-current-131panels	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/Revit-Reconstruction/Revit-home-solved-current-131panels.sam
+OCCTfixture-Revit-home-solved-july-105panels	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/Revit-Reconstruction/Revit-home-solved-july-105panels.sam
+OCCTfixture-offset-crash-input	panels	GitHub/SAM-BIM/SAM_OCCT/Testing/SAM.OCCT.IntegrationTests/Fixtures/Robustness/offset-crash-input.sam

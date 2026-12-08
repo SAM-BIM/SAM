@@ -1,0 +1,4 @@
+a: input 124 panels; output 124; collapsed 0
+b: input 124 panels; output 124; collapsed 0
+identical panels 124; changed or unmatched: a 0, b 0
+not simple: a 1, b 1

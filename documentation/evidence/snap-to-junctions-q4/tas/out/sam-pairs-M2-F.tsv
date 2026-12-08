@@ -1,0 +1,158 @@
+SZ10 Carpark 1 D109|SZ14 Bath 1 D202|Internal Floor	2.066	1	
+SZ10 Carpark 1 D109|SZ23 Bed 1 1OG D204|Internal Floor	2.153	1	
+SZ10 Carpark 1 D109|SZ29 Bed 2 1OG D203|Internal Floor	14.558	1	
+SZ10 Carpark 1 D109|SZ36 Circulation 9 1OG D206|Internal Floor	0.042	1	 0.042
+SZ10 Carpark 1 D109|SZ36 Kitchen 1 D105-6|Innenwand Garage gegen Flur	20.197	1	
+SZ10 Carpark 1 D109|SZ48 Tech-Electro 1 D110|Internal Wall	11.100	1	
+SZ11 Carpark 2 C109|SZ15 Bath 2 C202|Internal Floor	1.479	1	
+SZ11 Carpark 2 C109|SZ30 Circulation 10 1OG C206|Internal Floor	4.020	2	
+SZ11 Carpark 2 C109|SZ31 Bed 4 1OG C203|Internal Floor	13.610	1	
+SZ11 Carpark 2 C109|SZ36 Kitchen 1 D105-6|Innenwand Garage gegen Nachbar	7.535	1	
+SZ11 Carpark 2 C109|SZ37 Kitchen 2 C105-6|Innenwand Garage gegen Flur	20.194	1	
+SZ11 Carpark 2 C109|SZ44 Toilet 1 D102|Innenwand Garage gegen Nachbar	7.638	1	
+SZ11 Carpark 2 C109|SZ49 Tech-Electro 2 C110|Internal Wall	11.296	1	
+SZ11 Carpark 2 C109|SZ52 Unoccupied and Unconditioned 1|Innenwand Garage gegen Nachbar	5.002	1	
+SZ12 Carpark 3 B109|SZ16 Bath 3 B202|Internal Floor	1.415	1	
+SZ12 Carpark 3 B109|SZ28 |Internal Floor	7.256	1	
+SZ12 Carpark 3 B109|SZ32 Bed 5 1OG B204|Internal Floor	10.387	1	
+SZ12 Carpark 3 B109|SZ32 Kitchen 3 B105-6|Innenwand Garage gegen Flur	20.188	1	
+SZ12 Carpark 3 B109|SZ37 Kitchen 2 C105-6|Innenwand Garage gegen Nachbar	7.535	1	
+SZ12 Carpark 3 B109|SZ45 Toilet 2 C102|Innenwand Garage gegen Nachbar	7.706	1	
+SZ12 Carpark 3 B109|SZ50 Tech-Electro 3 B110|Internal Wall	11.339	1	
+SZ12 Carpark 3 B109|SZ53 Unoccupied and Unconditioned 2|Innenwand Garage gegen Nachbar	4.934	1	
+SZ13 Carpark 4 A109|SZ17 Bath 4 A202|Internal Floor	0.831	1	
+SZ13 Carpark 4 A109|SZ22 |Internal Floor	1.076	1	
+SZ13 Carpark 4 A109|SZ32 Kitchen 3 B105-6|Innenwand Garage gegen Nachbar	7.535	1	
+SZ13 Carpark 4 A109|SZ38 Dining 5 A206|Internal Floor	6.515	1	
+SZ13 Carpark 4 A109|SZ38 Kitchen 4 A105-6|Innenwand Garage gegen Flur	20.189	1	
+SZ13 Carpark 4 A109|SZ43 |Internal Floor	10.405	1	
+SZ13 Carpark 4 A109|SZ46 Toilet 3 B102|Innenwand Garage gegen Nachbar	7.637	1	
+SZ13 Carpark 4 A109|SZ51 Tech-Electro 4 A110|Internal Wall	11.167	1	
+SZ13 Carpark 4 A109|SZ54 Unoccupied and Unconditioned 3|Innenwand Garage gegen Nachbar	5.003	1	
+SZ14 Bath 1 D202|SZ18 Bath 5 2OG D302|Internal Floor	10.525	1	
+SZ14 Bath 1 D202|SZ29 Bed 2 1OG D203|Internal Wall	12.162	2	
+SZ14 Bath 1 D202|SZ31 Bed 4 1OG C203|Internal Wall	10.902	1	
+SZ14 Bath 1 D202|SZ33 Bed 7 2OG D303|Internal Floor	0.001	1	 0.001
+SZ14 Bath 1 D202|SZ36 Circulation 9 1OG D206|Internal Wall	7.436	1	
+SZ14 Bath 1 D202|SZ36 Kitchen 1 D105-6|Internal Floor	6.665	1	
+SZ14 Bath 1 D202|SZ39 Circulation 5  2OG D301|Internal Floor	0.007	1	 0.007
+SZ14 Bath 1 D202|SZ52 Unoccupied and Unconditioned 1|Internal Floor	1.802	1	
+SZ15 Bath 2 C202|SZ19 Bath 6 2OG C302|Internal Floor	7.364	1	
+SZ15 Bath 2 C202|SZ28 |Internal Wall	7.531	1	
+SZ15 Bath 2 C202|SZ30 Circulation 10 1OG C206|Internal Wall	7.481	1	
+SZ15 Bath 2 C202|SZ31 Bed 4 1OG C203|Internal Wall	8.851	2	
+SZ15 Bath 2 C202|SZ37 Kitchen 2 C105-6|Internal Floor	5.476	1	
+SZ15 Bath 2 C202|SZ53 Unoccupied and Unconditioned 2|Internal Floor	0.409	1	
+SZ16 Bath 3 B202|SZ20 Bath 7 2OG B302|Internal Floor	7.328	1	
+SZ16 Bath 3 B202|SZ28 |Internal Wall	7.531	1	
+SZ16 Bath 3 B202|SZ32 Bed 5 1OG B204|Internal Wall	8.758	1	
+SZ16 Bath 3 B202|SZ32 Kitchen 3 B105-6|Internal Floor	5.510	1	
+SZ16 Bath 3 B202|SZ43 |Internal Wall	7.531	1	
+SZ16 Bath 3 B202|SZ54 Unoccupied and Unconditioned 3|Internal Floor	0.403	1	
+SZ17 Bath 4 A202|SZ21 Bath 8 2OG A302|Internal Floor	4.967	1	
+SZ17 Bath 4 A202|SZ22 |Internal Wall	8.755	1	
+SZ17 Bath 4 A202|SZ38 Dining 5 A206|Internal Wall	8.755	1	
+SZ17 Bath 4 A202|SZ38 Kitchen 4 A105-6|Internal Floor	2.313	1	
+SZ17 Bath 4 A202|SZ43 |Internal Wall	5.106	1	
+SZ17 Bath 4 A202|SZ47 Toilet 4 A102|Internal Floor	0.034	1	 0.034
+SZ17 Bath 4 A202|SZ55 Unoccupied and Unconditioned 4|Internal Floor	1.789	1	
+SZ18 Bath 5 2OG D302|SZ33 Bed 7 2OG D303|Internal Wall	12.051	2	
+SZ18 Bath 5 2OG D302|SZ35 Bed 9 2OG C303|Internal Wall	10.802	1	
+SZ18 Bath 5 2OG D302|SZ39 Circulation 5  2OG D301|Internal Wall	7.374	1	
+SZ19 Bath 6 2OG C302|SZ20 Bath 7 2OG B302|Internal Wall	7.468	1	
+SZ19 Bath 6 2OG C302|SZ35 Bed 9 2OG C303|Internal Wall	7.468	1	
+SZ19 Bath 6 2OG C302|SZ40 Circulation 6  2OG C301|Internal Wall	8.728	1	
+SZ20 Bath 7 2OG B302|SZ25 Bed 11 2OG B304|Internal Wall	14.992	1	
+SZ20 Bath 7 2OG B302|SZ26 Bed 12 2OG A303|Internal Wall	10.802	1	
+SZ20 Bath 7 2OG B302|SZ28 |Internal Floor	7.256	1	
+SZ20 Bath 7 2OG B302|SZ32 Bed 5 1OG B204|Internal Floor	6.508	1	
+SZ20 Bath 7 2OG B302|SZ40 Circulation 6  2OG C301|Internal Wall	3.334	1	
+SZ21 Bath 8 2OG A302|SZ22 |Internal Floor	5.629	1	
+SZ21 Bath 8 2OG A302|SZ26 Bed 12 2OG A303|Internal Wall	10.802	1	
+SZ21 Bath 8 2OG A302|SZ42 Circulation 8 A301|Internal Wall	8.682	1	
+SZ22 |SZ38 Kitchen 4 A105-6|Internal Floor	4.553	1	
+SZ22 |SZ43 |Internal Wall	5.787	1	
+SZ23 Bed 1 1OG D204|SZ29 Bed 2 1OG D203|Internal Wall	9.777	1	
+SZ23 Bed 1 1OG D204|SZ33 Bed 7 2OG D303|Internal Floor	0.528	1	
+SZ23 Bed 1 1OG D204|SZ34 Bed 8 2OG D304|Internal Floor	12.580	1	
+SZ23 Bed 1 1OG D204|SZ36 Circulation 9 1OG D206|Internal Wall	21.843	2	
+SZ23 Bed 1 1OG D204|SZ36 Kitchen 1 D105-6|Internal Floor	7.380	3	 0.076 0.017
+SZ23 Bed 1 1OG D204|SZ48 Tech-Electro 1 D110|Internal Floor	3.574	1	
+SZ24 Bed 10 2OG C305|SZ25 Bed 11 2OG B304|Internal Wall	6.752	1	
+SZ24 Bed 10 2OG C305|SZ30 Circulation 10 1OG C206|Internal Floor	31.986	1	
+SZ24 Bed 10 2OG C305|SZ34 Bed 8 2OG D304|Internal Wall	6.833	1	
+SZ24 Bed 10 2OG C305|SZ35 Bed 9 2OG C303|Internal Wall	6.318	1	
+SZ24 Bed 10 2OG C305|SZ39 Circulation 5  2OG D301|Internal Wall	13.247	1	
+SZ24 Bed 10 2OG C305|SZ40 Circulation 6  2OG C301|Internal Wall	22.054	4	
+SZ25 Bed 11 2OG B304|SZ27 Bed 13 2OG A304|Internal Wall	6.902	1	
+SZ25 Bed 11 2OG B304|SZ32 Bed 5 1OG B204|Internal Floor	38.105	1	
+SZ25 Bed 11 2OG B304|SZ40 Circulation 6  2OG C301|Internal Wall	13.370	1	
+SZ25 Bed 11 2OG B304|SZ41 Circulation 7  2OG B301|Internal Wall	21.676	3	
+SZ26 Bed 12 2OG A303|SZ42 Circulation 8 A301|Internal Wall	3.299	1	
+SZ26 Bed 12 2OG A303|SZ43 |Internal Floor	10.405	1	
+SZ27 Bed 13 2OG A304|SZ38 Dining 5 A206|Internal Floor	29.830	1	
+SZ27 Bed 13 2OG A304|SZ41 Circulation 7  2OG B301|Internal Wall	11.156	1	
+SZ27 Bed 13 2OG A304|SZ42 Circulation 8 A301|Internal Wall	23.136	3	
+SZ28 |SZ32 Bed 5 1OG B204|Internal Wall	8.672	1	
+SZ29 Bed 2 1OG D203|SZ33 Bed 7 2OG D303|Internal Floor	14.559	1	
+SZ29 Bed 2 1OG D203|SZ36 Circulation 9 1OG D206|Internal Wall	4.644	1	
+SZ29 Bed 2 1OG D203|SZ36 Kitchen 1 D105-6|Internal Floor	0.001	1	 0.001
+SZ30 Circulation 10 1OG C206|SZ31 Bed 4 1OG C203|Internal Wall	14.143	2	
+SZ30 Circulation 10 1OG C206|SZ32 Bed 5 1OG B204|Internal Wall	22.558	2	
+SZ30 Circulation 10 1OG C206|SZ36 Circulation 9 1OG D206|Internal Wall	20.249	1	
+SZ30 Circulation 10 1OG C206|SZ37 Kitchen 2 C105-6|Internal Floor	32.750	3	 0.084 0.030
+SZ30 Circulation 10 1OG C206|SZ40 Circulation 6  2OG C301|Internal Floor	12.644	2	
+SZ30 Circulation 10 1OG C206|SZ45 Toilet 2 C102|Internal Floor	2.834	1	
+SZ30 Circulation 10 1OG C206|SZ49 Tech-Electro 2 C110|Internal Floor	3.640	1	
+SZ30 Circulation 10 1OG C206|SZ53 Unoccupied and Unconditioned 2|Internal Floor	1.385	1	
+SZ31 Bed 4 1OG C203|SZ35 Bed 9 2OG C303|Internal Floor	12.661	1	
+SZ31 Bed 4 1OG C203|SZ40 Circulation 6  2OG C301|Internal Floor	0.947	1	
+SZ32 Bed 5 1OG B204|SZ32 Kitchen 3 B105-6|Air	5.742	1	
+SZ32 Bed 5 1OG B204|SZ32 Kitchen 3 B105-6|Internal Floor	27.003	1	
+SZ32 Bed 5 1OG B204|SZ38 Dining 5 A206|Internal Wall	20.321	1	
+SZ32 Bed 5 1OG B204|SZ38 Kitchen 4 A105-6|Internal Floor	0.002	1	 0.002
+SZ32 Bed 5 1OG B204|SZ41 Circulation 7  2OG B301|Internal Floor	6.308	1	
+SZ32 Bed 5 1OG B204|SZ43 |Internal Wall	3.362	1	
+SZ32 Bed 5 1OG B204|SZ46 Toilet 3 B102|Internal Floor	2.737	1	
+SZ32 Bed 5 1OG B204|SZ50 Tech-Electro 3 B110|Internal Floor	3.659	1	
+SZ32 Bed 5 1OG B204|SZ54 Unoccupied and Unconditioned 3|Internal Floor	1.390	1	
+SZ32 Kitchen 3 B105-6|SZ37 Kitchen 2 C105-6|Internal Wall	28.224	2	
+SZ32 Kitchen 3 B105-6|SZ38 Kitchen 4 A105-6|Internal Wall	28.205	2	
+SZ32 Kitchen 3 B105-6|SZ46 Toilet 3 B102|Internal Wall	11.903	2	
+SZ32 Kitchen 3 B105-6|SZ50 Tech-Electro 3 B110|Innenwand Technik gegen Kuche	15.065	2	
+SZ32 Kitchen 3 B105-6|SZ51 Tech-Electro 4 A110|Innenwand Garage gegen Nachbar	3.865	1	
+SZ32 Kitchen 3 B105-6|SZ54 Unoccupied and Unconditioned 3|Internal Wall	9.269	2	
+SZ33 Bed 7 2OG D303|SZ34 Bed 8 2OG D304|Internal Wall	9.695	1	
+SZ33 Bed 7 2OG D303|SZ39 Circulation 5  2OG D301|Internal Wall	5.096	1	
+SZ34 Bed 8 2OG D304|SZ36 Circulation 9 1OG D206|Internal Floor	17.183	1	
+SZ34 Bed 8 2OG D304|SZ39 Circulation 5  2OG D301|Internal Wall	18.587	3	
+SZ35 Bed 9 2OG C303|SZ40 Circulation 6  2OG C301|Internal Wall	6.396	1	
+SZ36 Circulation 9 1OG D206|SZ36 Kitchen 1 D105-6|Air	5.714	1	
+SZ36 Circulation 9 1OG D206|SZ36 Kitchen 1 D105-6|Internal Floor	17.917	1	
+SZ36 Circulation 9 1OG D206|SZ37 Kitchen 2 C105-6|Internal Floor	0.007	1	 0.007
+SZ36 Circulation 9 1OG D206|SZ39 Circulation 5  2OG D301|Internal Floor	9.280	1	
+SZ36 Circulation 9 1OG D206|SZ44 Toilet 1 D102|Internal Floor	2.783	1	
+SZ36 Kitchen 1 D105-6|SZ37 Kitchen 2 C105-6|Internal Wall	28.277	2	
+SZ36 Kitchen 1 D105-6|SZ44 Toilet 1 D102|Internal Wall	12.012	2	
+SZ36 Kitchen 1 D105-6|SZ48 Tech-Electro 1 D110|Innenwand Technik gegen Kuche	14.787	2	
+SZ36 Kitchen 1 D105-6|SZ49 Tech-Electro 2 C110|Innenwand Garage gegen Nachbar	3.778	1	
+SZ36 Kitchen 1 D105-6|SZ52 Unoccupied and Unconditioned 1|Internal Wall	9.290	2	
+SZ37 Kitchen 2 C105-6|SZ45 Toilet 2 C102|Internal Wall	12.120	2	
+SZ37 Kitchen 2 C105-6|SZ49 Tech-Electro 2 C110|Innenwand Technik gegen Kuche	14.996	2	
+SZ37 Kitchen 2 C105-6|SZ50 Tech-Electro 3 B110|Innenwand Garage gegen Nachbar	3.778	1	
+SZ37 Kitchen 2 C105-6|SZ53 Unoccupied and Unconditioned 2|Internal Wall	9.262	2	
+SZ38 Dining 5 A206|SZ38 Kitchen 4 A105-6|Air	5.907	1	
+SZ38 Dining 5 A206|SZ38 Kitchen 4 A105-6|Internal Floor	25.420	1	
+SZ38 Dining 5 A206|SZ42 Circulation 8 A301|Internal Floor	12.159	1	
+SZ38 Dining 5 A206|SZ43 |Internal Wall	6.345	1	
+SZ38 Dining 5 A206|SZ47 Toilet 4 A102|Internal Floor	2.793	1	
+SZ38 Dining 5 A206|SZ51 Tech-Electro 4 A110|Internal Floor	3.602	1	
+SZ38 Kitchen 4 A105-6|SZ47 Toilet 4 A102|Internal Wall	12.087	2	
+SZ38 Kitchen 4 A105-6|SZ51 Tech-Electro 4 A110|Innenwand Technik gegen Kuche	14.887	2	
+SZ38 Kitchen 4 A105-6|SZ55 Unoccupied and Unconditioned 4|Internal Wall	9.247	2	
+SZ44 Toilet 1 D102|SZ49 Tech-Electro 2 C110|Internal Wall	0.086	1	 0.086
+SZ44 Toilet 1 D102|SZ52 Unoccupied and Unconditioned 1|Aussenwand OG	4.288	1	
+SZ45 Toilet 2 C102|SZ50 Tech-Electro 3 B110|Internal Wall	0.086	1	 0.086
+SZ45 Toilet 2 C102|SZ53 Unoccupied and Unconditioned 2|Internal Wall	4.328	1	
+SZ46 Toilet 3 B102|SZ54 Unoccupied and Unconditioned 3|Internal Wall	4.266	1	
+SZ47 Toilet 4 A102|SZ55 Unoccupied and Unconditioned 4|Internal Wall	4.347	1	

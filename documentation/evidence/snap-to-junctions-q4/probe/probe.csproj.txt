@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>disable</Nullable><LangVersion>latest</LangVersion><PlatformTarget>x64</PlatformTarget>
+  <SAMBIN Condition="'$(SAMBIN)'==''">..\builds\sam_base</SAMBIN></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(SAMBIN)\SAM.Core.dll" Private="False" />
+    <Reference Include="$(SAMBIN)\SAM.Geometry.dll" Private="False" />
+    <Reference Include="$(SAMBIN)\SAM.Analytical.dll" Private="False" />
+    <Reference Include="$(SAMBIN)\SAM.Math.dll" Private="False" />
+    <Reference Include="$(SAMBIN)\NetTopologySuite.dll" Private="False" />
+  </ItemGroup>
+</Project>

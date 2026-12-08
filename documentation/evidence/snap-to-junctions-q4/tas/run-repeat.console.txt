@@ -1,0 +1,17 @@
+08:29:37 START M1-Frep prepare
+   spaces=49 panels=340 removed_spaces=10 adiabatic_panels=49 orphan_panels_removed=14 construction_fallbacks=14 aperture_fallbacks=0 opening_properties_copied=47 weather=DEU_Hamburg.101470_IWEC cdd=1 hdd=1
+08:29:40 START M1-Frep rotate
+   rotated 20 deg clockwise; first external wall normal now (0.940,-0.342)
+08:29:42 START M1-Frep inventory
+   ic Unoccupied and Unconditioned_v4.1.4: 4 spaces
+   weather=DEU_Hamburg.101470_IWEC 53.630001068115234,10
+08:29:43 START M1-Frep run
+     note: Aperture definitions: 3 aperture construction(s) are referenced by nothing but name no physical aperture, so they were KEPT as library definitions: Windows: g=0.54 U=0.6 -frame, Doors: Vehicle Door -pane, Doors: Vehicle Door -frame.
+     note: Aperture types: 100 TBD apertures seen, 100 matched to their SAM aperture, 53 with no OpeningProperties (no aperture control requested - valid for fixed windows and doors), 47 updated, 0 opening(s) requested an availability schedule, 0 of those read a schedule back off the TBD profile.
+08:33:35 START M1-Frep results
+   zones=49
+08:33:39 START M1-Frep surfaces
+     tbdLink         10.80 or= 290.0 inc=  90.0 BE='Internal Wall' BEType=1 ghost=0 -> 'SZ33 Bed 7 2OG D303'
+     tbdExposed      10.53 or=   0.0 inc=   0.0 BE='Dach' BEType=3 ghost=0 -> ''
+08:33:42 DONE M1-Frep
+08:33:42 ALL DONE
