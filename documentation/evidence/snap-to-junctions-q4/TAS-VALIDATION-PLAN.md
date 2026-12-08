@@ -1,8 +1,7 @@
-# Targeted Tas validation of the SnapToJunctions fixes (prepared, not run)
+# Targeted Tas validation of the SnapToJunctions fixes (run 2026-12-07/08)
 
-Status: **revised 2026-12-07 after the second review; not run.** On 2026-12-07 the run was held: the wider model
-regression found PR-introduced differences (record, "Wider model regression", R1/R2), so the owner's stop condition applies
-until the owner decides. Running it needs the owner's go-ahead, a Tas licence and
+Status: **run 2026-12-07/08 after the owner's go-ahead (2026-12-07). Results: `tas/RESULTS.md`.** The run was held once,
+while R1/R2 were open, then approved to start without waiting for R1. Running it needs the owner's go-ahead, a Tas licence and
 exclusive use of Tas on the machine. It changes neither SAM nor SAM_Tas.
 
 ## Questions
@@ -64,7 +63,7 @@ all of them, so only the snapping differs.
 
 | # | Check | Pass when |
 | --- | --- | --- |
-| T1 | Zones | Zone count and volumes match the native partition: 59 zones in M1/M2, 58 in M0-R, volumes to 0.001 m3. M1 vs M2 identical per order |
+| T1 | Zones | Zone count and volumes match the native partition, volumes to 0.001 m3. M1 vs M2 identical per order. **Corrected 2026-12-08:** the Tas model has **49 zones in M1/M2 and 48 in M0-R**, not 59/58. The route's `TasProbe prepare` removes the 10 cells the BS2027 cell assignment marks "remove" (stair risers and slivers; `softhouse-cell-assignment.csv`), as in run B-rot20 |
 | T2 | Heat-transfer area by adjacency and construction | For every zone pair and building element (construction), the sum of linked `zoneSurface.area` per surface type equals the native panel total to 0.001 m2. M1 and M2 are identical per order. **Surface counts are reported for information only.** gbXML/T3D may split a merged concave panel, so a count is not a pass criterion |
 | T3 | Links | Every reciprocal link pair has equal `zoneSurface.area` (Tas refuses otherwise), and the simulation initialises in every run |
 | T4 | Constructions | Every surface group in T2 keeps its building element, type and ghost/null status from M1 to M2. The merged house-D slabs carry `SIM_INT_SLD_FLR`, and the C109/C203 slab carries the same construction in R as in F |

@@ -1,0 +1,487 @@
+SZ10 Carpark 1 D109		tbdExposed	Aussenwand OG	2	0	20.17	1
+SZ10 Carpark 1 D109		tbdExposed	Doors: Vehicle Door -frame	15	0	0.10	1
+SZ10 Carpark 1 D109		tbdExposed	Doors: Vehicle Door -pane	12	0	5.52	1
+SZ10 Carpark 1 D109		tbdExposed	Vehicle Door	2	0	6.44	1
+SZ10 Carpark 1 D109		tbdGround	Boden gegen Garage	11	0	19.62	1
+SZ10 Carpark 1 D109		tbdNullLink	Internal Floor	4	0	0.80	1
+SZ10 Carpark 1 D109	SZ14 Bath 1 D202	tbdLink	Internal Floor	4	0	2.07	1
+SZ10 Carpark 1 D109	SZ23 Bed 1 1OG D204	tbdLink	Internal Floor	4	0	2.15	1
+SZ10 Carpark 1 D109	SZ29 Bed 2 1OG D203	tbdLink	Internal Floor	4	0	14.56	1
+SZ10 Carpark 1 D109	SZ36 Kitchen 1 D105-6	tbdLink	Innenwand Garage gegen Flur	2	0	20.20	1
+SZ10 Carpark 1 D109	SZ48 Tech-Electro 1 D110	tbdLink	Internal Wall	1	0	11.10	1
+SZ11 Carpark 2 C109		tbdExposed	Doors: Vehicle Door -frame	15	0	0.10	1
+SZ11 Carpark 2 C109		tbdExposed	Doors: Vehicle Door -pane	12	0	5.52	1
+SZ11 Carpark 2 C109		tbdExposed	Vehicle Door	2	0	6.56	1
+SZ11 Carpark 2 C109		tbdGround	Boden gegen Garage	11	0	19.89	1
+SZ11 Carpark 2 C109		tbdNullLink	Internal Floor	4	0	0.78	1
+SZ11 Carpark 2 C109	SZ15 Bath 2 C202	tbdLink	Internal Floor	4	0	1.48	1
+SZ11 Carpark 2 C109	SZ30 Circulation 10 1OG C206	tbdLink	Internal Floor	4	0	4.02	1
+SZ11 Carpark 2 C109	SZ31 Bed 4 1OG C203	tbdLink	Internal Floor	4	0	13.61	1
+SZ11 Carpark 2 C109	SZ36 Kitchen 1 D105-6	tbdLink	Innenwand Garage gegen Nachbar	2	0	7.53	1
+SZ11 Carpark 2 C109	SZ37 Kitchen 2 C105-6	tbdLink	Innenwand Garage gegen Flur	2	0	20.19	1
+SZ11 Carpark 2 C109	SZ44 Toilet 1 D102	tbdLink	Innenwand Garage gegen Nachbar	2	0	7.64	1
+SZ11 Carpark 2 C109	SZ49 Tech-Electro 2 C110	tbdLink	Internal Wall	1	0	11.30	1
+SZ11 Carpark 2 C109	SZ52 Unoccupied and Unconditioned 1	tbdLink	Innenwand Garage gegen Nachbar	2	0	5.00	1
+SZ12 Carpark 3 B109		tbdExposed	Doors: Vehicle Door -frame	15	0	0.10	1
+SZ12 Carpark 3 B109		tbdExposed	Doors: Vehicle Door -pane	12	0	5.52	1
+SZ12 Carpark 3 B109		tbdExposed	Vehicle Door	2	0	6.46	1
+SZ12 Carpark 3 B109		tbdGround	Boden gegen Garage	11	0	19.84	1
+SZ12 Carpark 3 B109		tbdNullLink	Internal Floor	4	0	0.79	1
+SZ12 Carpark 3 B109	SZ16 Bath 3 B202	tbdLink	Internal Floor	4	0	1.41	1
+SZ12 Carpark 3 B109	SZ28 	tbdLink	Internal Floor	4	0	7.26	1
+SZ12 Carpark 3 B109	SZ32 Bed 5 1OG B204	tbdLink	Internal Floor	4	0	10.39	1
+SZ12 Carpark 3 B109	SZ32 Kitchen 3 B105-6	tbdLink	Innenwand Garage gegen Flur	2	0	20.19	1
+SZ12 Carpark 3 B109	SZ37 Kitchen 2 C105-6	tbdLink	Innenwand Garage gegen Nachbar	2	0	7.53	1
+SZ12 Carpark 3 B109	SZ45 Toilet 2 C102	tbdLink	Innenwand Garage gegen Nachbar	2	0	7.71	1
+SZ12 Carpark 3 B109	SZ50 Tech-Electro 3 B110	tbdLink	Internal Wall	1	0	11.34	1
+SZ12 Carpark 3 B109	SZ53 Unoccupied and Unconditioned 2	tbdLink	Innenwand Garage gegen Nachbar	2	0	4.93	1
+SZ13 Carpark 4 A109		tbdExposed	Doors: Vehicle Door -frame	15	0	0.10	1
+SZ13 Carpark 4 A109		tbdExposed	Doors: Vehicle Door -pane	12	0	5.52	1
+SZ13 Carpark 4 A109		tbdExposed	Vehicle Door	2	0	6.32	1
+SZ13 Carpark 4 A109		tbdGround	Boden gegen Garage	11	0	19.58	1
+SZ13 Carpark 4 A109		tbdNullLink	Internal Floor	4	0	0.75	1
+SZ13 Carpark 4 A109	SZ17 Bath 4 A202	tbdLink	Internal Floor	4	0	0.83	1
+SZ13 Carpark 4 A109	SZ22 	tbdLink	Internal Floor	4	0	1.08	1
+SZ13 Carpark 4 A109	SZ32 Kitchen 3 B105-6	tbdLink	Innenwand Garage gegen Nachbar	2	0	7.53	1
+SZ13 Carpark 4 A109	SZ38 Dining 5 A206	tbdLink	Internal Floor	4	0	6.51	1
+SZ13 Carpark 4 A109	SZ38 Kitchen 4 A105-6	tbdLink	Innenwand Garage gegen Flur	2	0	20.19	1
+SZ13 Carpark 4 A109	SZ43 	tbdLink	Internal Floor	4	0	10.40	1
+SZ13 Carpark 4 A109	SZ46 Toilet 3 B102	tbdLink	Innenwand Garage gegen Nachbar	2	0	7.64	1
+SZ13 Carpark 4 A109	SZ51 Tech-Electro 4 A110	tbdLink	Internal Wall	1	0	11.17	1
+SZ13 Carpark 4 A109	SZ54 Unoccupied and Unconditioned 3	tbdLink	Innenwand Garage gegen Nachbar	2	0	5.00	1
+SZ14 Bath 1 D202		tbdExposed	Aussenwand OG	2	0	6.79	1
+SZ14 Bath 1 D202		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.06	1
+SZ14 Bath 1 D202		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.85	1
+SZ14 Bath 1 D202	SZ10 Carpark 1 D109	tbdLink	Internal Floor	4	0	2.07	1
+SZ14 Bath 1 D202	SZ18 Bath 5 2OG D302	tbdLink	Internal Floor	4	0	10.53	1
+SZ14 Bath 1 D202	SZ29 Bed 2 1OG D203	tbdLink	Internal Wall	1	0	12.16	2
+SZ14 Bath 1 D202	SZ31 Bed 4 1OG C203	tbdLink	Internal Wall	1	0	10.90	1
+SZ14 Bath 1 D202	SZ36 Circulation 9 1OG D206	tbdLink	Internal Wall	1	0	7.44	1
+SZ14 Bath 1 D202	SZ36 Kitchen 1 D105-6	tbdLink	Internal Floor	4	0	6.67	1
+SZ14 Bath 1 D202	SZ52 Unoccupied and Unconditioned 1	tbdLink	Internal Floor	4	0	1.80	1
+SZ15 Bath 2 C202		tbdExposed	Aussenwand OG	2	0	6.89	1
+SZ15 Bath 2 C202		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.06	1
+SZ15 Bath 2 C202		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.85	1
+SZ15 Bath 2 C202	SZ11 Carpark 2 C109	tbdLink	Internal Floor	4	0	1.48	1
+SZ15 Bath 2 C202	SZ19 Bath 6 2OG C302	tbdLink	Internal Floor	4	0	7.36	1
+SZ15 Bath 2 C202	SZ28 	tbdLink	Internal Wall	1	0	7.53	1
+SZ15 Bath 2 C202	SZ30 Circulation 10 1OG C206	tbdLink	Internal Wall	1	0	7.48	1
+SZ15 Bath 2 C202	SZ31 Bed 4 1OG C203	tbdLink	Internal Wall	1	0	8.85	2
+SZ15 Bath 2 C202	SZ37 Kitchen 2 C105-6	tbdLink	Internal Floor	4	0	5.48	1
+SZ15 Bath 2 C202	SZ53 Unoccupied and Unconditioned 2	tbdLink	Internal Floor	4	0	0.41	1
+SZ16 Bath 3 B202		tbdExposed	Aussenwand OG	2	0	6.85	1
+SZ16 Bath 3 B202		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.06	1
+SZ16 Bath 3 B202		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.85	1
+SZ16 Bath 3 B202	SZ12 Carpark 3 B109	tbdLink	Internal Floor	4	0	1.41	1
+SZ16 Bath 3 B202	SZ20 Bath 7 2OG B302	tbdLink	Internal Floor	4	0	7.33	1
+SZ16 Bath 3 B202	SZ28 	tbdLink	Internal Wall	1	0	7.53	1
+SZ16 Bath 3 B202	SZ32 Bed 5 1OG B204	tbdLink	Internal Wall	1	0	8.76	1
+SZ16 Bath 3 B202	SZ32 Kitchen 3 B105-6	tbdLink	Internal Floor	4	0	5.51	1
+SZ16 Bath 3 B202	SZ43 	tbdLink	Internal Wall	1	0	7.53	1
+SZ16 Bath 3 B202	SZ54 Unoccupied and Unconditioned 3	tbdLink	Internal Floor	4	0	0.40	1
+SZ17 Bath 4 A202		tbdExposed	Aussenwand OG	2	0	5.11	1
+SZ17 Bath 4 A202	SZ13 Carpark 4 A109	tbdLink	Internal Floor	4	0	0.83	1
+SZ17 Bath 4 A202	SZ21 Bath 8 2OG A302	tbdLink	Internal Floor	4	0	4.97	1
+SZ17 Bath 4 A202	SZ22 	tbdLink	Internal Wall	1	0	8.75	1
+SZ17 Bath 4 A202	SZ38 Dining 5 A206	tbdLink	Internal Wall	1	0	8.75	1
+SZ17 Bath 4 A202	SZ38 Kitchen 4 A105-6	tbdLink	Internal Floor	4	0	2.31	1
+SZ17 Bath 4 A202	SZ43 	tbdLink	Internal Wall	1	0	5.11	1
+SZ17 Bath 4 A202	SZ55 Unoccupied and Unconditioned 4	tbdLink	Internal Floor	4	0	1.79	1
+SZ18 Bath 5 2OG D302		tbdExposed	Aussenwand OG	2	0	6.72	1
+SZ18 Bath 5 2OG D302		tbdExposed	Dach	3	0	10.53	1
+SZ18 Bath 5 2OG D302		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.06	1
+SZ18 Bath 5 2OG D302		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.85	1
+SZ18 Bath 5 2OG D302	SZ14 Bath 1 D202	tbdLink	Internal Floor	4	0	10.53	1
+SZ18 Bath 5 2OG D302	SZ33 Bed 7 2OG D303	tbdLink	Internal Wall	1	0	12.05	2
+SZ18 Bath 5 2OG D302	SZ35 Bed 9 2OG C303	tbdLink	Internal Wall	1	0	10.80	1
+SZ18 Bath 5 2OG D302	SZ39 Circulation 5  2OG D301	tbdLink	Internal Wall	1	0	7.37	1
+SZ19 Bath 6 2OG C302		tbdExposed	Aussenwand OG	2	0	6.82	1
+SZ19 Bath 6 2OG C302		tbdExposed	Dach	3	0	7.36	1
+SZ19 Bath 6 2OG C302		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.06	1
+SZ19 Bath 6 2OG C302		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.85	1
+SZ19 Bath 6 2OG C302	SZ15 Bath 2 C202	tbdLink	Internal Floor	4	0	7.36	1
+SZ19 Bath 6 2OG C302	SZ20 Bath 7 2OG B302	tbdLink	Internal Wall	1	0	7.47	1
+SZ19 Bath 6 2OG C302	SZ35 Bed 9 2OG C303	tbdLink	Internal Wall	1	0	7.47	1
+SZ19 Bath 6 2OG C302	SZ40 Circulation 6  2OG C301	tbdLink	Internal Wall	1	0	8.73	1
+SZ20 Bath 7 2OG B302		tbdExposed	Aussenwand OG	2	0	12.41	1
+SZ20 Bath 7 2OG B302		tbdExposed	Dach	3	0	21.10	1
+SZ20 Bath 7 2OG B302		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.14	2
+SZ20 Bath 7 2OG B302		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	4.74	2
+SZ20 Bath 7 2OG B302		tbdNullLink	Internal Wall	1	0	2.29	1
+SZ20 Bath 7 2OG B302	SZ16 Bath 3 B202	tbdLink	Internal Floor	4	0	7.33	1
+SZ20 Bath 7 2OG B302	SZ19 Bath 6 2OG C302	tbdLink	Internal Wall	1	0	7.47	1
+SZ20 Bath 7 2OG B302	SZ25 Bed 11 2OG B304	tbdLink	Internal Wall	1	0	14.99	1
+SZ20 Bath 7 2OG B302	SZ26 Bed 12 2OG A303	tbdLink	Internal Wall	1	0	10.80	1
+SZ20 Bath 7 2OG B302	SZ28 	tbdLink	Internal Floor	4	0	7.26	1
+SZ20 Bath 7 2OG B302	SZ32 Bed 5 1OG B204	tbdLink	Internal Floor	4	0	6.51	1
+SZ20 Bath 7 2OG B302	SZ40 Circulation 6  2OG C301	tbdLink	Internal Wall	1	0	3.33	1
+SZ21 Bath 8 2OG A302		tbdExposed	Aussenwand OG	2	0	17.57	2
+SZ21 Bath 8 2OG A302		tbdExposed	Dach	3	0	10.60	1
+SZ21 Bath 8 2OG A302		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.06	1
+SZ21 Bath 8 2OG A302		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.85	1
+SZ21 Bath 8 2OG A302	SZ17 Bath 4 A202	tbdLink	Internal Floor	4	0	4.97	1
+SZ21 Bath 8 2OG A302	SZ22 	tbdLink	Internal Floor	4	0	5.63	1
+SZ21 Bath 8 2OG A302	SZ26 Bed 12 2OG A303	tbdLink	Internal Wall	1	0	10.80	1
+SZ21 Bath 8 2OG A302	SZ42 Circulation 8 A301	tbdLink	Internal Wall	1	0	8.68	1
+SZ22 		tbdExposed	Aussenwand OG	2	0	12.64	2
+SZ22 		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.06	1
+SZ22 		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.85	1
+SZ22 	SZ13 Carpark 4 A109	tbdLink	Internal Floor	4	0	1.08	1
+SZ22 	SZ17 Bath 4 A202	tbdLink	Internal Wall	1	0	8.75	1
+SZ22 	SZ21 Bath 8 2OG A302	tbdLink	Internal Floor	4	0	5.63	1
+SZ22 	SZ38 Kitchen 4 A105-6	tbdLink	Internal Floor	4	0	4.55	1
+SZ22 	SZ43 	tbdLink	Internal Wall	1	0	5.79	1
+SZ23 Bed 1 1OG D204		tbdExposed	Aussenwand OG	2	0	10.64	1
+SZ23 Bed 1 1OG D204		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.05	1
+SZ23 Bed 1 1OG D204		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.37	1
+SZ23 Bed 1 1OG D204	SZ10 Carpark 1 D109	tbdLink	Internal Floor	4	0	2.15	1
+SZ23 Bed 1 1OG D204	SZ29 Bed 2 1OG D203	tbdLink	Internal Wall	1	0	9.78	1
+SZ23 Bed 1 1OG D204	SZ33 Bed 7 2OG D303	tbdLink	Internal Floor	4	0	0.53	1
+SZ23 Bed 1 1OG D204	SZ34 Bed 8 2OG D304	tbdLink	Internal Floor	4	0	12.58	1
+SZ23 Bed 1 1OG D204	SZ36 Circulation 9 1OG D206	tbdLink	Internal Wall	1	0	21.85	2
+SZ23 Bed 1 1OG D204	SZ36 Kitchen 1 D105-6	tbdLink	Internal Floor	4	0	7.36	1
+SZ23 Bed 1 1OG D204	SZ48 Tech-Electro 1 D110	tbdLink	Internal Floor	4	0	3.57	1
+SZ24 Bed 10 2OG C305		tbdExposed	Aussenwand OG	2	0	3.40	1
+SZ24 Bed 10 2OG C305		tbdExposed	Dach	3	0	31.99	1
+SZ24 Bed 10 2OG C305		tbdExposed	Windows: g=0.54 U=0.6_169F0C55 -pane	12	0	10.84	4
+SZ24 Bed 10 2OG C305		tbdExposed	Windows: g=0.54 U=0.6_FEC9FC98 -pane	12	0	2.68	2
+SZ24 Bed 10 2OG C305		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.37	6
+SZ24 Bed 10 2OG C305		tbdNullLink	Internal Wall	1	0	2.27	1
+SZ24 Bed 10 2OG C305	SZ25 Bed 11 2OG B304	tbdLink	Internal Wall	1	0	6.75	1
+SZ24 Bed 10 2OG C305	SZ30 Circulation 10 1OG C206	tbdLink	Internal Floor	4	0	31.99	1
+SZ24 Bed 10 2OG C305	SZ34 Bed 8 2OG D304	tbdLink	Internal Wall	1	0	6.83	1
+SZ24 Bed 10 2OG C305	SZ35 Bed 9 2OG C303	tbdLink	Internal Wall	1	0	6.32	1
+SZ24 Bed 10 2OG C305	SZ39 Circulation 5  2OG D301	tbdLink	Internal Wall	1	0	13.25	1
+SZ24 Bed 10 2OG C305	SZ40 Circulation 6  2OG C301	tbdLink	Internal Wall	1	0	22.06	4
+SZ25 Bed 11 2OG B304		tbdExposed	Aussenwand OG	2	0	3.37	1
+SZ25 Bed 11 2OG B304		tbdExposed	Dach	3	0	38.10	1
+SZ25 Bed 11 2OG B304		tbdExposed	Windows: g=0.54 U=0.6_169F0C55 -pane	12	0	10.84	4
+SZ25 Bed 11 2OG B304		tbdExposed	Windows: g=0.54 U=0.6_FEC9FC98 -pane	12	0	2.68	2
+SZ25 Bed 11 2OG B304		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.37	6
+SZ25 Bed 11 2OG B304		tbdNullLink	Internal Wall	1	0	8.30	3
+SZ25 Bed 11 2OG B304	SZ20 Bath 7 2OG B302	tbdLink	Internal Wall	1	0	14.99	1
+SZ25 Bed 11 2OG B304	SZ24 Bed 10 2OG C305	tbdLink	Internal Wall	1	0	6.75	1
+SZ25 Bed 11 2OG B304	SZ27 Bed 13 2OG A304	tbdLink	Internal Wall	1	0	6.90	1
+SZ25 Bed 11 2OG B304	SZ32 Bed 5 1OG B204	tbdLink	Internal Floor	4	0	38.10	1
+SZ25 Bed 11 2OG B304	SZ40 Circulation 6  2OG C301	tbdLink	Internal Wall	1	0	13.37	1
+SZ25 Bed 11 2OG B304	SZ41 Circulation 7  2OG B301	tbdLink	Internal Wall	1	0	21.67	3
+SZ26 Bed 12 2OG A303		tbdExposed	Aussenwand OG	2	0	5.56	1
+SZ26 Bed 12 2OG A303		tbdExposed	Dach	3	0	10.40	1
+SZ26 Bed 12 2OG A303		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.08	1
+SZ26 Bed 12 2OG A303		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	2.89	1
+SZ26 Bed 12 2OG A303		tbdNullLink	Internal Wall	1	0	5.23	1
+SZ26 Bed 12 2OG A303	SZ20 Bath 7 2OG B302	tbdLink	Internal Wall	1	0	10.80	1
+SZ26 Bed 12 2OG A303	SZ21 Bath 8 2OG A302	tbdLink	Internal Wall	1	0	10.80	1
+SZ26 Bed 12 2OG A303	SZ42 Circulation 8 A301	tbdLink	Internal Wall	1	0	3.30	1
+SZ26 Bed 12 2OG A303	SZ43 	tbdLink	Internal Floor	4	0	10.40	1
+SZ27 Bed 13 2OG A304		tbdExposed	Aussenwand OG	2	0	10.20	2
+SZ27 Bed 13 2OG A304		tbdExposed	Dach	3	0	29.83	1
+SZ27 Bed 13 2OG A304		tbdExposed	Windows: g=0.54 U=0.6_169F0C55 -pane	12	0	10.84	4
+SZ27 Bed 13 2OG A304		tbdExposed	Windows: g=0.54 U=0.6_FEC9FC98 -pane	12	0	2.68	2
+SZ27 Bed 13 2OG A304		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.37	6
+SZ27 Bed 13 2OG A304		tbdNullLink	Internal Wall	1	0	5.23	1
+SZ27 Bed 13 2OG A304	SZ25 Bed 11 2OG B304	tbdLink	Internal Wall	1	0	6.90	1
+SZ27 Bed 13 2OG A304	SZ38 Dining 5 A206	tbdLink	Internal Floor	4	0	29.83	1
+SZ27 Bed 13 2OG A304	SZ41 Circulation 7  2OG B301	tbdLink	Internal Wall	1	0	11.16	1
+SZ27 Bed 13 2OG A304	SZ42 Circulation 8 A301	tbdLink	Internal Wall	1	0	23.14	3
+SZ28 		tbdExposed	Aussenwand OG	2	0	6.76	1
+SZ28 		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.06	1
+SZ28 		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.85	1
+SZ28 	SZ12 Carpark 3 B109	tbdLink	Internal Floor	4	0	7.26	1
+SZ28 	SZ15 Bath 2 C202	tbdLink	Internal Wall	1	0	7.53	1
+SZ28 	SZ16 Bath 3 B202	tbdLink	Internal Wall	1	0	7.53	1
+SZ28 	SZ20 Bath 7 2OG B302	tbdLink	Internal Floor	4	0	7.26	1
+SZ28 	SZ32 Bed 5 1OG B204	tbdLink	Internal Wall	1	0	8.67	1
+SZ29 Bed 2 1OG D203		tbdExposed	Aussenwand OG	2	0	18.98	2
+SZ29 Bed 2 1OG D203		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.06	1
+SZ29 Bed 2 1OG D203		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.85	1
+SZ29 Bed 2 1OG D203		tbdNullLink	Internal Wall	1	0	7.72	3
+SZ29 Bed 2 1OG D203	SZ10 Carpark 1 D109	tbdLink	Internal Floor	4	0	14.56	1
+SZ29 Bed 2 1OG D203	SZ14 Bath 1 D202	tbdLink	Internal Wall	1	0	12.16	2
+SZ29 Bed 2 1OG D203	SZ23 Bed 1 1OG D204	tbdLink	Internal Wall	1	0	9.78	1
+SZ29 Bed 2 1OG D203	SZ33 Bed 7 2OG D303	tbdLink	Internal Floor	4	0	14.56	1
+SZ29 Bed 2 1OG D203	SZ36 Circulation 9 1OG D206	tbdLink	Internal Wall	1	0	4.64	1
+SZ30 Circulation 10 1OG C206		tbdExposed	Aussenwand OG	2	0	2.41	1
+SZ30 Circulation 10 1OG C206		tbdExposed	Windows: g=0.54 U=0.6_169F0C55 -pane	12	0	11.68	4
+SZ30 Circulation 10 1OG C206		tbdExposed	Windows: g=0.54 U=0.6_FEC9FC98 -pane	12	0	2.89	2
+SZ30 Circulation 10 1OG C206		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.42	6
+SZ30 Circulation 10 1OG C206		tbdNullLink	Internal Wall	1	0	6.42	3
+SZ30 Circulation 10 1OG C206	SZ11 Carpark 2 C109	tbdLink	Internal Floor	4	0	4.02	1
+SZ30 Circulation 10 1OG C206	SZ15 Bath 2 C202	tbdLink	Internal Wall	1	0	7.48	1
+SZ30 Circulation 10 1OG C206	SZ24 Bed 10 2OG C305	tbdLink	Internal Floor	4	0	31.99	1
+SZ30 Circulation 10 1OG C206	SZ31 Bed 4 1OG C203	tbdLink	Internal Wall	1	0	14.14	2
+SZ30 Circulation 10 1OG C206	SZ32 Bed 5 1OG B204	tbdLink	Internal Wall	1	0	22.56	1
+SZ30 Circulation 10 1OG C206	SZ36 Circulation 9 1OG D206	tbdLink	Internal Wall	1	0	20.25	1
+SZ30 Circulation 10 1OG C206	SZ37 Kitchen 2 C105-6	tbdLink	Internal Floor	4	0	32.72	1
+SZ30 Circulation 10 1OG C206	SZ40 Circulation 6  2OG C301	tbdLink	Internal Floor	4	0	12.64	1
+SZ30 Circulation 10 1OG C206	SZ45 Toilet 2 C102	tbdLink	Internal Floor	4	0	2.83	1
+SZ30 Circulation 10 1OG C206	SZ49 Tech-Electro 2 C110	tbdLink	Internal Floor	4	0	3.64	1
+SZ30 Circulation 10 1OG C206	SZ53 Unoccupied and Unconditioned 2	tbdLink	Internal Floor	4	0	1.39	1
+SZ31 Bed 4 1OG C203		tbdExposed	Aussenwand OG	2	0	6.75	1
+SZ31 Bed 4 1OG C203		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.06	1
+SZ31 Bed 4 1OG C203		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.85	1
+SZ31 Bed 4 1OG C203		tbdNullLink	Internal Wall	1	0	5.36	2
+SZ31 Bed 4 1OG C203	SZ11 Carpark 2 C109	tbdLink	Internal Floor	4	0	13.61	1
+SZ31 Bed 4 1OG C203	SZ14 Bath 1 D202	tbdLink	Internal Wall	1	0	10.90	1
+SZ31 Bed 4 1OG C203	SZ15 Bath 2 C202	tbdLink	Internal Wall	1	0	8.85	2
+SZ31 Bed 4 1OG C203	SZ30 Circulation 10 1OG C206	tbdLink	Internal Wall	1	0	14.14	2
+SZ31 Bed 4 1OG C203	SZ35 Bed 9 2OG C303	tbdLink	Internal Floor	4	0	12.66	1
+SZ31 Bed 4 1OG C203	SZ40 Circulation 6  2OG C301	tbdLink	Internal Floor	4	0	0.95	1
+SZ32 Bed 5 1OG B204		tbdExposed	Aussenwand OG	2	0	2.45	1
+SZ32 Bed 5 1OG B204		tbdExposed	Windows: g=0.54 U=0.6_169F0C55 -pane	12	0	11.68	4
+SZ32 Bed 5 1OG B204		tbdExposed	Windows: g=0.54 U=0.6_FEC9FC98 -pane	12	0	2.89	2
+SZ32 Bed 5 1OG B204		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.42	6
+SZ32 Bed 5 1OG B204		tbdNullLink	Internal Wall	1	0	11.77	4
+SZ32 Bed 5 1OG B204	SZ12 Carpark 3 B109	tbdLink	Internal Floor	4	0	10.39	1
+SZ32 Bed 5 1OG B204	SZ16 Bath 3 B202	tbdLink	Internal Wall	1	0	8.76	1
+SZ32 Bed 5 1OG B204	SZ20 Bath 7 2OG B302	tbdLink	Internal Floor	4	0	6.51	1
+SZ32 Bed 5 1OG B204	SZ25 Bed 11 2OG B304	tbdLink	Internal Floor	4	0	38.10	1
+SZ32 Bed 5 1OG B204	SZ28 	tbdLink	Internal Wall	1	0	8.67	1
+SZ32 Bed 5 1OG B204	SZ30 Circulation 10 1OG C206	tbdLink	Internal Wall	1	0	22.56	1
+SZ32 Bed 5 1OG B204	SZ32 Kitchen 3 B105-6	tbdLink	Air	0	-1	5.74	1
+SZ32 Bed 5 1OG B204	SZ32 Kitchen 3 B105-6	tbdLink	Internal Floor	4	0	27.00	1
+SZ32 Bed 5 1OG B204	SZ38 Dining 5 A206	tbdLink	Internal Wall	1	0	20.32	1
+SZ32 Bed 5 1OG B204	SZ41 Circulation 7  2OG B301	tbdLink	Internal Floor	4	0	6.31	1
+SZ32 Bed 5 1OG B204	SZ43 	tbdLink	Internal Wall	1	0	3.36	1
+SZ32 Bed 5 1OG B204	SZ46 Toilet 3 B102	tbdLink	Internal Floor	4	0	2.74	1
+SZ32 Bed 5 1OG B204	SZ50 Tech-Electro 3 B110	tbdLink	Internal Floor	4	0	3.66	1
+SZ32 Bed 5 1OG B204	SZ54 Unoccupied and Unconditioned 3	tbdLink	Internal Floor	4	0	1.39	1
+SZ32 Kitchen 3 B105-6		tbdExposed	Aussenwand OG	2	0	8.78	1
+SZ32 Kitchen 3 B105-6		tbdExposed	Dach gegen Terrasse	3	0	21.89	1
+SZ32 Kitchen 3 B105-6		tbdExposed	Vehicle Door	2	0	2.42	1
+SZ32 Kitchen 3 B105-6		tbdExposed	Windows: g=0.54 U=0.6 -pane	12	0	6.46	2
+SZ32 Kitchen 3 B105-6		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.43	6
+SZ32 Kitchen 3 B105-6		tbdExposed	Windows: g=0.58 U=0.6_A782DBA7 -pane	12	0	10.28	4
+SZ32 Kitchen 3 B105-6		tbdGround	Boden gegen Erdreich	11	0	60.15	1
+SZ32 Kitchen 3 B105-6	SZ12 Carpark 3 B109	tbdLink	Innenwand Garage gegen Flur	2	0	20.19	1
+SZ32 Kitchen 3 B105-6	SZ13 Carpark 4 A109	tbdLink	Innenwand Garage gegen Nachbar	2	0	7.53	1
+SZ32 Kitchen 3 B105-6	SZ16 Bath 3 B202	tbdLink	Internal Floor	4	0	5.51	1
+SZ32 Kitchen 3 B105-6	SZ32 Bed 5 1OG B204	tbdLink	Air	0	-1	5.74	1
+SZ32 Kitchen 3 B105-6	SZ32 Bed 5 1OG B204	tbdLink	Internal Floor	4	0	27.00	1
+SZ32 Kitchen 3 B105-6	SZ37 Kitchen 2 C105-6	tbdLink	Internal Wall	1	0	28.22	2
+SZ32 Kitchen 3 B105-6	SZ38 Kitchen 4 A105-6	tbdLink	Internal Wall	1	0	28.20	2
+SZ32 Kitchen 3 B105-6	SZ46 Toilet 3 B102	tbdLink	Internal Wall	1	0	11.91	2
+SZ32 Kitchen 3 B105-6	SZ50 Tech-Electro 3 B110	tbdLink	Innenwand Technik gegen Kuche	2	0	15.07	2
+SZ32 Kitchen 3 B105-6	SZ51 Tech-Electro 4 A110	tbdLink	Innenwand Garage gegen Nachbar	2	0	3.86	1
+SZ32 Kitchen 3 B105-6	SZ54 Unoccupied and Unconditioned 3	tbdLink	Internal Wall	1	0	9.27	2
+SZ33 Bed 7 2OG D303		tbdExposed	Aussenwand OG	2	0	18.23	3
+SZ33 Bed 7 2OG D303		tbdExposed	Dach	3	0	15.09	1
+SZ33 Bed 7 2OG D303		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.08	1
+SZ33 Bed 7 2OG D303		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	2.89	1
+SZ33 Bed 7 2OG D303		tbdNullLink	Internal Wall	1	0	7.65	3
+SZ33 Bed 7 2OG D303	SZ18 Bath 5 2OG D302	tbdLink	Internal Wall	1	0	12.05	2
+SZ33 Bed 7 2OG D303	SZ23 Bed 1 1OG D204	tbdLink	Internal Floor	4	0	0.53	1
+SZ33 Bed 7 2OG D303	SZ29 Bed 2 1OG D203	tbdLink	Internal Floor	4	0	14.56	1
+SZ33 Bed 7 2OG D303	SZ34 Bed 8 2OG D304	tbdLink	Internal Wall	1	0	9.70	1
+SZ33 Bed 7 2OG D303	SZ39 Circulation 5  2OG D301	tbdLink	Internal Wall	1	0	5.10	1
+SZ34 Bed 8 2OG D304		tbdExposed	Aussenwand OG	2	0	19.78	2
+SZ34 Bed 8 2OG D304		tbdExposed	Dach	3	0	29.76	1
+SZ34 Bed 8 2OG D304		tbdExposed	Windows: g=0.54 U=0.6_169F0C55 -pane	12	0	10.84	4
+SZ34 Bed 8 2OG D304		tbdExposed	Windows: g=0.54 U=0.6_FEC9FC98 -pane	12	0	2.68	2
+SZ34 Bed 8 2OG D304		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.42	7
+SZ34 Bed 8 2OG D304		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.37	1
+SZ34 Bed 8 2OG D304	SZ23 Bed 1 1OG D204	tbdLink	Internal Floor	4	0	12.58	1
+SZ34 Bed 8 2OG D304	SZ24 Bed 10 2OG C305	tbdLink	Internal Wall	1	0	6.83	1
+SZ34 Bed 8 2OG D304	SZ33 Bed 7 2OG D303	tbdLink	Internal Wall	1	0	9.70	1
+SZ34 Bed 8 2OG D304	SZ36 Circulation 9 1OG D206	tbdLink	Internal Floor	4	0	17.18	1
+SZ34 Bed 8 2OG D304	SZ39 Circulation 5  2OG D301	tbdLink	Internal Wall	1	0	18.58	3
+SZ35 Bed 9 2OG C303		tbdExposed	Aussenwand OG	2	0	5.61	1
+SZ35 Bed 9 2OG C303		tbdExposed	Dach	3	0	12.66	1
+SZ35 Bed 9 2OG C303		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.08	1
+SZ35 Bed 9 2OG C303		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	2.89	1
+SZ35 Bed 9 2OG C303		tbdNullLink	Internal Wall	1	0	5.33	2
+SZ35 Bed 9 2OG C303	SZ18 Bath 5 2OG D302	tbdLink	Internal Wall	1	0	10.80	1
+SZ35 Bed 9 2OG C303	SZ19 Bath 6 2OG C302	tbdLink	Internal Wall	1	0	7.47	1
+SZ35 Bed 9 2OG C303	SZ24 Bed 10 2OG C305	tbdLink	Internal Wall	1	0	6.32	1
+SZ35 Bed 9 2OG C303	SZ31 Bed 4 1OG C203	tbdLink	Internal Floor	4	0	12.66	1
+SZ35 Bed 9 2OG C303	SZ40 Circulation 6  2OG C301	tbdLink	Internal Wall	1	0	6.40	1
+SZ36 Circulation 9 1OG D206		tbdExposed	Aussenwand OG	2	0	8.85	2
+SZ36 Circulation 9 1OG D206		tbdExposed	Windows: g=0.54 U=0.6_169F0C55 -pane	12	0	11.68	4
+SZ36 Circulation 9 1OG D206		tbdExposed	Windows: g=0.54 U=0.6_FEC9FC98 -pane	12	0	2.89	2
+SZ36 Circulation 9 1OG D206		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.42	6
+SZ36 Circulation 9 1OG D206		tbdNullLink	Internal Wall	1	0	3.08	1
+SZ36 Circulation 9 1OG D206	SZ14 Bath 1 D202	tbdLink	Internal Wall	1	0	7.44	1
+SZ36 Circulation 9 1OG D206	SZ23 Bed 1 1OG D204	tbdLink	Internal Wall	1	0	21.85	2
+SZ36 Circulation 9 1OG D206	SZ29 Bed 2 1OG D203	tbdLink	Internal Wall	1	0	4.64	1
+SZ36 Circulation 9 1OG D206	SZ30 Circulation 10 1OG C206	tbdLink	Internal Wall	1	0	20.25	1
+SZ36 Circulation 9 1OG D206	SZ34 Bed 8 2OG D304	tbdLink	Internal Floor	4	0	17.18	1
+SZ36 Circulation 9 1OG D206	SZ36 Kitchen 1 D105-6	tbdLink	Air	0	-1	5.71	1
+SZ36 Circulation 9 1OG D206	SZ36 Kitchen 1 D105-6	tbdLink	Internal Floor	4	0	17.92	1
+SZ36 Circulation 9 1OG D206	SZ39 Circulation 5  2OG D301	tbdLink	Internal Floor	4	0	9.28	1
+SZ36 Circulation 9 1OG D206	SZ44 Toilet 1 D102	tbdLink	Internal Floor	4	0	2.78	1
+SZ36 Kitchen 1 D105-6		tbdExposed	Aussenwand OG	2	0	32.93	3
+SZ36 Kitchen 1 D105-6		tbdExposed	Dach gegen Terrasse	3	0	25.20	1
+SZ36 Kitchen 1 D105-6		tbdExposed	Vehicle Door	2	0	2.38	1
+SZ36 Kitchen 1 D105-6		tbdExposed	Windows: g=0.54 U=0.6 -pane	12	0	6.46	2
+SZ36 Kitchen 1 D105-6		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.56	8
+SZ36 Kitchen 1 D105-6		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	6.97	2
+SZ36 Kitchen 1 D105-6		tbdExposed	Windows: g=0.58 U=0.6_A782DBA7 -pane	12	0	10.12	4
+SZ36 Kitchen 1 D105-6		tbdGround	Boden gegen Erdreich	11	0	62.87	1
+SZ36 Kitchen 1 D105-6	SZ10 Carpark 1 D109	tbdLink	Innenwand Garage gegen Flur	2	0	20.20	1
+SZ36 Kitchen 1 D105-6	SZ11 Carpark 2 C109	tbdLink	Innenwand Garage gegen Nachbar	2	0	7.53	1
+SZ36 Kitchen 1 D105-6	SZ14 Bath 1 D202	tbdLink	Internal Floor	4	0	6.67	1
+SZ36 Kitchen 1 D105-6	SZ23 Bed 1 1OG D204	tbdLink	Internal Floor	4	0	7.36	1
+SZ36 Kitchen 1 D105-6	SZ36 Circulation 9 1OG D206	tbdLink	Air	0	-1	5.71	1
+SZ36 Kitchen 1 D105-6	SZ36 Circulation 9 1OG D206	tbdLink	Internal Floor	4	0	17.92	1
+SZ36 Kitchen 1 D105-6	SZ37 Kitchen 2 C105-6	tbdLink	Internal Wall	1	0	28.27	2
+SZ36 Kitchen 1 D105-6	SZ44 Toilet 1 D102	tbdLink	Internal Wall	1	0	12.01	2
+SZ36 Kitchen 1 D105-6	SZ48 Tech-Electro 1 D110	tbdLink	Innenwand Technik gegen Kuche	2	0	14.79	2
+SZ36 Kitchen 1 D105-6	SZ49 Tech-Electro 2 C110	tbdLink	Innenwand Garage gegen Nachbar	2	0	3.78	1
+SZ36 Kitchen 1 D105-6	SZ52 Unoccupied and Unconditioned 1	tbdLink	Internal Wall	1	0	9.29	2
+SZ37 Kitchen 2 C105-6		tbdExposed	Aussenwand OG	2	0	9.28	1
+SZ37 Kitchen 2 C105-6		tbdExposed	Dach gegen Terrasse	3	0	22.07	1
+SZ37 Kitchen 2 C105-6		tbdExposed	Vehicle Door	2	0	2.58	1
+SZ37 Kitchen 2 C105-6		tbdExposed	Windows: g=0.54 U=0.6 -pane	12	0	6.46	2
+SZ37 Kitchen 2 C105-6		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.41	6
+SZ37 Kitchen 2 C105-6		tbdExposed	Windows: g=0.58 U=0.6_A782DBA7 -pane	12	0	9.83	4
+SZ37 Kitchen 2 C105-6		tbdGround	Boden gegen Erdreich	11	0	60.30	1
+SZ37 Kitchen 2 C105-6	SZ11 Carpark 2 C109	tbdLink	Innenwand Garage gegen Flur	2	0	20.19	1
+SZ37 Kitchen 2 C105-6	SZ12 Carpark 3 B109	tbdLink	Innenwand Garage gegen Nachbar	2	0	7.53	1
+SZ37 Kitchen 2 C105-6	SZ15 Bath 2 C202	tbdLink	Internal Floor	4	0	5.48	1
+SZ37 Kitchen 2 C105-6	SZ30 Circulation 10 1OG C206	tbdLink	Internal Floor	4	0	32.72	1
+SZ37 Kitchen 2 C105-6	SZ32 Kitchen 3 B105-6	tbdLink	Internal Wall	1	0	28.22	2
+SZ37 Kitchen 2 C105-6	SZ36 Kitchen 1 D105-6	tbdLink	Internal Wall	1	0	28.27	2
+SZ37 Kitchen 2 C105-6	SZ45 Toilet 2 C102	tbdLink	Internal Wall	1	0	12.12	2
+SZ37 Kitchen 2 C105-6	SZ49 Tech-Electro 2 C110	tbdLink	Innenwand Technik gegen Kuche	2	0	15.00	2
+SZ37 Kitchen 2 C105-6	SZ50 Tech-Electro 3 B110	tbdLink	Innenwand Garage gegen Nachbar	2	0	3.78	1
+SZ37 Kitchen 2 C105-6	SZ53 Unoccupied and Unconditioned 2	tbdLink	Internal Wall	1	0	9.26	2
+SZ38 Dining 5 A206		tbdExposed	Aussenwand OG	2	0	22.96	2
+SZ38 Dining 5 A206		tbdExposed	Windows: g=0.54 U=0.6_169F0C55 -pane	12	0	11.68	4
+SZ38 Dining 5 A206		tbdExposed	Windows: g=0.54 U=0.6_FEC9FC98 -pane	12	0	5.57	3
+SZ38 Dining 5 A206		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.49	7
+SZ38 Dining 5 A206		tbdNullLink	Internal Floor	4	0	2.25	1
+SZ38 Dining 5 A206		tbdNullLink	Internal Wall	1	0	5.26	2
+SZ38 Dining 5 A206	SZ13 Carpark 4 A109	tbdLink	Internal Floor	4	0	6.51	1
+SZ38 Dining 5 A206	SZ17 Bath 4 A202	tbdLink	Internal Wall	1	0	8.75	1
+SZ38 Dining 5 A206	SZ27 Bed 13 2OG A304	tbdLink	Internal Floor	4	0	29.83	1
+SZ38 Dining 5 A206	SZ32 Bed 5 1OG B204	tbdLink	Internal Wall	1	0	20.32	1
+SZ38 Dining 5 A206	SZ38 Kitchen 4 A105-6	tbdLink	Air	0	-1	5.91	1
+SZ38 Dining 5 A206	SZ38 Kitchen 4 A105-6	tbdLink	Internal Floor	4	0	25.42	1
+SZ38 Dining 5 A206	SZ42 Circulation 8 A301	tbdLink	Internal Floor	4	0	12.16	1
+SZ38 Dining 5 A206	SZ43 	tbdLink	Internal Wall	1	0	6.34	1
+SZ38 Dining 5 A206	SZ47 Toilet 4 A102	tbdLink	Internal Floor	4	0	2.79	1
+SZ38 Dining 5 A206	SZ51 Tech-Electro 4 A110	tbdLink	Internal Floor	4	0	3.60	1
+SZ38 Kitchen 4 A105-6		tbdExposed	Aussenwand OG	2	0	42.78	2
+SZ38 Kitchen 4 A105-6		tbdExposed	Dach gegen Terrasse	3	0	21.89	1
+SZ38 Kitchen 4 A105-6		tbdExposed	Vehicle Door	2	0	2.41	1
+SZ38 Kitchen 4 A105-6		tbdExposed	Windows: g=0.54 U=0.6 -pane	12	0	6.46	2
+SZ38 Kitchen 4 A105-6		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.57	8
+SZ38 Kitchen 4 A105-6		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	2.47	1
+SZ38 Kitchen 4 A105-6		tbdExposed	Windows: g=0.58 U=0.6_A782DBA7 -pane	12	0	13.38	5
+SZ38 Kitchen 4 A105-6		tbdGround	Boden gegen Erdreich	11	0	60.09	1
+SZ38 Kitchen 4 A105-6	SZ13 Carpark 4 A109	tbdLink	Innenwand Garage gegen Flur	2	0	20.19	1
+SZ38 Kitchen 4 A105-6	SZ17 Bath 4 A202	tbdLink	Internal Floor	4	0	2.31	1
+SZ38 Kitchen 4 A105-6	SZ22 	tbdLink	Internal Floor	4	0	4.55	1
+SZ38 Kitchen 4 A105-6	SZ32 Kitchen 3 B105-6	tbdLink	Internal Wall	1	0	28.20	2
+SZ38 Kitchen 4 A105-6	SZ38 Dining 5 A206	tbdLink	Air	0	-1	5.91	1
+SZ38 Kitchen 4 A105-6	SZ38 Dining 5 A206	tbdLink	Internal Floor	4	0	25.42	1
+SZ38 Kitchen 4 A105-6	SZ47 Toilet 4 A102	tbdLink	Internal Wall	1	0	12.09	2
+SZ38 Kitchen 4 A105-6	SZ51 Tech-Electro 4 A110	tbdLink	Innenwand Technik gegen Kuche	2	0	14.89	2
+SZ38 Kitchen 4 A105-6	SZ55 Unoccupied and Unconditioned 4	tbdLink	Internal Wall	1	0	9.25	2
+SZ39 Circulation 5  2OG D301		tbdExposed	Dach	3	0	9.29	1
+SZ39 Circulation 5  2OG D301		tbdNullLink	Internal Wall	1	0	3.06	1
+SZ39 Circulation 5  2OG D301	SZ18 Bath 5 2OG D302	tbdLink	Internal Wall	1	0	7.37	1
+SZ39 Circulation 5  2OG D301	SZ24 Bed 10 2OG C305	tbdLink	Internal Wall	1	0	13.25	1
+SZ39 Circulation 5  2OG D301	SZ33 Bed 7 2OG D303	tbdLink	Internal Wall	1	0	5.10	1
+SZ39 Circulation 5  2OG D301	SZ34 Bed 8 2OG D304	tbdLink	Internal Wall	1	0	18.58	3
+SZ39 Circulation 5  2OG D301	SZ36 Circulation 9 1OG D206	tbdLink	Internal Floor	4	0	9.28	1
+SZ40 Circulation 6  2OG C301		tbdExposed	Dach	3	0	13.59	1
+SZ40 Circulation 6  2OG C301		tbdNullLink	Internal Wall	1	0	3.02	1
+SZ40 Circulation 6  2OG C301	SZ19 Bath 6 2OG C302	tbdLink	Internal Wall	1	0	8.73	1
+SZ40 Circulation 6  2OG C301	SZ20 Bath 7 2OG B302	tbdLink	Internal Wall	1	0	3.33	1
+SZ40 Circulation 6  2OG C301	SZ24 Bed 10 2OG C305	tbdLink	Internal Wall	1	0	22.06	4
+SZ40 Circulation 6  2OG C301	SZ25 Bed 11 2OG B304	tbdLink	Internal Wall	1	0	13.37	1
+SZ40 Circulation 6  2OG C301	SZ30 Circulation 10 1OG C206	tbdLink	Internal Floor	4	0	12.64	1
+SZ40 Circulation 6  2OG C301	SZ31 Bed 4 1OG C203	tbdLink	Internal Floor	4	0	0.95	1
+SZ40 Circulation 6  2OG C301	SZ35 Bed 9 2OG C303	tbdLink	Internal Wall	1	0	6.40	1
+SZ41 Circulation 7  2OG B301		tbdExposed	Dach	3	0	6.31	1
+SZ41 Circulation 7  2OG B301		tbdNullLink	Internal Wall	1	0	2.09	1
+SZ41 Circulation 7  2OG B301	SZ25 Bed 11 2OG B304	tbdLink	Internal Wall	1	0	21.67	3
+SZ41 Circulation 7  2OG B301	SZ27 Bed 13 2OG A304	tbdLink	Internal Wall	1	0	11.16	1
+SZ41 Circulation 7  2OG B301	SZ32 Bed 5 1OG B204	tbdLink	Internal Floor	4	0	6.31	1
+SZ42 Circulation 8 A301		tbdExposed	Aussenwand OG	2	0	13.49	1
+SZ42 Circulation 8 A301		tbdExposed	Dach	3	0	12.16	1
+SZ42 Circulation 8 A301		tbdExposed	Windows: g=0.54 U=0.6_FEC9FC98 -pane	12	0	2.68	1
+SZ42 Circulation 8 A301		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.07	1
+SZ42 Circulation 8 A301		tbdNullLink	Internal Wall	1	0	5.08	1
+SZ42 Circulation 8 A301	SZ21 Bath 8 2OG A302	tbdLink	Internal Wall	1	0	8.68	1
+SZ42 Circulation 8 A301	SZ26 Bed 12 2OG A303	tbdLink	Internal Wall	1	0	3.30	1
+SZ42 Circulation 8 A301	SZ27 Bed 13 2OG A304	tbdLink	Internal Wall	1	0	23.14	3
+SZ42 Circulation 8 A301	SZ38 Dining 5 A206	tbdLink	Internal Floor	4	0	12.16	1
+SZ43 		tbdExposed	Aussenwand OG	2	0	6.69	1
+SZ43 		tbdExposed	Windows: g=0.58 U=0.6 -frame	15	0	0.06	1
+SZ43 		tbdExposed	Windows: g=0.58 U=0.6 -pane	12	0	1.85	1
+SZ43 		tbdNullLink	Internal Wall	1	0	2.25	1
+SZ43 	SZ13 Carpark 4 A109	tbdLink	Internal Floor	4	0	10.40	1
+SZ43 	SZ16 Bath 3 B202	tbdLink	Internal Wall	1	0	7.53	1
+SZ43 	SZ17 Bath 4 A202	tbdLink	Internal Wall	1	0	5.11	1
+SZ43 	SZ22 	tbdLink	Internal Wall	1	0	5.79	1
+SZ43 	SZ26 Bed 12 2OG A303	tbdLink	Internal Floor	4	0	10.40	1
+SZ43 	SZ32 Bed 5 1OG B204	tbdLink	Internal Wall	1	0	3.36	1
+SZ43 	SZ38 Dining 5 A206	tbdLink	Internal Wall	1	0	6.34	1
+SZ44 Toilet 1 D102		tbdGround	Boden gegen Erdreich	11	0	2.78	1
+SZ44 Toilet 1 D102	SZ11 Carpark 2 C109	tbdLink	Innenwand Garage gegen Nachbar	2	0	7.64	1
+SZ44 Toilet 1 D102	SZ36 Circulation 9 1OG D206	tbdLink	Internal Floor	4	0	2.78	1
+SZ44 Toilet 1 D102	SZ36 Kitchen 1 D105-6	tbdLink	Internal Wall	1	0	12.01	2
+SZ44 Toilet 1 D102	SZ49 Tech-Electro 2 C110	tbdLink	Internal Wall	1	0	0.09	1
+SZ44 Toilet 1 D102	SZ52 Unoccupied and Unconditioned 1	tbdLink	Aussenwand OG	2	0	4.29	1
+SZ45 Toilet 2 C102		tbdGround	Boden gegen Erdreich	11	0	2.83	1
+SZ45 Toilet 2 C102	SZ12 Carpark 3 B109	tbdLink	Innenwand Garage gegen Nachbar	2	0	7.71	1
+SZ45 Toilet 2 C102	SZ30 Circulation 10 1OG C206	tbdLink	Internal Floor	4	0	2.83	1
+SZ45 Toilet 2 C102	SZ37 Kitchen 2 C105-6	tbdLink	Internal Wall	1	0	12.12	2
+SZ45 Toilet 2 C102	SZ50 Tech-Electro 3 B110	tbdLink	Internal Wall	1	0	0.09	1
+SZ45 Toilet 2 C102	SZ53 Unoccupied and Unconditioned 2	tbdLink	Internal Wall	1	0	4.33	1
+SZ46 Toilet 3 B102		tbdGround	Boden gegen Erdreich	11	0	2.74	1
+SZ46 Toilet 3 B102	SZ13 Carpark 4 A109	tbdLink	Innenwand Garage gegen Nachbar	2	0	7.64	1
+SZ46 Toilet 3 B102	SZ32 Bed 5 1OG B204	tbdLink	Internal Floor	4	0	2.74	1
+SZ46 Toilet 3 B102	SZ32 Kitchen 3 B105-6	tbdLink	Internal Wall	1	0	11.91	2
+SZ46 Toilet 3 B102	SZ54 Unoccupied and Unconditioned 3	tbdLink	Internal Wall	1	0	4.27	1
+SZ47 Toilet 4 A102		tbdExposed	Aussenwand OG	2	0	7.74	1
+SZ47 Toilet 4 A102		tbdGround	Boden gegen Erdreich	11	0	2.83	1
+SZ47 Toilet 4 A102	SZ38 Dining 5 A206	tbdLink	Internal Floor	4	0	2.79	1
+SZ47 Toilet 4 A102	SZ38 Kitchen 4 A105-6	tbdLink	Internal Wall	1	0	12.09	2
+SZ47 Toilet 4 A102	SZ55 Unoccupied and Unconditioned 4	tbdLink	Internal Wall	1	0	4.35	1
+SZ48 Tech-Electro 1 D110		tbdExposed	Aussenwand OG	2	0	3.86	1
+SZ48 Tech-Electro 1 D110		tbdGround	Boden gegen Erdreich	11	0	3.57	1
+SZ48 Tech-Electro 1 D110	SZ10 Carpark 1 D109	tbdLink	Internal Wall	1	0	11.10	1
+SZ48 Tech-Electro 1 D110	SZ23 Bed 1 1OG D204	tbdLink	Internal Floor	4	0	3.57	1
+SZ48 Tech-Electro 1 D110	SZ36 Kitchen 1 D105-6	tbdLink	Innenwand Technik gegen Kuche	2	0	14.79	2
+SZ49 Tech-Electro 2 C110		tbdGround	Boden gegen Erdreich	11	0	3.64	1
+SZ49 Tech-Electro 2 C110	SZ11 Carpark 2 C109	tbdLink	Internal Wall	1	0	11.30	1
+SZ49 Tech-Electro 2 C110	SZ30 Circulation 10 1OG C206	tbdLink	Internal Floor	4	0	3.64	1
+SZ49 Tech-Electro 2 C110	SZ36 Kitchen 1 D105-6	tbdLink	Innenwand Garage gegen Nachbar	2	0	3.78	1
+SZ49 Tech-Electro 2 C110	SZ37 Kitchen 2 C105-6	tbdLink	Innenwand Technik gegen Kuche	2	0	15.00	2
+SZ49 Tech-Electro 2 C110	SZ44 Toilet 1 D102	tbdLink	Internal Wall	1	0	0.09	1
+SZ50 Tech-Electro 3 B110		tbdGround	Boden gegen Erdreich	11	0	3.66	1
+SZ50 Tech-Electro 3 B110	SZ12 Carpark 3 B109	tbdLink	Internal Wall	1	0	11.34	1
+SZ50 Tech-Electro 3 B110	SZ32 Bed 5 1OG B204	tbdLink	Internal Floor	4	0	3.66	1
+SZ50 Tech-Electro 3 B110	SZ32 Kitchen 3 B105-6	tbdLink	Innenwand Technik gegen Kuche	2	0	15.07	2
+SZ50 Tech-Electro 3 B110	SZ37 Kitchen 2 C105-6	tbdLink	Innenwand Garage gegen Nachbar	2	0	3.78	1
+SZ50 Tech-Electro 3 B110	SZ45 Toilet 2 C102	tbdLink	Internal Wall	1	0	0.09	1
+SZ51 Tech-Electro 4 A110		tbdGround	Boden gegen Erdreich	11	0	3.60	1
+SZ51 Tech-Electro 4 A110	SZ13 Carpark 4 A109	tbdLink	Internal Wall	1	0	11.17	1
+SZ51 Tech-Electro 4 A110	SZ32 Kitchen 3 B105-6	tbdLink	Innenwand Garage gegen Nachbar	2	0	3.86	1
+SZ51 Tech-Electro 4 A110	SZ38 Dining 5 A206	tbdLink	Internal Floor	4	0	3.60	1
+SZ51 Tech-Electro 4 A110	SZ38 Kitchen 4 A105-6	tbdLink	Innenwand Technik gegen Kuche	2	0	14.89	2
+SZ52 Unoccupied and Unconditioned 1		tbdGround	Boden gegen Erdreich	11	0	1.80	1
+SZ52 Unoccupied and Unconditioned 1	SZ11 Carpark 2 C109	tbdLink	Innenwand Garage gegen Nachbar	2	0	5.00	1
+SZ52 Unoccupied and Unconditioned 1	SZ14 Bath 1 D202	tbdLink	Internal Floor	4	0	1.80	1
+SZ52 Unoccupied and Unconditioned 1	SZ36 Kitchen 1 D105-6	tbdLink	Internal Wall	1	0	9.29	2
+SZ52 Unoccupied and Unconditioned 1	SZ44 Toilet 1 D102	tbdLink	Aussenwand OG	2	0	4.29	1
+SZ53 Unoccupied and Unconditioned 2		tbdGround	Boden gegen Erdreich	11	0	1.79	1
+SZ53 Unoccupied and Unconditioned 2	SZ12 Carpark 3 B109	tbdLink	Innenwand Garage gegen Nachbar	2	0	4.93	1
+SZ53 Unoccupied and Unconditioned 2	SZ15 Bath 2 C202	tbdLink	Internal Floor	4	0	0.41	1
+SZ53 Unoccupied and Unconditioned 2	SZ30 Circulation 10 1OG C206	tbdLink	Internal Floor	4	0	1.39	1
+SZ53 Unoccupied and Unconditioned 2	SZ37 Kitchen 2 C105-6	tbdLink	Internal Wall	1	0	9.26	2
+SZ53 Unoccupied and Unconditioned 2	SZ45 Toilet 2 C102	tbdLink	Internal Wall	1	0	4.33	1
+SZ54 Unoccupied and Unconditioned 3		tbdGround	Boden gegen Erdreich	11	0	1.79	1
+SZ54 Unoccupied and Unconditioned 3	SZ13 Carpark 4 A109	tbdLink	Innenwand Garage gegen Nachbar	2	0	5.00	1
+SZ54 Unoccupied and Unconditioned 3	SZ16 Bath 3 B202	tbdLink	Internal Floor	4	0	0.40	1
+SZ54 Unoccupied and Unconditioned 3	SZ32 Bed 5 1OG B204	tbdLink	Internal Floor	4	0	1.39	1
+SZ54 Unoccupied and Unconditioned 3	SZ32 Kitchen 3 B105-6	tbdLink	Internal Wall	1	0	9.27	2
+SZ54 Unoccupied and Unconditioned 3	SZ46 Toilet 3 B102	tbdLink	Internal Wall	1	0	4.27	1
+SZ55 Unoccupied and Unconditioned 4		tbdExposed	Aussenwand OG	2	0	4.90	1
+SZ55 Unoccupied and Unconditioned 4		tbdGround	Boden gegen Erdreich	11	0	1.79	1
+SZ55 Unoccupied and Unconditioned 4	SZ17 Bath 4 A202	tbdLink	Internal Floor	4	0	1.79	1
+SZ55 Unoccupied and Unconditioned 4	SZ38 Kitchen 4 A105-6	tbdLink	Internal Wall	1	0	9.25	2
+SZ55 Unoccupied and Unconditioned 4	SZ47 Toilet 4 A102	tbdLink	Internal Wall	1	0	4.35	1

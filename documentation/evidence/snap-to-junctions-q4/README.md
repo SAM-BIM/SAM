@@ -43,8 +43,9 @@ from the pinned one.
 | `scripts/` | `env.sh`, `build.sh`, `run.sh`, `compare.sh` from the 2026-12-07 near-parallel evidence. `build-2026-12-06.sh` built `f8f8eb64` and `012ff88a`. `build-2026-12-07-fixed-point.sh`/`env-2026-12-07-fixed-point.sh` built and ran `cafe6655`, and `build-2026-12-07-near-tie.sh`/`env-2026-12-07-near-tie.sh` `e7c0ff54`; `run.sh` and `compare.sh` are unchanged |
 | `probe/*.cs.txt`, `probe.csproj.txt` | Source of the managed probe: a scratch tool, saved as `.txt` to keep it out of builds and the SPDX check. `NewRule.cs.txt` holds the candidate rules |
 | `provenance.sha256`, `provenance-builds.txt` | Input, tool and build hashes; build commit and state |
-| `regression/` | Wider model regression, `f8f8eb64` vs `e7c0ff54` on 42 local inputs (Tower, tilted Tower, SAM_OCCT fixtures, golden house), F and R: `SUMMARY.md` (findings R1, R2), `matrix.txt` (identical or not, with per-commit attribution), `diff/` (per-panel diffs, probe mode `regdiff`), `list.tsv`, `hashes.txt` |
-| `TAS-VALIDATION-PLAN.md` | Targeted Tas validation, prepared but not run (revised after the second review) |
+| `regression/` | Wider model regression, `f8f8eb64` vs `e7c0ff54`, F and R: round 1 (42 inputs: Tower, tilted Tower, SAM_OCCT fixtures, golden house) plus round 2 (`extra/` 45 local models, `sam-models/` 9, `r2/` the R2 pre-existence check); `SUMMARY.md` (findings R1, R2), `matrix.txt` (identical or not, with per-commit attribution), `diff/` (per-panel diffs, probe mode `regdiff`), `list.tsv`, `hashes.txt` |
+| `TAS-VALIDATION-PLAN.md` | Targeted Tas validation plan (revised after the second review; T1 zone count corrected 2026-12-08) |
+| `tas/` | Targeted Tas validation results, run 2026-12-07/08: `RESULTS.md` (T1–T10), per-model zones and TBD surfaces (`runs/`), cell mapping and prepare logs (`models/`), comparison tables (`out/`), scripts and `hashes.txt` for the machine-local TBD/TSD/models |
 
 How `modeldiff` matches panels:
 - It keys each space by its volume and bounding box. A cell's room set is matched by volume from `rooms.tsv`, because

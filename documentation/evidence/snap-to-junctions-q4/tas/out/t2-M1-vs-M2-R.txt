@@ -1,0 +1,2 @@
+SZ23 Bed 1 1OG D204|SZ36 Kitchen 1 D105-6|tbdLink|Internal Floor|4|0	7.29	7.36
+SZ36 Kitchen 1 D105-6|SZ23 Bed 1 1OG D204|tbdLink|Internal Floor|4|0	7.29	7.36

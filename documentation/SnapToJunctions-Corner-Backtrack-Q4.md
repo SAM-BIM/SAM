@@ -14,11 +14,17 @@ the PR description. The owner approved the push and the draft PR on 2026-12-07, 
 (edge removal), and approved the near-tie correction. The PR stays draft until four things are complete: focused
 verification of the near-tie correction, hosted CI at the final head, wider model regression and the targeted Tas
 validation (section "Owner conditions").
-**Wider model regression, 2026-12-07:**
-- It found differences that this PR introduced on 9 of 42 inputs. Two of them need the owner's decision: R1 and R2 in
-  section "Wider model regression".
-- The near-tie correction `e7c0ff54` changes none of them.
-- Per the owner's stop condition, the targeted Tas validation was not started, and no algorithm change was made.
+**State on 2026-12-08: all verification stages are run; the PR awaits the owner's final review.**
+- **Focused verification** of `e7c0ff54`: done (`review-pr234-r3.md`). No important finding; two minor pre-existing
+  limitations were added under "Known limitations".
+- **Hosted CI:** passed at `55e2c39d`.
+- **Wider regression** (section "Wider model regression"):
+  - 82 inputs with panels, in two rounds. Every difference from the base is an improvement, R1 or R2.
+  - R1 is pre-existing, exposed rather than introduced, with no effect on Softhouse.
+  - R2 is pre-existing, except that the full fixture now settles. That part is for the owner's decision; record
+    SAM-BIM/SAM#237.
+- **Targeted Tas validation**, T1–T10 (section "Targeted Tas validation"): all pass. The PR's Tas footprint is one
+  0.07 m² link, from the route's sliver filter. Building heating changes by -0.0011 %.
 
 Investigation and bounded task: SAM-BIM parent `.issue233/softhouse-c109-c203-20261206/REVIEW.md` (machine-local).
 
@@ -397,6 +403,13 @@ So every Softhouse acceptance gate is met with no deviation from `be843c6b` to e
   - Short facets from IFC/Revit export are likely the most common real form of the "take-up reach" limit.
   - The wider regression found no model built from Revit or IFC with curved walls. On the two tessellated duck models
     the PR leaves 0 invalid outlines, against 9 at the base.
+- **A sub-strip trimmed past itself (R1)**: pre-existing target selection.
+  - **The case:** part of a panel is a strip whose two sides already lie on two junction planes. Each side is trimmed
+    onto the other's plane, and that part turns inside out.
+  - **Outcome:** a strip that is the whole panel is dropped. A partial strip is kept self-crossing, as in
+    `AdjacencyCluster-home` `b8e7baeb`.
+  - **Before the PR**, the base hid this panel only by dropping it, wrongly.
+  - The "pin" correction is a frozen proposal (section "Wider model regression").
 - **Holes.** They are not moved or tested against the stepped outline beyond the hole cases.
 - **Overlaps.** Whole-edge snapping overlaps are tracked in SAM-BIM/SAM#235.
 
@@ -500,6 +513,44 @@ No algorithm change was made. Expanding the rule to reject or repair R1 would ne
 - The Tas validation starts now, and the outstanding benchmarks are to be completed.
 - Scope freeze: no change to `Snap`, tolerances, edge removal or public APIs.
 
+**R1 root cause** (reviewer session, read-only, report `review-pr234-r1-diagnosis.md`, machine-local; probes and
+traces in `review-pr234-r1-probe`):
+- **The panel.** The R1 panel is `FloorExposed` `b8e7baeb` (4.9925 m², z 3.000). It is an L: a 0.98 m band, plus a
+  0.225 m strip whose two long sides already lie on two wall planes, the lower-storey wall at x -2.8647 and the
+  upper-storey wall at x -3.0897.
+- **The cause is pre-existing target selection.** Each side of the strip skips the wall it sits on (|t| within the
+  tolerance) and trims back 0.225 m onto the opposite wall. The two sides pass each other, and the strip turns inside
+  out.
+  - All 22 edge moves are bit-identical in `f8f8eb64` and `e7c0ff54`.
+  - **The PR exposes R1; it does not introduce it.** The step does not create the crossing. With the step disabled
+    for this panel, the head gives exactly the `012ff88a` outline. Neither the fixed point nor the take-up is
+    involved.
+- **The base dropped `b8e7baeb` wrongly.** The base's own snapped outline had the same strip swap, plus a corner run
+  away to y 2,279,624 m. Its convex-hull orientation test read that outline as clockwise, against a signed area of
+  +256,460 m², and dropped the whole panel.
+  - The drop removed 3.55 m² of real floor, the band, which is not within any element's thickness.
+  - `012ff88a` keeps the panel; `be843c6b` removes the runaway.
+  - So the PR replaces a wrong drop (-4.99 m²) with a wrong but bounded outline: net 1.97 m², self-crossing.
+- **No effect on Softhouse.**
+  - With the counterfactual described next applied to every panel, the Softhouse managed output is byte-identical
+    to the head, so no Softhouse edge has the R1 cause.
+  - No Softhouse panel is dropped at the base and kept non-simple now.
+  - R1 cannot affect the Tas validation.
+- **A bounded correction exists, but is frozen. Proposal for the owner only: not implemented, no issue opened.**
+  - **The rule:** "pin an edge that already sits on a junction". A target within the tolerance whose face touches
+    the edge marks the edge as pinned. A pinned edge takes no trim behind it. An extension ahead still wins.
+  - **What it changes:** `Snap` target selection, so it falls under the scope freeze.
+  - **Measured in a scratch counterfactual:**
+    - R1 becomes simple, keeping 4.9925 m², in both orders;
+    - Softhouse is byte-identical;
+    - 188/188 of the focused and `PanelsBySolid` tests pass;
+    - but 26 of 106 panels in `AdjacencyCluster-home` change (24 by micrometres, and one wall keeps its 0.225 m
+      extent).
+  - **It would need:** owner approval, a regression test for this L-shaped floor, the wider regression and the six
+    native Softhouse runs again.
+  - **Suggested tracking issue:** "SnapToJunctions: an edge already on a junction is trimmed behind onto the opposite
+    wall (strip turns inside out)". Until then, R1 is recorded here and under "Known limitations".
+
 **R2 pre-existence (record SAM-BIM/SAM#237; evidence `regression/r2/`).** The fixture was run without one or all of the
 three walls the base oscillates between.
 - **Pre-existing.** Wherever the base's dropped set settles, the base produces:
@@ -602,38 +653,74 @@ mandatory and is not to be accepted as a limitation. Near ties are detected with
 tolerance, no change to its value or its meaning elsewhere. Done in `e7c0ff54` with every listed requirement (section
 "Near-tie correction").
 
-**Open merge conditions.** The PR stays draft until all four are complete:
-1. A focused independent verification of the near-tie correction (`e7c0ff54`). It is to be requested by the parent
-   session from the reviewer session `review-pr234`.
-2. Hosted CI at the final head. It passed at `55e2c39d` (`e7c0ff54` content: build, SPDX, test). Later docs-only heads'
+**Merge conditions.** The PR stays draft until the owner's final review.
+1. **Focused independent verification of `e7c0ff54`: done.** Reviewer session report `review-pr234-r3.md`
+   (machine-local): the tie boundary is sharp at 1 µm in all 80 variants, and there is no important finding.
+2. **Hosted CI: passed at `55e2c39d`** (`e7c0ff54` content: build, SPDX, test). Later heads change docs only; their
    checks are in the PR description.
-3. Wider model regression beyond Softhouse. **Run 2026-12-07.** It found the PR-introduced differences R1 and R2
-   (section "Wider model regression"), which await the owner's decision.
-4. The targeted Tas validation (`TAS-VALIDATION-PLAN.md` T1–T10). **Not started:** the owner's stop condition applies
-   while R1/R2 are open.
+3. **Wider model regression: done** (section "Wider model regression"). R1 is pre-existing and exposed (diagnosis
+   above). R2 is pre-existing apart from the fixture now settling, which is for the owner's decision (SAM-BIM/SAM#237).
+   One item stays open: the native solid route for other `.3dm` models was not run, because the only driver is specific
+   to Softhouse.
+4. **Targeted Tas validation: done**, T1–T10 all pass (section "Targeted Tas validation").
 
 E1 and D4 (known limitations, invalid in every build) are tracked in SAM-BIM/SAM#236.
 
+## Targeted Tas validation (2026-12-07/08)
+
+Evidence: `documentation/evidence/snap-to-junctions-q4/tas/` (`RESULTS.md`, `out/`, `runs/`, `models/`, `scripts/`,
+`hashes.txt`). Plan: `TAS-VALIDATION-PLAN.md`, corrected for the zone count.
+
+- **Route.** The BS2027 `B-rot20` staged-OCCT route, with the model substituted: `TasProbe prepare`, `rotate-z 20`,
+  then `run` (gbXML, T3D, TBD, UpdateZones, AddIZAMs, annual simulation).
+  - Before the run, `prepare` reproduced the BS2027 logs byte for byte.
+  - Cells were mapped to the BS2027 assignment one-to-one by volume and extent.
+- **Models.** Five: M0-R (`f8f8eb64`), M1-F/R (`012ff88a`), M2-F/R (`e7c0ff54`), plus a repeat of M1-F.
+- **Isolation and safety.**
+  - SAM_Tas build unchanged; isolated `APPDATA`; production untouched.
+  - Every step was time-boxed. There were no timeouts and no stub TSDs.
+- **Results** (T1–T10 all pass; table in `RESULTS.md`):
+  - **Zones:** 49 in M1/M2 and 48 in M0-R. The plan had said 59/58, but `prepare` removes the 10 riser and sliver
+    cells. Volumes are identical between M1 and M2.
+  - **Surface groups:** exactly one of 487 differs between M1 and M2, in both orders: the Bed 1 D204 ↔ Kitchen 1 floor
+    link, 7.29 → 7.36 m².
+    - The route drops interzone panels under about 0.05 m², in every model alike.
+    - M2 merged two slivers (0.046 + 0.030 m²) into one 0.076 m² panel, which Tas keeps. The SAM totals are equal.
+  - **Links, constructions and stair Air:** links are reciprocal (0 unpaired), constructions are unchanged, and the
+    three stair Air links are identical.
+  - **Slab:** 17.92 + 5.71 = 23.63 m² (F) / 23.66 m² (R).
+  - **C109/C203:** separated in R (68.623 + 40.830 m³, 13.61 m² link), against one 109.452 m³ zone in M0-R. Fix 1
+    changes building heating by -0.058 % (M0-R vs M1-R).
+  - **`#87`/`#75` region (T8):** the same zone pairs in M1 and M2. Kitchen 1 heating changes by 0.06 kWh (F) and
+    0.58 kWh (R).
+  - **Loads, M1 → M2 (T9):** -0.0011 % (F) and -0.0008 % (R); the largest zone change is 5.06 kWh (Bath 1, 61,770 kWh).
+    Run-to-run noise: none. A repeat of M1-F is byte-identical, so these changes are the real effect of the one link.
+  - **F vs R (T10):** the same differences in M1 and M2 (ground zone, D102).
+- **Conclusion:** Tas confirms the native findings. The 0.214488 m² `#87`/`#75` overlap has no measurable thermal
+  effect. Its conditional acceptance (SAM-BIM/SAM#235) is supported by T8.
+
 ## Unresolved / separate
 
-- The `#87`/`#75` overlap of 0.214488 m2, from whole-edge snapping. It is accepted conditionally, pending the Tas check
-  T8. Edge splitting is SAM-BIM/SAM#235.
+- The `#87`/`#75` overlap of 0.214488 m2, from whole-edge snapping. It is accepted conditionally, and Tas check T8
+  passed (no thermal effect beyond 0.6 kWh). Edge splitting is SAM-BIM/SAM#235.
 - Pre-existing F/R differences (house-D ground, D102, house-A Air split in B-R) remain, as recorded above.
 - General limitations of the step rule are listed under "Near-tie correction".
 - Follow-up, not in this PR: a Detailed-level diagnostic for steps and take-ups (review finding 4). Adding it would
   change the Softhouse diagnostics, which must stay byte-identical here.
 - E1 and D4: SAM-BIM/SAM#236.
-- Wider model regression R1 (a self-crossing panel kept where the base dropped it) and R2 (a model now snapped, with
-  one spike wall): owner decision.
-- Not done: the Tas validation run (blocked by the stop condition until the owner decides on R1/R2) and any
-  deployment. The focused verification is the reviewer session's report `review-pr234-r3.md`.
+- R1: pre-existing and exposed by the PR. The "pin" correction is a frozen proposal for the owner, with a suggested
+  tracking issue (none opened).
+- R2: SAM-BIM/SAM#237. The full fixture now settling is new with the PR and is for the owner's decision.
+- The native solid route for `.3dm` models other than Softhouse was not run; there is no driver for them.
+- The Tas route drops interzone panels under about 0.05 m². This is pre-existing and not snapping, and is recorded in
+  `tas/RESULTS.md` T2.
+- Not done: any deployment.
 
 ## Next step
 
-1. The owner decides on R1 and R2 (section "Wider model regression"). Options:
-   - accept both as documented behaviour and proceed to Tas;
-   - or approve a bounded change, which would restart the verification stages.
-2. Then the targeted Tas validation (plan T1–T10) and the focused verification result.
-3. The owner reviews the results and gives merge approval.
+1. The owner's final review of the consolidated evidence (PR description), including the decisions on:
+   - the R2 settling;
+   - whether to track the R1 "pin" proposal.
+2. On approval: mark the PR ready and merge. Then add the `PROJECT_PROGRESS.md` closeout with the merge SHA.
 
 Merge only on owner approval, then add the `PROJECT_PROGRESS.md` closeout with the merge SHA.
