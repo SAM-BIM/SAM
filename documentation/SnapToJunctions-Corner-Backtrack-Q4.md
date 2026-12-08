@@ -14,7 +14,9 @@ the PR description. The owner approved the push and the draft PR on 2026-12-07, 
 (edge removal), and approved the near-tie correction. The PR stays draft until four things are complete: focused
 verification of the near-tie correction, hosted CI at the final head, wider model regression and the targeted Tas
 validation (section "Owner conditions").
-**State on 2026-12-08: all verification stages are run; the PR awaits the owner's final review.**
+**State on 2026-12-08: all verification stages are run.** The owner accepted the three open recommendations on
+2026-12-08 ("Yes, accept all"; see "Merge conditions"). The PR is marked ready for review once CI is green, and the
+merge decision stays with the owner.
 - **Focused verification** of `e7c0ff54`: done (`review-pr234-r3.md`). No important finding; two minor pre-existing
   limitations were added under "Known limitations".
 - **Hosted CI:** passed at `55e2c39d`.
@@ -409,7 +411,7 @@ So every Softhouse acceptance gate is met with no deviation from `be843c6b` to e
   - **Outcome:** a strip that is the whole panel is dropped. A partial strip is kept self-crossing, as in
     `AdjacencyCluster-home` `b8e7baeb`.
   - **Before the PR**, the base hid this panel only by dropping it, wrongly.
-  - The "pin" correction is a frozen proposal (section "Wider model regression").
+  - The "pin" correction is a frozen proposal, tracked in SAM-BIM/SAM#238.
 - **Holes.** They are not moved or tested against the stepped outline beyond the hole cases.
 - **Overlaps.** Whole-edge snapping overlaps are tracked in SAM-BIM/SAM#235.
 
@@ -548,8 +550,8 @@ traces in `review-pr234-r1-probe`):
       extent).
   - **It would need:** owner approval, a regression test for this L-shaped floor, the wider regression and the six
     native Softhouse runs again.
-  - **Suggested tracking issue:** "SnapToJunctions: an edge already on a junction is trimmed behind onto the opposite
-    wall (strip turns inside out)". Until then, R1 is recorded here and under "Known limitations".
+  - **Tracking issue:** SAM-BIM/SAM#238, opened 2026-12-08 on the owner's acceptance. Not implemented. R1 is also
+    recorded under "Known limitations".
 
 **R2 pre-existence (record SAM-BIM/SAM#237; evidence `regression/r2/`).** The fixture was run without one or all of the
 three walls the base oscillates between.
@@ -653,15 +655,26 @@ mandatory and is not to be accepted as a limitation. Near ties are detected with
 tolerance, no change to its value or its meaning elsewhere. Done in `e7c0ff54` with every listed requirement (section
 "Near-tie correction").
 
-**Merge conditions.** The PR stays draft until the owner's final review.
+**Owner acceptances (2026-12-08, verbatim "Yes, accept all"):**
+1. **R2's new part is accepted.** `Revit-home-panels` now snaps fully where the base stopped with `SNP003`. Record:
+   SAM-BIM/SAM#237.
+2. **The R1 "pin" proposal is tracked** in SAM-BIM/SAM#238. It is not implemented. Implementing it needs the owner's
+   approval, a rerun of the wider regression and the six native Softhouse runs.
+3. **The native-coverage gap is accepted as a documented limitation.** No `.3dm` model other than Softhouse went
+   through the native pipeline, because no driver exists for them.
+
+After these acceptances the PR is marked ready for review once hosted CI is green at the final head. No merge,
+reviewer request or `PROJECT_PROGRESS.md` change before the owner's merge decision.
+
+**Merge conditions:**
 1. **Focused independent verification of `e7c0ff54`: done.** Reviewer session report `review-pr234-r3.md`
    (machine-local): the tie boundary is sharp at 1 µm in all 80 variants, and there is no important finding.
 2. **Hosted CI: passed at `55e2c39d`** (`e7c0ff54` content: build, SPDX, test). Later heads change docs only; their
    checks are in the PR description.
 3. **Wider model regression: done** (section "Wider model regression"). R1 is pre-existing and exposed (diagnosis
-   above). R2 is pre-existing apart from the fixture now settling, which is for the owner's decision (SAM-BIM/SAM#237).
-   One item stays open: the native solid route for other `.3dm` models was not run, because the only driver is specific
-   to Softhouse.
+   above; proposal SAM-BIM/SAM#238). R2 is pre-existing apart from the fixture now settling, which the owner accepted
+   (SAM-BIM/SAM#237). The native solid route for other `.3dm` models was not run, because the only driver is specific to
+   Softhouse. The owner accepted this as a documented limitation.
 4. **Targeted Tas validation: done**, T1–T10 all pass (section "Targeted Tas validation").
 
 E1 and D4 (known limitations, invalid in every build) are tracked in SAM-BIM/SAM#236.
@@ -708,19 +721,19 @@ Evidence: `documentation/evidence/snap-to-junctions-q4/tas/` (`RESULTS.md`, `out
 - Follow-up, not in this PR: a Detailed-level diagnostic for steps and take-ups (review finding 4). Adding it would
   change the Softhouse diagnostics, which must stay byte-identical here.
 - E1 and D4: SAM-BIM/SAM#236.
-- R1: pre-existing and exposed by the PR. The "pin" correction is a frozen proposal for the owner, with a suggested
-  tracking issue (none opened).
-- R2: SAM-BIM/SAM#237. The full fixture now settling is new with the PR and is for the owner's decision.
-- The native solid route for `.3dm` models other than Softhouse was not run; there is no driver for them.
+- R1: pre-existing and exposed by the PR. The "pin" correction is tracked in SAM-BIM/SAM#238; it is not implemented
+  and needs owner approval.
+- R2: SAM-BIM/SAM#237. The full fixture now settling is new with the PR, and the owner accepted it on 2026-12-08.
+- The native solid route for `.3dm` models other than Softhouse was not run; there is no driver for them. The owner
+  accepted this as a documented limitation on 2026-12-08.
 - The Tas route drops interzone panels under about 0.05 m². This is pre-existing and not snapping, and is recorded in
   `tas/RESULTS.md` T2.
 - Not done: any deployment.
 
 ## Next step
 
-1. The owner's final review of the consolidated evidence (PR description), including the decisions on:
-   - the R2 settling;
-   - whether to track the R1 "pin" proposal.
-2. On approval: mark the PR ready and merge. Then add the `PROJECT_PROGRESS.md` closeout with the merge SHA.
+1. Hosted CI green at the final head, then the PR is marked ready for review. Done by the session per the owner's
+   2026-12-08 acceptance.
+2. The owner's merge decision. Then add the `PROJECT_PROGRESS.md` closeout with the merge SHA.
 
 Merge only on owner approval, then add the `PROJECT_PROGRESS.md` closeout with the merge SHA.
