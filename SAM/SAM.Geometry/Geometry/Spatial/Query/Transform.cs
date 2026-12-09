@@ -252,12 +252,21 @@ namespace SAM.Geometry.Spatial
             if (externalEdge == null)
                 return null;
 
+            // Internal edges (holes) are transformed exactly like the external edge. The transformed list used to be
+            // discarded, so the ORIGINAL holes were projected onto the moved plane: correct only for motion along the
+            // face normal, misplaced for in-plane motion, and dropped once they fell outside the external edge.
             List<IClosedPlanar3D> internalEdges = face3D.GetInternalEdge3Ds();
             if (internalEdges != null && internalEdges.Count > 0)
-                internalEdges.ConvertAll(x => Transform(x as dynamic, matrix4D));
+            {
+                internalEdges = internalEdges.ConvertAll(x => (IClosedPlanar3D)Transform(x as dynamic, matrix4D));
+                internalEdges.RemoveAll(x => x == null);
+            }
 
             Plane plane = externalEdge.GetPlane();
 
+            // Face3D.Create (Face2D.Create) still drops a hole that is not inside the external edge and unions two or
+            // more holes. Under a non-singular affine transform of a valid face the holes stay inside up to
+            // Tolerance.Distance; a hole that degenerates (e.g. collapsed by a strong down-scale) is still dropped.
             return Face3D.Create(plane, plane.Convert(externalEdge), internalEdges?.ConvertAll(x => plane.Convert(plane.Project(x))));
         }
 
