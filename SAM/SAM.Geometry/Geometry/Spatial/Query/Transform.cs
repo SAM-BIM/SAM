@@ -254,7 +254,17 @@ namespace SAM.Geometry.Spatial
 
             List<IClosedPlanar3D> internalEdges = face3D.GetInternalEdge3Ds();
             if (internalEdges != null && internalEdges.Count > 0)
-                internalEdges.ConvertAll(x => Transform(x as dynamic, matrix4D));
+            {
+                // A rectangular hole can become a parallelogram under an affine transform.
+                internalEdges = internalEdges.ConvertAll<IClosedPlanar3D>(edge =>
+                {
+                    if (edge is Rectangle3D rectangle)
+                        return Transform((Polygon3D)rectangle, matrix4D);
+
+                    return (IClosedPlanar3D)Transform(edge as dynamic, matrix4D);
+                });
+                internalEdges.RemoveAll(x => x == null);
+            }
 
             Plane plane = externalEdge.GetPlane();
 
