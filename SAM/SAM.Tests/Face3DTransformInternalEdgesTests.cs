@@ -13,7 +13,7 @@ namespace SAM.Tests
 {
     /// <summary>
     /// Query.Transform(Face3D, Matrix4D) must transform the internal edges (holes) with the face, exactly as it
-    /// transforms the external edge. Synthetic fixture only: a 3 x 3 m vertical face (normal -Y) with a 1 x 1 m hole,
+    /// transforms the external edge. Synthetic fixtures include a 3 x 3 m vertical face with an asymmetric hole,
     /// and a 0.1 m slab with a 1 x 1 m through-opening for the Shell checks.
     /// </summary>
     public class Face3DTransformInternalEdgesTests
@@ -79,14 +79,14 @@ namespace SAM.Tests
         }
 
         /// <summary>Every point of <paramref name="actual"/> matches a distinct point of <paramref name="expected"/> (order-free).</summary>
-        private static bool SameVertexSet(List<Point3D> actual, List<Point3D> expected, double tol)
+        private static bool SameVertexSet(List<Point3D>? actual, List<Point3D> expected, double tol)
         {
-            if (actual == null || expected == null || actual.Count != expected.Count)
+            if (actual == null || actual.Count != expected.Count)
                 return false;
             List<Point3D> pool = new List<Point3D>(expected);
             foreach (Point3D p in actual)
             {
-                Point3D match = pool.FirstOrDefault(q => q.Distance(p) <= tol);
+                Point3D? match = pool.FirstOrDefault(q => q.Distance(p) <= tol);
                 if (match == null)
                     return false;
                 pool.Remove(match);
@@ -94,8 +94,7 @@ namespace SAM.Tests
             return true;
         }
 
-        private static string Fmt(List<Point3D> pts) => pts == null ? "-" : string.Join(" ", pts.Select(p => $"({p.X:0.###},{p.Y:0.###},{p.Z:0.###})"));
-
+        private static string Fmt(List<Point3D>? pts) => pts == null ? "-" : string.Join(" ", pts.Select(p => $"({p.X:0.###},{p.Y:0.###},{p.Z:0.###})"));
 
         [Theory]
         [MemberData(nameof(Motions))]
@@ -106,6 +105,7 @@ namespace SAM.Tests
             Assert.Single(face3D.GetInternalEdge3Ds());
 
             Face3D result = face3D.Transform(transform3D);
+            Assert.NotNull(result);
 
             List<Point3D> expectedOuter = Outer().GetPoints().ConvertAll(p => p.Transform(transform3D));
             List<Point3D> expectedHole = Hole().GetPoints().ConvertAll(p => p.Transform(transform3D));
@@ -113,18 +113,15 @@ namespace SAM.Tests
             // Independent of SAM's normal code: the face spans a = +X, b = +Z with a x b = n = -Y. Under any linear map the
             // point-mapped loop spans M a, M b, so its normal is unit(M a x M b) (= det(M) M^-T n; -(M n) for a mirror).
             Vector3D expectedNormal = new Vector3D(1, 0, 0).Transform(transform3D).CrossProduct(new Vector3D(0, 0, 1).Transform(transform3D)).Unit;
-            Vector3D mappedNormal = face3D.GetPlane().Normal.Transform(transform3D).Unit;
-
-            List<IClosedPlanar3D> holes = result?.GetInternalEdge3Ds();
-            List<Point3D> holePts = holes != null && holes.Count == 1 ? ((ISegmentable3D)holes[0]).GetPoints() : null;
-            Vector3D normal = result?.GetPlane()?.Normal;
+            List<IClosedPlanar3D>? holes = result.GetInternalEdge3Ds();
+            List<Point3D>? holePts = holes != null && holes.Count == 1 ? ((ISegmentable3D)holes[0]).GetPoints() : null;
+            Plane resultPlane = result.GetPlane();
+            Assert.NotNull(resultPlane);
+            Vector3D normal = resultPlane.Normal;
             int holeCount = holes?.Count ?? 0;
             bool holeOk = SameVertexSet(holePts, expectedHole, 1e-6);
             bool outerOk = SameVertexSet(((ISegmentable3D)result.GetExternalEdge3D()).GetPoints(), expectedOuter, 1e-6);
             double area = result.GetArea();
-            double normalDot = normal.DotProduct(mappedNormal);
-
-
             Assert.True(outerOk, "outer loop");
             Assert.Equal(1, holeCount);
             Assert.True(holeOk, $"hole at {Fmt(holePts)}, expected {Fmt(expectedHole)}");
@@ -209,7 +206,7 @@ namespace SAM.Tests
         public void Transform_PanelAndFace3D_Parity(string motion)
         {
             Transform3D transform3D = Get(motion);
-            Panel panel = AnalyticalCreate.Panel((Construction)null, PanelType.Wall, HoledFace());
+            Panel panel = AnalyticalCreate.Panel((Construction?)null, PanelType.Wall, HoledFace());
             panel.Transform(transform3D);
             Face3D viaPanel = panel.GetFace3D();
             Face3D viaFace = HoledFace().Transform(transform3D);
@@ -284,6 +281,26 @@ namespace SAM.Tests
             // Two or more holes go through Face2D.Create's Polygon2D union, which rounds non-axis-aligned vertices at
             // about 1e-6 m (observed 1.6e-6 m2 under Ry 30deg); single holes are exact to 1e-6.
             Assert.Equal(areaBefore * areaFactor, areaAfter, kind == "two holes" ? 5 : 6);
+        }
+
+        [Fact]
+        public void Transform_RotatedRectangleHoleWithNonUniformScale_MapsEachCorner()
+        {
+            double diagonal = System.Math.Sqrt(0.5);
+            Plane plane = new Plane(new Point3D(0, 0, 0), new Vector3D(1, 0, 0), new Vector3D(0, 1, 0));
+            Geometry.Planar.Rectangle2D hole = new Geometry.Planar.Rectangle2D(
+                new Geometry.Planar.Point2D(2, 1.5), 1, 0.5, new Geometry.Planar.Vector2D(-diagonal, diagonal));
+            Polygon3D outer = Loop(0, 0, 0, 5, 0, 0, 5, 5, 0, 0, 5, 0);
+            Face3D face = Face3D.Create(new IClosedPlanar3D[] { outer, new Rectangle3D(plane, hole) });
+            Rectangle3D rectangle = Assert.IsType<Rectangle3D>(Assert.Single(face.GetInternalEdge3Ds()));
+
+            List<Point3D> expected = rectangle.GetPoints().ConvertAll(p => new Point3D(2 * p.X, 0.5 * p.Y, p.Z));
+            Face3D result = face.Transform(Transform3D.GetScale(2, 0.5, 1));
+
+            Assert.NotNull(result);
+            ISegmentable3D transformedHole = Assert.IsAssignableFrom<ISegmentable3D>(Assert.Single(result.GetInternalEdge3Ds()));
+            Assert.Equal(24.5, result.GetArea(), 9);
+            Assert.True(SameVertexSet(transformedHole.GetPoints(), expected, Tol));
         }
 
         /// <summary>Observation: a door-like hole touching the outer edge. Records what Face3D.Create keeps and asserts Transform does not change it.</summary>
