@@ -365,7 +365,7 @@ namespace SAM.Geometry.Spatial
 
             result.matrix4D[0, 0] = System.Math.Cos(angle) + System.Math.Pow(axis_Unit.X, 2) * (1 - System.Math.Cos(angle));
             result.matrix4D[1, 0] = axis_Unit.X * axis_Unit.Y * (1 - System.Math.Cos(angle)) - axis_Unit.Z * System.Math.Sin(angle);
-            result.matrix4D[2, 0] = axis_Unit.X * axis_Unit.Z * (1 - System.Math.Cos(angle)) - axis_Unit.Y * System.Math.Sin(angle);
+            result.matrix4D[2, 0] = axis_Unit.X * axis_Unit.Z * (1 - System.Math.Cos(angle)) + axis_Unit.Y * System.Math.Sin(angle);
 
             result.matrix4D[0, 1] = axis_Unit.X * axis_Unit.Y * (1 - System.Math.Cos(angle)) + axis_Unit.Z * System.Math.Sin(angle);
             result.matrix4D[1, 1] = System.Math.Cos(angle) + System.Math.Pow(axis_Unit.Y, 2) * (1 - System.Math.Cos(angle));
