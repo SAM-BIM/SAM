@@ -1,5 +1,13 @@
 # Project Progress - SAM (2026-Q4)
 
+## Q4 closeout: SAM#247 (Transform3D.GetRotation axis Y-term sign) - 2026-12-22
+
+- **PR/status:** [SAM#247](https://github.com/SAM-BIM/SAM/pull/247) merged into `sow/2026-Q4` at `d4b1c4482e96a880af588ae1611bd580f0110025` on 2026-12-22 at 16:02 UTC with owner approval. The merge used `--merge --match-head-commit be9a8e45678d2485e114c0801d1eda2714bd5735`. Its parents are `4a43dc41` and the approved head. The merge tree matches that head. Release build, Release tests and SPDX passed on the PR head, with the review supplied by the owner accepted and zero unresolved GitHub review threads.
+- **Work:** in `SAM/SAM.Geometry/Geometry/Spatial/Classes/Transform3D.cs`, element `[2,0]` of `GetRotation(Vector3D axis, double angle)` now carries `+y*sin` instead of `-y*sin`. Before, any axis with a Y component gave a matrix that was not a rotation. The origin overload calls this method and is fixed with it. Results for axes without a Y component are unchanged. Regression cases are in `SAM/SAM.Tests/Transform3DRotationTests.cs`. Tested source and tests are at `de2c4ffb652a762662a06b1e41c9fe23b3b5f859`. The [PR validation record](documentation/Transform3D-GetRotation-Axis-Sign-Q4.md) records the cases, callers and commands.
+- **Decision:** `GetRotation(axis, a)` turns the opposite way to `GetRotationX/Y/Z(a)`. This is existing behaviour, kept for compatibility and pinned by the new tests.
+- **Validation:** local Release 399/399 focused (162 failed before the fix) and 4,584/4,584 full tests, zero skips. Post-merge at `d4b1c448`, [Build (Windows)](https://github.com/SAM-BIM/SAM/actions/runs/51103786945) and [Test](https://github.com/SAM-BIM/SAM/actions/runs/51103786785) both passed, with 4,584/4,584 tests. The Grasshopper projects were not built locally.
+- **Follow-up:** no caller found used an axis with a Y component, so no migration is needed. The feature branch was deleted, remote and local. No next step remains for this task. Production deployment remains a separate owner decision.
+
 ## Q4 closeout: SAM#246 (transform Face3D internal loops, SAM#241) - 2026-12-09
 
 - **PR/status:** [SAM#246](https://github.com/SAM-BIM/SAM/pull/246) merged into `sow/2026-Q4` at `7626a86eb585036a3626455d8b56d13a81bb68d7` on 2026-12-09 at 19:21 UTC with owner approval. The merge used `--merge --match-head-commit c602a934a3209ae48042c5b5aa15ee473b923246`. Its parents are `7ab88e72` and the approved head. The merge tree matches that head. Release build, Release tests and SPDX passed on the PR head, with independent review accepted and zero unresolved GitHub review threads.
