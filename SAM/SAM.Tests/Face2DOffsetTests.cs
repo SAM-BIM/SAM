@@ -450,6 +450,23 @@ namespace SAM.Tests
         }
 
         [Fact]
+        public void CrossedHole_StillFailsWhenTheOffsetWouldConsumeBothLobes()
+        {
+            Face2D face = Face(Box(-20, -20, 40, 40), CrossedOutline());
+            Assert.Equal(1, HoleCount(face));
+            Assert.Null(face.Offset(10));
+        }
+
+        [Fact]
+        public void RetracedBridgeToCourtyard_DoesNotFillTheCourtyard()
+        {
+            // The doubled bridge encloses no material, but the inner loop does bound a void.
+            Face2D face = new Face2D(Loop(0, 0, 10, 0, 10, 10, 0, 10, 0, 5, 2, 5,
+                2, 8, 8, 8, 8, 2, 2, 2, 2, 5, 0, 5));
+            Assert.Null(face.Offset(0.5));
+        }
+
+        [Fact]
         public void UnsupportedExternalEdge_ReturnsNull()
         {
             // A curved outline has no polygon to offset. (A curved hole cannot be put in a Face2D at all.)

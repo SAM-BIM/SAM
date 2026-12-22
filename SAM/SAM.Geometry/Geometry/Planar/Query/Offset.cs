@@ -161,18 +161,18 @@ namespace SAM.Geometry.Planar
             }
 
             //Line which crosses itself goes round a part of the region the other way or twice: area by the line is then not the area of the region
-            if (result == null || System.Math.Abs(result.Area - polygon.Area) > tolerance * linearRing.Length)
+            if (result == null || result.NumInteriorRings != 0 || System.Math.Abs(result.Area - polygon.Area) > tolerance * linearRing.Length)
                 return null;
 
             return result.ExteriorRing as LinearRing;
         }
 
         /// <summary>
-        /// Checks if nothing is left of a line which touches or crosses itself when the area inside shrinks by the given distance.
+        /// Only a sub-tolerance sliver may disappear before validation. A large offset cannot excuse a crossing.
         /// </summary>
-        private static bool Disappears(LinearRing linearRing, double distance)
+        private static bool IsSliver(LinearRing linearRing, double tolerance, double distance)
         {
-            return GeometryFixer.Fix(new Polygon(linearRing)).Buffer(-distance).IsEmpty;
+            return GeometryFixer.Fix(new Polygon(linearRing)).Buffer(-System.Math.Min(distance, System.Math.Max(tolerance, Tolerance.Distance) / 2)).IsEmpty;
         }
 
         /// <summary>
@@ -188,7 +188,7 @@ namespace SAM.Geometry.Planar
 
             if (!new Polygon(linearRing).IsValid)
             {
-                if (offset < 0 && Disappears(linearRing, -offset))
+                if (offset < 0 && IsSliver(linearRing, tolerance, -offset))
                     return new List<Polygon>();
 
                 lineString = Outline(linearRing, tolerance);
