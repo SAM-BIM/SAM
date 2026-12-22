@@ -55,6 +55,14 @@ namespace SAM.Tests
         private static Polygon2D SpikedOutline() =>
             Loop(-6.43447, 2.304765, -7.441895, 2.622131, 4.629508, -1.18069, 4.629508, -14, -6.43447, -14);
 
+        // The same outline without the spike, which encloses nothing.
+        private static Polygon2D OutlineWithoutSpike() =>
+            Loop(-6.43447, 2.304765, 4.629508, -1.18069, 4.629508, -14, -6.43447, -14);
+
+        // The boundary crosses itself near a corner and makes a second loop of 0.25 m2: it is not known what is inside.
+        private static Polygon2D CrossedOutline() =>
+            Loop(-7, 2, 4.6, 2, 4.6, -13, 3.6, -14, 4.6, -14, 3.6, -13, -7, -13);
+
         [Theory]
         [InlineData(0.5, 1e-9)]
         [InlineData(0.5, 1e-6)]
@@ -183,19 +191,47 @@ namespace SAM.Tests
         [InlineData(0.05, 1e-6)]
         [InlineData(0.55, 1e-6)]
         [InlineData(-0.05, 1e-6)]
-        public void SpikedExternalEdge_ReturnsNull_NotTheOriginalFace(double offset, double tolerance)
+        public void SpikedExternalEdge_IsOffsetLikeTheOutlineWithoutTheSpike(double offset, double tolerance)
         {
-            Assert.Null(new Face2D(SpikedOutline()).Offset(offset, true, true, tolerance));
+            Face2D expected = Assert.Single(new Face2D(OutlineWithoutSpike()).Offset(offset, true, true, tolerance));
+
+            AssertFaces(new Face2D(SpikedOutline()).Offset(offset, true, true, tolerance), expected.GetArea(), 0);
+            Assert.NotEqual(OutlineWithoutSpike().GetArea(), expected.GetArea(), 0.1);
         }
 
         [Fact]
-        public void SpikedHole_ReturnsNull_NotAFaceWithoutTheHole()
+        public void SpikedHole_IsOffsetLikeTheHoleWithoutTheSpike()
         {
-            // The hole is not closed by 0.05 m; it cannot be offset, which must not look like a hole that closed.
             Face2D face2D = Face(Box(-20, -20, 40, 40), SpikedOutline());
-            Assert.Single(face2D.InternalEdge2Ds);
+            Assert.Equal(1, HoleCount(face2D));
+            double hole = Assert.Single(new Face2D(OutlineWithoutSpike()).Offset(-0.05)).GetArea();
 
-            Assert.Null(face2D.Offset(0.05));
+            AssertFaces(face2D.Offset(0.05), (40.1 * 40.1) - hole, 1);
+        }
+
+        [Fact]
+        public void RoofWithSpikeAndSliver_Grows()
+        {
+            // Measured in SAM_OCCT Face3D-home: a spike 7 um long in the outline and a 0.2 um wide opening.
+            Polygon2D external = Loop(-6.625033, -4.536363, -13.125033, -4.536323, -16.525033, -4.536298, -16.524998, 0.267728, -13.124998, 0.267703, -5.524997, 0.267649, -5.525032, -4.536377, -6.625033, -4.536370, -6.625033, -4.536363, -6.625033, -4.536369, -8.625033, -4.536355, -11.025931, -4.536338);
+            Polygon2D sliver = Loop(-11.0259310, -4.5363380, -11.0259240, -3.6550620, -6.6250270, -3.6550930, -6.6250270, -3.6550940, -8.6250260, -3.6550790, -11.0259240, -3.6550620);
+
+            Polygon2D corners = Loop(-16.525033, -4.536298, -16.524998, 0.267728, -5.524997, 0.267649, -5.525032, -4.536377);
+
+            foreach (double offset in new[] { 0.0005, 0.34, 0.5 })
+                AssertFaces(Face(external, sliver).Offset(offset, true, true, 1e-6), Assert.Single(new Face2D(corners).Offset(offset)).GetArea(), 0);
+        }
+
+        [Theory]
+        [InlineData(0.05)]
+        [InlineData(-0.05)]
+        public void CrossedOutline_ReturnsNull_NotTheOriginalFace_NorAFaceWithoutTheHole(double offset)
+        {
+            Assert.Null(new Face2D(CrossedOutline()).Offset(offset));
+
+            Face2D face2D = Face(Box(-20, -20, 40, 40), CrossedOutline());
+            Assert.Equal(1, HoleCount(face2D));
+            Assert.Null(face2D.Offset(offset));
         }
 
         [Theory]
@@ -223,6 +259,201 @@ namespace SAM.Tests
 
             Assert.Single(result.GetInternalEdge3Ds());
             Assert.Equal(121.0 - 1.0, result.GetArea(), Tol);
+        }
+
+        // --- Topology of the offset outline ---
+
+        // A C-shaped ring, 1 m thick, with a 0.4 m mouth on its right side.
+        private static Polygon2D CShape() =>
+            Loop(5, 5, 15, 5, 15, 9.8, 14, 9.8, 14, 6, 6, 6, 6, 14, 14, 14, 14, 10.2, 15, 10.2, 15, 15, 5, 15);
+
+        private static Polygon2D Reversed(Polygon2D polygon2D)
+        {
+            List<Point2D> point2Ds = polygon2D.GetPoints();
+            point2Ds.Reverse();
+            return new Polygon2D(point2Ds);
+        }
+
+        // Starts the loop at another vertex, optionally reverses it, then rotates and moves it.
+        private static Polygon2D Moved(Polygon2D polygon2D, double degrees, double dx, double dy, bool reverse = false, int start = 0)
+        {
+            double cos = System.Math.Cos(degrees * System.Math.PI / 180), sin = System.Math.Sin(degrees * System.Math.PI / 180);
+            List<Point2D> point2Ds = polygon2D.GetPoints();
+            point2Ds = point2Ds.Skip(start).Concat(point2Ds.Take(start)).ToList();
+            if (reverse)
+                point2Ds.Reverse();
+            return new Polygon2D(point2Ds.ConvertAll(p => new Point2D((p.X * cos) - (p.Y * sin) + dx, (p.X * sin) + (p.Y * cos) + dy)));
+        }
+
+        private static int HoleCount(Face2D face2D) => face2D.InternalEdge2Ds?.Count ?? 0;
+
+        /// <summary>Net area, number of faces, holes per face (largest face first), validity, and no face lying on another.</summary>
+        private static void AssertFaces(List<Face2D> face2Ds, double area, params int[] holes)
+        {
+            Assert.NotNull(face2Ds);
+            List<Face2D> sorted = face2Ds.OrderByDescending(x => x.ExternalEdge2D.GetArea()).ToList();
+            Assert.Equal(holes, sorted.Select(HoleCount));
+            Assert.All(sorted, x => Assert.True(x.IsValidTopologically(out string reason), reason));
+            Assert.Equal(area, sorted.Sum(x => x.GetArea()), 1e-4);
+            for (int i = 0; i < sorted.Count; i++)
+                for (int j = i + 1; j < sorted.Count; j++)
+                    Assert.True((sorted[i].Intersection(sorted[j])?.Sum(x => x.GetArea()) ?? 0) < 1e-6);
+        }
+
+        public static IEnumerable<object[]> Motions()
+        {
+            foreach (bool reverse in new[] { false, true })
+            {
+                yield return new object[] { 0.0, 0.0, 0.0, reverse, 0 };
+                yield return new object[] { 0.0, 1234.567, -987.654, reverse, 3 };
+                yield return new object[] { 17.3, 0.0, 0.0, reverse, 5 };
+                yield return new object[] { 45.0, -50.25, 80.75, reverse, 7 };
+                yield return new object[] { 90.0, 10000.0, 10000.0, reverse, 1 };
+                yield return new object[] { 211.7, 531234.5, 181234.5, reverse, 11 };
+            }
+        }
+
+        [Theory]
+        [MemberData(nameof(Motions))]
+        public void ConcaveExternalEdgeThatClosesItsMouth_ReturnsOneFaceWithACourtyard(double degrees, double dx, double dy, bool reverse, int start)
+        {
+            List<Face2D> result = new Face2D(Moved(CShape(), degrees, dx, dy, reverse, start)).Offset(0.3);
+
+            AssertFaces(result, 57.60, 1);
+            Assert.Equal(112.36, result[0].ExternalEdge2D.GetArea(), 1e-4);
+            Assert.Equal(54.76, result[0].InternalEdge2Ds[0].GetArea(), 1e-4);
+        }
+
+        [Theory]
+        [MemberData(nameof(Motions))]
+        public void ConcaveExternalEdgeWithHole_KeepsTheHoleAndTheCourtyard(double degrees, double dx, double dy, bool reverse, int start)
+        {
+            // The 0.8 x 1.0 m hole becomes 0.2 x 0.4 m: 57.60 - 0.08.
+            Face2D face2D = Face(Moved(CShape(), degrees, dx, dy, reverse, start), Moved(Box(5.1, 7, 0.8, 1), degrees, dx, dy, !reverse, 2));
+            Assert.Equal(1, HoleCount(face2D));
+
+            AssertFaces(face2D.Offset(0.3), 57.52, 2);
+        }
+
+        [Fact]
+        public void ConcaveExternalEdgeWithHole_InternalEdgesExcluded_CourtyardIsNotMaterial()
+        {
+            // The interior of the hole (0.8 m2) is still returned as a face of its own, the courtyard is not.
+            AssertFaces(Face(CShape(), Box(5.1, 7, 0.8, 1)).Offset(0.3, true, false), 57.60, 2, 0);
+        }
+
+        [Theory]
+        [MemberData(nameof(Motions))]
+        public void ConcaveExternalEdgeThatSplits_KeepsEveryPart(double degrees, double dx, double dy, bool reverse, int start)
+        {
+            // Three 4 x 4 rooms joined by 0.5 m necks; 0.3 m inwards cuts the necks and leaves three 3.4 x 3.4 parts.
+            Polygon2D external = Loop(0, 0, 4, 0, 4, 1.5, 6, 1.5, 6, 0, 10, 0, 10, 1.5, 12, 1.5, 12, 0, 16, 0, 16, 4, 12, 4, 12, 2, 10, 2, 10, 4, 6, 4, 6, 2, 4, 2, 4, 4, 0, 4);
+
+            AssertFaces(new Face2D(Moved(external, degrees, dx, dy, reverse, start)).Offset(-0.3), 3 * 3.4 * 3.4, 0, 0, 0);
+        }
+
+        [Theory]
+        [MemberData(nameof(Motions))]
+        public void ConcaveHoleThatClosesItsMouth_KeepsTheIsland_InEveryPosition(double degrees, double dx, double dy, bool reverse, int start)
+        {
+            Face2D face2D = Face(Moved(Box(0, 0, 20, 20), degrees, dx, dy), Moved(CShape(), degrees, dx, dy, reverse, start));
+
+            AssertFaces(face2D.Offset(-0.3), (19.4 * 19.4) - 112.36 + 54.76, 1, 0);
+        }
+
+        [Fact]
+        public void IslandInsideAGrownHole_IsCutByAnotherHole()
+        {
+            // The second hole lies where the first one encloses material: the island keeps its own hole.
+            Face2D face2D = Face(Box(0, 0, 20, 20), CShape(), Box(9, 9, 2, 2));
+
+            AssertFaces(face2D.Offset(-0.3), (19.4 * 19.4) - 112.36 + 54.76 - (2.6 * 2.6), 1, 1);
+        }
+
+        [Fact]
+        public void HolesMergingClosingAndMoving_DoNotDependOnOrderOrWinding()
+        {
+            Polygon2D[] holes = { Box(2, 2, 2, 2), Box(4.4, 2, 2, 2), Box(12, 12, 0.5, 3), CShape() };
+            int[][] orders = { new[] { 0, 1, 2 }, new[] { 2, 1, 0 }, new[] { 1, 2, 0 }, new[] { 2, 0, 1 } };
+            foreach (int[] order in orders)
+            {
+                foreach (bool reverse in new[] { false, true })
+                {
+                    IClosed2D[] ordered = order.Select(i => (IClosed2D)(reverse ? Reversed(holes[i]) : holes[i])).ToArray();
+                    Polygon2D external = reverse ? Reversed(Box(0, 0, 20, 20)) : Box(0, 0, 20, 20);
+
+                    // Shrinking the face: the first two holes meet (5.0 x 2.6), the third grows to 1.1 x 3.6.
+                    AssertFaces(Face(external, ordered).Offset(-0.3), (19.4 * 19.4) - (5.0 * 2.6) - (1.1 * 3.6), 2);
+                    // Growing it: the first two close to 1.4 x 1.4, the third (0.5 m wide) disappears.
+                    AssertFaces(Face(external, ordered).Offset(0.3), (20.6 * 20.6) - (2 * 1.4 * 1.4), 2);
+                }
+            }
+        }
+
+        // --- Closed hole versus a hole whose offset is lost ---
+
+        [Theory]
+        [InlineData(1e-9)]
+        [InlineData(1e-6)]
+        public void SmallSurvivingHole_IsNotTakenForAClosedOne(double tolerance)
+        {
+            // 0.8 x 0.8 mm is left: less than 1e-6 m2, but far wider than the distance tolerance.
+            Face2D face2D = Face(Box(0, 0, 10, 10), Box(4, 4, 1.0008, 1.0008));
+
+            Face2D result = Assert.Single(face2D.Offset(0.5, true, true, tolerance));
+
+            Assert.Equal(6.4e-7, Assert.Single(result.InternalEdge2Ds).GetArea(), 1e-8);
+        }
+
+        [Theory]
+        [InlineData(0.0, 0.0, 1e-5)]
+        [InlineData(27030.0, 9370.0, 1e-4)]
+        [InlineData(531234.5, 181234.5, 1e-3)]
+        public void SmallTriangularRemainder_StaysOpen(double dx, double dy, double left)
+        {
+            // The centroid of a small triangle far from the origin is not precise enough to lie inside it, and Face2D then leaves
+            // out the hole. 0.5666... is the radius of the inscribed circle.
+            for (int degrees = 0; degrees < 360; degrees += 3)
+            {
+                Face2D face2D = Face(Moved(Box(-5, -5, 10, 10), 0, dx, dy), Moved(Loop(0, 0, 3, 0.2, 1, 1.4), degrees, dx, dy));
+                if (HoleCount(face2D) == 0)
+                    continue; // left out before the offset, at the largest coordinates only
+
+                Face2D result = Assert.Single(face2D.Offset(0.5666119580186899 - left));
+
+                Assert.Equal(1, HoleCount(result));
+                Assert.NotEqual(result.ExternalEdge2D.Orientation(), result.InternalEdge2Ds[0].Orientation());
+            }
+        }
+
+        [Theory]
+        [InlineData(0.34, 1e-6)]
+        [InlineData(0.0005, 1e-9)]
+        public void SelfTouchingSliverHole_IsClosed_AndTheFaceStillGrows(double offset, double tolerance)
+        {
+            // Measured in SAM_OCCT Face3D-home: a 0.2 um wide opening left by a union, not valid in NetTopologySuite.
+            Polygon2D sliver = Loop(-11.0259310, -4.5363380, -11.0259240, -3.6550620, -6.6250270, -3.6550930, -6.6250270, -3.6550940, -8.6250260, -3.6550790, -11.0259240, -3.6550620);
+            Face2D face2D = Face(Box(-15, -8, 10, 10), sliver);
+            Assert.Equal(1, HoleCount(face2D));
+
+            double side = 10 + (2 * offset);
+            AssertFaces(face2D.Offset(offset, true, true, tolerance), side * side, 0);
+        }
+
+        [Fact]
+        public void HoleNarrowedBelowTheDistanceTolerance_IsClosed()
+        {
+            // 0.5 um is left over a length of 3 m: no opening at a tolerance of 1 um.
+            Face2D face2D = Face(Box(0, 0, 10, 10), Box(4, 4, 1.0000005, 4));
+
+            AssertFaces(face2D.Offset(0.5, true, true, 1e-6), 121.0, 0);
+        }
+
+        [Fact]
+        public void UnsupportedExternalEdge_ReturnsNull()
+        {
+            // A curved outline has no polygon to offset. (A curved hole cannot be put in a Face2D at all.)
+            Assert.Null(new Face2D(new Circle2D(new Point2D(5, 5), 1)).Offset(0.1));
         }
 
         // --- Callers inside SAM ---
@@ -255,8 +486,33 @@ namespace SAM.Tests
             Assert.Equal(frameArea, frame.GetArea(), 0.01);
         }
 
+        private static Shell Box3D(double x, double y, double width, double depth, double height)
+        {
+            Polygon3D Side(double x1, double y1, double x2, double y2) =>
+                new Polygon3D(new List<Point3D> { new Point3D(x1, y1, 0), new Point3D(x2, y2, 0), new Point3D(x2, y2, height), new Point3D(x1, y1, height) });
+            Polygon3D Level(double z) =>
+                new Polygon3D(new List<Point3D> { new Point3D(x, y, z), new Point3D(x + width, y, z), new Point3D(x + width, y + depth, z), new Point3D(x, y + depth, z) });
+            return new Shell(new List<Face3D>
+            {
+                new Face3D(Level(0)), new Face3D(Level(height)), new Face3D(Side(x, y, x + width, y)), new Face3D(Side(x + width, y, x + width, y + depth)),
+                new Face3D(Side(x + width, y + depth, x, y + depth)), new Face3D(Side(x, y + depth, x, y)),
+            });
+        }
+
         [Fact]
-        public void Fill_FaceThatCannotBeOffset_IsKept()
+        public void AdjustRoofs_RoofThatCannotBeOffset_StaysAsItIs()
+        {
+            // The roof covers the 4 x 4 m room completely, but its outline crosses itself and cannot be offset.
+            Panel roof = Analytical.Create.Panel(new Construction("Roof"), PanelType.Roof, new Plane(new Point3D(0, 0, 3), Vector3D.WorldZ).Convert(new Face2D(CrossedOutline())));
+            Assert.Null(new Face2D(CrossedOutline()).Offset(1, true, false, Core.Tolerance.Distance));
+
+            List<Panel> result = new List<Panel> { roof }.AdjustRoofs(new List<Shell> { Box3D(-4, -10, 4, 4, 3) });
+
+            Assert.Equal(16.0, Assert.Single(result).GetFace3D().GetArea(), 0.001);
+        }
+
+        [Fact]
+        public void Fill_FaceWithSpike_FillsTheBoundary()
         {
             Face2D boundary = Face(Box(-10, -14, 20, 20));
             List<Face2D> face2Ds = new List<Face2D> { new Face2D(SpikedOutline()), Face(Box(5, -14, 4, 20)) };

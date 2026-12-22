@@ -2,7 +2,9 @@
 // Copyright (c) 2020–2026 Michal Dengusiak & Jakub Ziolkowski and contributors
 
 //using ClipperLib;
+using NetTopologySuite.Algorithm.Locate;
 using NetTopologySuite.Geometries;
+using NetTopologySuite.Geometries.Utilities;
 using NetTopologySuite.Noding.Snapround;
 using NetTopologySuite.Operation.Buffer;
 using NetTopologySuite.Operation.Polygonize;
@@ -26,9 +28,11 @@ namespace SAM.Geometry.Planar
         /// <param name="includeInternalEdges">False leaves the holes where they are; the interior of each hole is then also returned as a face of its own.</param>
         /// <param name="tolerance">Distance tolerance.</param>
         /// <returns>
-        /// The offset faces. A hole that closes completely is dropped, holes that meet become one and a hole that reaches the
-        /// external edge cuts it. Null when an edge cannot be offset (for example a self-touching outline, which is invalid in
-        /// NetTopologySuite) or when nothing is left of the face; the original face is never returned in place of a result.
+        /// The faces of the offset material. A hole that closes completely is dropped, holes that meet become one and a hole
+        /// that reaches the external edge cuts it. An external edge that closes on itself encloses a new hole, and a hole that
+        /// closes on itself encloses an island. A spike without width in an edge is left out. Null when an edge cannot be
+        /// offset (for example it crosses itself), when an opening which is still there cannot be kept, or when nothing is left of
+        /// the face; the original face is never returned in place of a result.
         /// </returns>
         public static List<Face2D> Offset(this Face2D face2D, double offset, bool includeExternalEdge = true, bool includeInternalEdges = true, double tolerance = Tolerance.MicroDistance)
         {
@@ -39,71 +43,190 @@ namespace SAM.Geometry.Planar
             if (externalEdge == null)
                 return null;
 
-            List<IClosed2D> edges = new List<IClosed2D>() { externalEdge };
+            List<IClosed2D> internalEdges = face2D.InternalEdge2Ds ?? new List<IClosed2D>();
+            List<IClosed2D> edges = new List<IClosed2D>();
 
+            //Regions enclosed by the external edge
+            List<Polygon> polygons_External = null;
             if (includeExternalEdge)
             {
-                List<Polygon2D> polygon2Ds = Offset(Create.Polygon2D(externalEdge), offset, tolerance);
-                if (polygon2Ds == null || polygon2Ds.Count == 0)
+                polygons_External = OffsetPolygons(Create.Polygon2D(externalEdge), offset, tolerance);
+                if (polygons_External == null || polygons_External.Count == 0)
                     return null;
 
-                edges = new List<IClosed2D>(polygon2Ds);
+                polygons_External.ForEach(x => edges.AddRange(x.ToSAM_Polygon2Ds(tolerance)));
             }
-
-            List<IClosed2D> internalEdges = face2D.InternalEdge2Ds;
-            if (internalEdges == null || internalEdges.Count == 0)
-                return Create.Face2Ds(edges);
-
-            if (!includeInternalEdges)
+            else
             {
-                edges.AddRange(internalEdges);
-                return Create.Face2Ds(edges);
+                polygons_External = new List<Polygon>() { new Polygon(externalEdge.ToNTS(tolerance)) };
+                edges.Add(externalEdge);
             }
 
-            List<IClosed2D> externalEdges_Offset = new List<IClosed2D>(edges);
-            List<List<Polygon2D>> holes = new List<List<Polygon2D>>();
+            //Regions of the holes
+            List<Polygon> polygons_Internal = new List<Polygon>();
             foreach (IClosed2D internalEdge in internalEdges)
             {
-                Polygon2D polygon2D = Create.Polygon2D(internalEdge);
-
-                //Hole moves against the external edge
-                List<Polygon2D> polygon2Ds = Offset(polygon2D, -offset, tolerance);
-                if (polygon2Ds == null || polygon2Ds.Count == 0)
+                if (!includeInternalEdges)
                 {
-                    //Only a valid hole that shrinks can close, any other hole without a result could not be offset
-                    if (offset > 0 && polygon2D != null && new Face2D(polygon2D).IsValidTopologically(tolerance))
-                        continue;
-
-                    return null;
+                    edges.Add(internalEdge);
+                    continue;
                 }
 
-                holes.Add(polygon2Ds);
-                edges.AddRange(polygon2Ds);
+                //Hole moves against the external edge. Null: hole could not be offset, empty: hole is closed
+                List<Polygon> polygons = OffsetPolygons(Create.Polygon2D(internalEdge), -offset, tolerance);
+                if (polygons == null)
+                    return null;
+
+                polygons_Internal.AddRange(polygons);
+                polygons.ForEach(x => edges.AddRange(x.ToSAM_Polygon2Ds(tolerance)));
             }
 
             List<Face2D> result = Create.Face2Ds(edges);
-            if (result == null || holes.Count == 0)
-                return result;
+            if (result == null)
+                return null;
 
             //Face2Ds returns every region bounded by the edges: keep only regions of the material
             result.RemoveAll(x =>
             {
-                Point2D point2D = x.GetInternalPoint2D(tolerance);
-                return point2D == null || !externalEdges_Offset.Exists(y => y.Inside(point2D, tolerance)) || holes.Exists(y => InsideHole(y, point2D, tolerance));
+                Coordinate coordinate = x.ToNTS(Tolerance.MicroDistance).InteriorPoint.Coordinate;
+                if (polygons_Internal.Exists(y => Inside(y, coordinate)))
+                    return true;
+
+                return !polygons_External.Exists(y => Inside(y, coordinate)) && !(!includeInternalEdges && internalEdges.Exists(y => y.Inside(coordinate.ToSAM(), tolerance)));
             });
+
+            //Opening which is still there must not come back as material: Face2D leaves out a hole when it finds no internal point for it
+            List<Polygon> openings = includeInternalEdges ? new List<Polygon>(polygons_Internal) : internalEdges.ConvertAll(x => new Polygon(x.ToNTS(tolerance)));
+            polygons_External.ForEach(x => openings.AddRange(x.InteriorRings.Select(y => new Polygon((LinearRing)y))));
+
+            foreach (Polygon opening in openings)
+            {
+                int index = IndexOfFilled(opening, result, tolerance);
+                if (index == -1)
+                    continue;
+
+                if (openings.Exists(x => x != opening && x.Intersects(opening)) || !result[index].ToNTS(Tolerance.MicroDistance).Contains(opening))
+                    return null;
+
+                result[index] = Geometry.Planar.Face2D.Create(result[index], ((LinearRing)opening.ExteriorRing).ToSAM(Tolerance.MicroDistance));
+            }
 
             return result.Count == 0 ? null : result;
         }
 
-        /// <summary>
-        /// Tests whether the point is inside a hole given by the loops of its offset. A concave hole that grows can close on
-        /// itself and enclose material: its offset then has a second loop inside the outer one, and a point inside both is not in the hole.
-        /// </summary>
-        private static bool InsideHole(List<Polygon2D> polygon2Ds, Point2D point2D, double tolerance)
+        private static bool Inside(Polygon polygon, Coordinate coordinate)
         {
-            List<double> areas = polygon2Ds.FindAll(x => x.Inside(point2D, tolerance)).ConvertAll(x => x.GetArea());
+            return SimplePointInAreaLocator.Locate(coordinate, polygon) == NetTopologySuite.Geometries.Location.Interior;
+        }
 
-            return areas.Count != 0 && areas.Max() - areas.Min() <= tolerance;
+        /// <summary>
+        /// Finds a face which covers an opening wider than the distance tolerance and is not the interior of that opening.
+        /// </summary>
+        private static int IndexOfFilled(Polygon opening, List<Face2D> face2Ds, double tolerance)
+        {
+            tolerance = System.Math.Max(tolerance, Tolerance.Distance);
+            if (!opening.IsValid || opening.Buffer(-tolerance / 2).IsEmpty)
+                return -1;
+
+            Coordinate coordinate = opening.InteriorPoint.Coordinate;
+            return face2Ds.FindIndex(x =>
+            {
+                Polygon polygon = x.ToNTS(Tolerance.MicroDistance);
+                return polygon.Area > opening.Area + (tolerance * opening.Length) && Inside(polygon, coordinate);
+            });
+        }
+
+        /// <summary>
+        /// Outline of the region enclosed by a line which touches or crosses itself. Spike without width encloses nothing, so it is
+        /// left out and the region stays as it is.
+        /// </summary>
+        /// <returns>Outline; null when the line does not enclose exactly one region wider than the distance tolerance.</returns>
+        private static LinearRing Outline(LinearRing linearRing, double tolerance)
+        {
+            tolerance = System.Math.Max(tolerance, Tolerance.Distance);
+
+            Polygon polygon = new Polygon(linearRing);
+            NetTopologySuite.Geometries.Geometry geometry = GeometryFixer.Fix(polygon);
+
+            Polygon result = null;
+            for (int i = 0; i < geometry.NumGeometries; i++)
+            {
+                if (geometry.GetGeometryN(i) is not Polygon polygon_Temp || polygon_Temp.Buffer(-tolerance / 2).IsEmpty)
+                    continue;
+
+                if (result != null)
+                    return null;
+
+                result = polygon_Temp;
+            }
+
+            //Line which crosses itself goes round a part of the region the other way or twice: area by the line is then not the area of the region
+            if (result == null || System.Math.Abs(result.Area - polygon.Area) > tolerance * linearRing.Length)
+                return null;
+
+            return result.ExteriorRing as LinearRing;
+        }
+
+        /// <summary>
+        /// Checks if nothing is left of a line which touches or crosses itself when the area inside shrinks by the given distance.
+        /// </summary>
+        private static bool Disappears(LinearRing linearRing, double distance)
+        {
+            return GeometryFixer.Fix(new Polygon(linearRing)).Buffer(-distance).IsEmpty;
+        }
+
+        /// <summary>
+        /// Offsets a closed outline and returns the regions it encloses afterwards, each with its own holes (a growing concave
+        /// outline can close on itself and enclose a region which is not part of it).
+        /// </summary>
+        /// <returns>Regions; empty when a shrinking outline has disappeared; null when the outline cannot be offset.</returns>
+        private static List<Polygon> OffsetPolygons(Polygon2D polygon2D, double offset, double tolerance)
+        {
+            LineString lineString = (polygon2D as ISegmentable2D)?.ToNTS(tolerance);
+            if (lineString is not LinearRing linearRing)
+                return null;
+
+            if (!new Polygon(linearRing).IsValid)
+            {
+                if (offset < 0 && Disappears(linearRing, -offset))
+                    return new List<Polygon>();
+
+                lineString = Outline(linearRing, tolerance);
+                if (lineString == null)
+                    return null;
+            }
+
+            List<LineString> lineStrings = OffsetLineStrings(lineString, offset, JoinStyle.Mitre, EndCapStyle.Square, tolerance, out NetTopologySuite.Geometries.Geometry geometry, out NetTopologySuite.Geometries.Geometry geometry_Offset);
+
+            //Offset has been calculated and there is nothing left
+            if (offset < 0 && geometry_Offset != null && geometry_Offset.IsEmpty)
+                return new List<Polygon>();
+
+            List<Polygon> result = new List<Polygon>();
+            if (lineStrings != null && lineStrings.Count != 0)
+            {
+                result = lineStrings.ConvertAll(x => x.ToSAM()).Segment2Ds().ToNTS_Polygons(tolerance) ?? result;
+
+                //Offset lines are all at the offset distance from the outline: a growing region contains the outline, a shrinking one is inside it
+                result.RemoveAll(x => offset < 0 ? !Inside((Polygon)geometry, x.InteriorPoint.Coordinate) : !x.Intersects(geometry));
+            }
+
+            //No calculated offset
+            if (geometry_Offset == null)
+                return result.Count == 0 ? null : result;
+
+            //Region lost above (ToNTS_Polygons leaves out areas below tolerance) is taken from the calculated offset, unless it is narrower than the distance tolerance
+            for (int i = 0; i < geometry_Offset.NumGeometries; i++)
+            {
+                if (geometry_Offset.GetGeometryN(i) is not Polygon polygon || result.Exists(x => Inside(x, polygon.InteriorPoint.Coordinate)))
+                    continue;
+
+                if (!polygon.Buffer(-tolerance / 2).IsEmpty)
+                    result.Add(polygon);
+            }
+
+            //Only a shrinking outline can disappear
+            return result.Count == 0 && offset >= 0 ? null : result;
         }
 
         public static List<Polygon2D> Offset(this Polygon2D polygon2D, double offset, double tolerance = Tolerance.MicroDistance)
@@ -319,85 +442,10 @@ namespace SAM.Geometry.Planar
                 return null;
             }
 
-            GeometryFactory geometryFactory = lineString.Factory;
-
-            PrecisionModel precisionModel = new PrecisionModel(1 / tolerance);
-
-            BufferParameters bufferParameters = new BufferParameters()
-            {
-                EndCapStyle = endCapStyle,
-                JoinStyle = joinStyle
-            };
-
-            NetTopologySuite.Geometries.Geometry geometry = lineString;
-            if (lineString is LinearRing)
-            {
-                geometry = new Polygon((LinearRing)lineString);
-            }
-
-            if (geometry == null || !geometry.IsValid)
-            {
-                return null;
-            }
-
-            List<LineString> lineStrings = null;
-
-            try
-            {
-                NetTopologySuite.Geometries.Geometry geometry_Temp = geometry.Buffer(offset, bufferParameters);
-                if (geometry_Temp.IsValid && !geometry_Temp.IsEmpty)
-                {
-                    lineStrings = new GeometryNoder(precisionModel).Node([geometry_Temp]).ToList();
-                }
-            }
-            catch
-            {
-                try
-                {
-                    BufferCurveSetBuilder bufferCurveSetBuilder = new BufferCurveSetBuilder(geometry, offset, precisionModel, geometry.Factory.ElevationModel, bufferParameters);
-                    IEnumerable<NetTopologySuite.Noding.ISegmentString> segmentStrings = segmentStrings = bufferCurveSetBuilder.GetCurves();
-
-                    lineStrings = new List<LineString>();
-                    foreach (NetTopologySuite.Noding.ISegmentString segmentString in segmentStrings)
-                    {
-                        NetTopologySuite.Noding.NodedSegmentString nodedSegmentString = segmentString as NetTopologySuite.Noding.NodedSegmentString;
-
-                        if (nodedSegmentString == null)
-                        {
-                            continue;
-                        }
-
-                        for (int i = 0; i < nodedSegmentString.Count - 1; i++)
-                        {
-                            lineStrings.Add(nodedSegmentString[i].ToGeometry(geometryFactory));
-                        }
-                    }
-
-                    lineStrings = new GeometryNoder(precisionModel).Node(lineStrings).ToList();
-                }
-                catch
-                {
-
-                }
-            }
-
+            List<LineString> lineStrings = OffsetLineStrings(lineString, offset, joinStyle, endCapStyle, tolerance, out NetTopologySuite.Geometries.Geometry _, out NetTopologySuite.Geometries.Geometry _);
             if (lineStrings == null || lineStrings.Count == 0)
             {
                 return null;
-            }
-
-            if (lineString.IsClosed)
-            {
-                double offset_Abs = System.Math.Abs(offset) - (tolerance * 10); // given tolerance has to be greater than input tolerance so multiply by 10
-
-                for (int i = lineStrings.Count - 1; i >= 0; i--)
-                {
-                    double distance = lineStrings[i].Distance(lineString);
-                    if (distance < offset_Abs)
-                    {
-                        lineStrings.RemoveAt(i);
-                    }
-                }
             }
 
             List<Polygon2D> result = new List<Polygon2D>();
@@ -465,7 +513,106 @@ namespace SAM.Geometry.Planar
             }
 
             return result;
+        }
 
+        /// <summary>
+        /// Calculates the lines at the offset distance from the given line or closed outline.
+        /// </summary>
+        /// <param name="geometry">Source geometry: polygon for a closed outline; null when it is invalid.</param>
+        /// <param name="geometry_Offset">Offset calculated by NetTopologySuite, empty when nothing is left; null when the calculation failed.</param>
+        /// <returns>Lines, null when there are none.</returns>
+        private static List<LineString> OffsetLineStrings(LineString lineString, double offset, JoinStyle joinStyle, EndCapStyle endCapStyle, double tolerance, out NetTopologySuite.Geometries.Geometry geometry, out NetTopologySuite.Geometries.Geometry geometry_Offset)
+        {
+            geometry_Offset = null;
+
+            GeometryFactory geometryFactory = lineString.Factory;
+
+            PrecisionModel precisionModel = new PrecisionModel(1 / tolerance);
+
+            BufferParameters bufferParameters = new BufferParameters()
+            {
+                EndCapStyle = endCapStyle,
+                JoinStyle = joinStyle
+            };
+
+            geometry = lineString;
+            if (lineString is LinearRing)
+            {
+                geometry = new Polygon((LinearRing)lineString);
+            }
+
+            if (!geometry.IsValid)
+            {
+                geometry = null;
+                return null;
+            }
+
+            List<LineString> lineStrings = null;
+
+            try
+            {
+                NetTopologySuite.Geometries.Geometry geometry_Temp = geometry.Buffer(offset, bufferParameters);
+                if (geometry_Temp.IsValid)
+                {
+                    geometry_Offset = geometry_Temp;
+                }
+
+                if (geometry_Temp.IsValid && !geometry_Temp.IsEmpty)
+                {
+                    lineStrings = new GeometryNoder(precisionModel).Node([geometry_Temp]).ToList();
+                }
+            }
+            catch
+            {
+                try
+                {
+                    BufferCurveSetBuilder bufferCurveSetBuilder = new BufferCurveSetBuilder(geometry, offset, precisionModel, geometry.Factory.ElevationModel, bufferParameters);
+                    IEnumerable<NetTopologySuite.Noding.ISegmentString> segmentStrings = segmentStrings = bufferCurveSetBuilder.GetCurves();
+
+                    lineStrings = new List<LineString>();
+                    foreach (NetTopologySuite.Noding.ISegmentString segmentString in segmentStrings)
+                    {
+                        NetTopologySuite.Noding.NodedSegmentString nodedSegmentString = segmentString as NetTopologySuite.Noding.NodedSegmentString;
+
+                        if (nodedSegmentString == null)
+                        {
+                            continue;
+                        }
+
+                        for (int i = 0; i < nodedSegmentString.Count - 1; i++)
+                        {
+                            lineStrings.Add(nodedSegmentString[i].ToGeometry(geometryFactory));
+                        }
+                    }
+
+                    lineStrings = new GeometryNoder(precisionModel).Node(lineStrings).ToList();
+                }
+                catch
+                {
+
+                }
+            }
+
+            if (lineStrings == null || lineStrings.Count == 0)
+            {
+                return null;
+            }
+
+            if (lineString.IsClosed)
+            {
+                double offset_Abs = System.Math.Abs(offset) - (tolerance * 10); // given tolerance has to be greater than input tolerance so multiply by 10
+
+                for (int i = lineStrings.Count - 1; i >= 0; i--)
+                {
+                    double distance = lineStrings[i].Distance(lineString);
+                    if (distance < offset_Abs)
+                    {
+                        lineStrings.RemoveAt(i);
+                    }
+                }
+            }
+
+            return lineStrings;
         }
 
 
