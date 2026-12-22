@@ -15,6 +15,21 @@ namespace SAM.Geometry.Planar
 {
     public static partial class Query
     {
+        /// <summary>
+        /// Offsets the edges of a face in its own plane. A positive offset grows the material: the external edge moves out
+        /// and every hole closes in by the same distance. A negative offset shrinks the material: the external edge moves in
+        /// and every hole opens up.
+        /// </summary>
+        /// <param name="face2D">Face2D to offset.</param>
+        /// <param name="offset">Offset distance, positive to grow the face and negative to shrink it.</param>
+        /// <param name="includeExternalEdge">False leaves the external edge where it is.</param>
+        /// <param name="includeInternalEdges">False leaves the holes where they are; the interior of each hole is then also returned as a face of its own.</param>
+        /// <param name="tolerance">Distance tolerance.</param>
+        /// <returns>
+        /// The offset faces. A hole that closes completely is dropped, holes that meet become one and a hole that reaches the
+        /// external edge cuts it. Null when an edge cannot be offset (for example a self-touching outline, which is invalid in
+        /// NetTopologySuite) or when nothing is left of the face; the original face is never returned in place of a result.
+        /// </returns>
         public static List<Face2D> Offset(this Face2D face2D, double offset, bool includeExternalEdge = true, bool includeInternalEdges = true, double tolerance = Tolerance.MicroDistance)
         {
             if (face2D == null)
@@ -24,46 +39,71 @@ namespace SAM.Geometry.Planar
             if (externalEdge == null)
                 return null;
 
-            List<IClosed2D> internalEdges = face2D.InternalEdge2Ds;
-
-            List<IClosed2D> externalEdges_Offset = new List<IClosed2D>() { externalEdge };
-            List<IClosed2D> internalEdges_Offset = internalEdges;
+            List<IClosed2D> edges = new List<IClosed2D>() { externalEdge };
 
             if (includeExternalEdge)
             {
-                if (externalEdge is Polygon2D)
-                {
-                    List<Polygon2D> polygon2Ds = Offset(Create.Polygon2D(externalEdge), offset, tolerance);
-                    if (polygon2Ds != null)
-                        externalEdges_Offset = new List<IClosed2D>(polygon2Ds);
-                }
+                List<Polygon2D> polygon2Ds = Offset(Create.Polygon2D(externalEdge), offset, tolerance);
+                if (polygon2Ds == null || polygon2Ds.Count == 0)
+                    return null;
+
+                edges = new List<IClosed2D>(polygon2Ds);
             }
 
-            if (externalEdges_Offset == null || externalEdges_Offset.Count == 0)
-                return null;
+            List<IClosed2D> internalEdges = face2D.InternalEdge2Ds;
+            if (internalEdges == null || internalEdges.Count == 0)
+                return Create.Face2Ds(edges);
 
-            if (includeInternalEdges)
+            if (!includeInternalEdges)
             {
-                if (internalEdges != null)
-                {
-                    internalEdges_Offset = new List<IClosed2D>();
-                    foreach (IClosed2D closed2D in internalEdges)
-                    {
-                        if (closed2D is Polygon2D)
-                        {
-                            List<Polygon2D> polygon2Ds = Offset(Create.Polygon2D(externalEdge), offset, tolerance);
-                            if (polygon2Ds != null)
-                                internalEdges_Offset.AddRange(polygon2Ds);
-                        }
-                    }
-                }
+                edges.AddRange(internalEdges);
+                return Create.Face2Ds(edges);
             }
 
-            List<IClosed2D> edges = new List<IClosed2D>(externalEdges_Offset);
-            if (internalEdges_Offset != null && internalEdges_Offset.Count != 0)
-                edges.AddRange(internalEdges_Offset);
+            List<IClosed2D> externalEdges_Offset = new List<IClosed2D>(edges);
+            List<List<Polygon2D>> holes = new List<List<Polygon2D>>();
+            foreach (IClosed2D internalEdge in internalEdges)
+            {
+                Polygon2D polygon2D = Create.Polygon2D(internalEdge);
 
-            return Create.Face2Ds(edges);
+                //Hole moves against the external edge
+                List<Polygon2D> polygon2Ds = Offset(polygon2D, -offset, tolerance);
+                if (polygon2Ds == null || polygon2Ds.Count == 0)
+                {
+                    //Only a valid hole that shrinks can close, any other hole without a result could not be offset
+                    if (offset > 0 && polygon2D != null && new Face2D(polygon2D).IsValidTopologically(tolerance))
+                        continue;
+
+                    return null;
+                }
+
+                holes.Add(polygon2Ds);
+                edges.AddRange(polygon2Ds);
+            }
+
+            List<Face2D> result = Create.Face2Ds(edges);
+            if (result == null || holes.Count == 0)
+                return result;
+
+            //Face2Ds returns every region bounded by the edges: keep only regions of the material
+            result.RemoveAll(x =>
+            {
+                Point2D point2D = x.GetInternalPoint2D(tolerance);
+                return point2D == null || !externalEdges_Offset.Exists(y => y.Inside(point2D, tolerance)) || holes.Exists(y => InsideHole(y, point2D, tolerance));
+            });
+
+            return result.Count == 0 ? null : result;
+        }
+
+        /// <summary>
+        /// Tests whether the point is inside a hole given by the loops of its offset. A concave hole that grows can close on
+        /// itself and enclose material: its offset then has a second loop inside the outer one, and a point inside both is not in the hole.
+        /// </summary>
+        private static bool InsideHole(List<Polygon2D> polygon2Ds, Point2D point2D, double tolerance)
+        {
+            List<double> areas = polygon2Ds.FindAll(x => x.Inside(point2D, tolerance)).ConvertAll(x => x.GetArea());
+
+            return areas.Count != 0 && areas.Max() - areas.Min() <= tolerance;
         }
 
         public static List<Polygon2D> Offset(this Polygon2D polygon2D, double offset, double tolerance = Tolerance.MicroDistance)

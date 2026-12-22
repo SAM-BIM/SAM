@@ -49,7 +49,8 @@ namespace SAM.Geometry.Planar
             List<Face2D> face2Ds_Offset = new List<Face2D>();
             foreach (Face2D face2D_Temp in face2Ds_Temp)
             {
-                List<Face2D> face2Ds_Offset_Temp = face2D_Temp.Offset(offset, true, false, tolerance_Distance);
+                //Face2D which cannot be offset stays as it is
+                List<Face2D> face2Ds_Offset_Temp = face2D_Temp.Offset(offset, true, false, tolerance_Distance) ?? new List<Face2D>() { face2D_Temp };
                 if (face2Ds_Offset_Temp != null && face2Ds_Offset_Temp.Count != 0)
                 {
                     face2Ds_Offset.AddRange(face2Ds_Offset_Temp);
