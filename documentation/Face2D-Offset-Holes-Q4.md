@@ -2,11 +2,11 @@
 
 ## Status
 
-Draft, SAM-BIM/SAM#248. Branch `claude/planar-offset-holes-and-failure-df78cf`, base `sow/2026-Q4` at `74c670199b454b7b1d60ebd0c2191dcf04f092d0`. Tested code and tests: `387a1681b8d88ada099e30474d2672eafd898a70`. Commits after it change this record only.
+Draft, SAM-BIM/SAM#248. Branch `claude/planar-offset-holes-and-failure-df78cf`, base `sow/2026-Q4` at `74c670199b454b7b1d60ebd0c2191dcf04f092d0`. Tested code and tests: `8b4bb44475103937d8b0eb7f058c27d9ca025b9f`. Commits after it change this record only.
 
-**SAM side:** ready for independent review.
+**SAM side:** reviewed independently on 2026-12-22; two more defects found and fixed (6 and 7 below).
 
-**Merge: blocked until a SAM_OCCT companion change is ready, owner decision.** SAM_OCCT `Extend3D` (`SnappedPanel.GrowOutward`) grows floor and roof caps with this method. SAM-BIM/SAM_OCCT#90, an equivalent fix closed on 2026-11-18, could not build Softhouse and had 28 new native failures. With this change Softhouse builds and there are 4 new native failures, but its rooms change, because the old defect was filling real stairs and hiding gaps in the source slabs. See "SAM_OCCT comparison" and "Companion change".
+**Merge: after SAM-BIM/SAM_OCCT#113, owner decision.** That draft PR is the companion change. With it SAM_OCCT gives the same results before and after this change: Softhouse keeps 59 rooms in both orders with its stairs open, and no native test newly fails. The rest of this paragraph and "SAM_OCCT comparison" describe this change **without** the companion, at `387a1681`. SAM_OCCT `Extend3D` (`SnappedPanel.GrowOutward`) grows floor and roof caps with this method. SAM-BIM/SAM_OCCT#90, an equivalent fix closed on 2026-11-18, could not build Softhouse and had 28 new native failures. With this change Softhouse builds and there are 4 new native failures, but its rooms change, because the old defect was filling real stairs and hiding gaps in the source slabs. See "SAM_OCCT comparison" and "Companion change".
 
 ## Defects
 
@@ -17,6 +17,8 @@ All in `Offset(this Face2D, double, bool, bool, double)`, `SAM/SAM.Geometry/Geom
 3. **Courtyard returned as material** (independent review). A concave external edge that closes on itself, such as a C-shape grown by 0.3 m, encloses a courtyard. The offset outline was reduced to loose loops, `Create.Face2Ds` returned every region they bound, and the courtyard came back as a second face. The first version of this PR had the same defect: it only looked at internal edges, and compared areas.
 4. **Surviving holes filled.** The first version took a hole for closed when `Area < tolerance`, an area compared with a distance: at 1e-6 a hole of 0.8 x 0.8 mm was closed. Conversion back to `Face2D` could also drop a hole (see "Pre-existing").
 5. `Rectangle2D` edges were skipped by an `is Polygon2D` test.
+6. **A hole that crosses itself vanished under a large offset** (independent review, `387a1681`): the check "nothing is left" ran before the check for a crossing. Now only a sliver narrower than the distance tolerance may vanish first; a crossing gives null at any offset.
+7. **A courtyard joined to the outline by a retraced line became material** (independent review, `387a1681`). Such an outline encloses a hole and is ambiguous: null.
 
 ## Decisions
 
@@ -63,7 +65,7 @@ dotnet test SAM/SAM.Tests/SAM.Tests.csproj -c Release --no-build --filter FullyQ
 dotnet test SAM/SAM.Tests/SAM.Tests.csproj -c Release --no-build
 ```
 
-- `Face2DOffsetTests`: 94 of 94. Full `SAM.Tests` at `387a1681`: **4,678 passed, 0 failed, 0 skipped**, run as ten disjoint filters.
+- At `8b4bb444`: `Face2DOffsetTests` 96 of 96; full `SAM.Tests` **4,680 passed, 0 failed, 0 skipped**, run as disjoint filters. The two new tests fail on `387a1681`.
 - Fail-first: 25 of the first 28 cases failed on the base. Of the topology cases added after the review, 27 of 85 failed on the first version of this PR. The spike cases (7) failed before the spike rule. Removing the check for lost openings fails 5.
 - 20,000 random faces (concave, with holes, moved, rotated, reversed) against an independent NetTopologySuite overlay: 1 hole lost (3 cm2 left; NetTopologySuite itself returns nothing for it) and 3 area differences of up to 0.004 m2 (see "Pre-existing"). No outline was wrongly reported as vanished among the convex ones. Before: about half were wrong.
 
@@ -83,6 +85,8 @@ dotnet test SAM/SAM.Tests/SAM.Tests.csproj -c Release --no-build
 | `SAM.Analytical.dll` | `7e952a25a9dcf907cc86b4109e8832e8b2f3bfdfe7b6e7c703b07215a456deb3` |
 
 ## SAM_OCCT comparison
+
+Without the companion change. With it, see `documentation/Cap-Openings-Air-Q4.md` in SAM-BIM/SAM_OCCT#113, which was tested with `8b4bb444`.
 
 Two isolated stacks on the same machine, 2026-12-22. Only the six SAM assemblies differ; SAM_OCCT, SAM_Solver, the native bridge, the OCCT runtime, fixtures, settings and resource libraries are the same files. The deployed SAM add-ins were not used or changed.
 
@@ -119,7 +123,9 @@ Softhouse was replayed in Rhino 9.1.26315.13001 (.NET 10.0.12). Each Softhouse p
 
 The comparison also found two faults in unpushed versions of this change, both corrected: null for every spike (22 newly failing tests, `Face3D-home` with 15 of 20 rooms), and a change to the shared `InternalPoint2D` that kept a sliver in another model. That change was removed.
 
-### Companion change (SAM_OCCT, needs owner approval)
+### Companion change (SAM_OCCT): done in SAM-BIM/SAM_OCCT#113
+
+Approved by the owner on 2026-12-22. The scope as it was proposed:
 
 A separate PR in SAM_OCCT, reviewed and merged together with this one. No tolerance in SAM should change to hide these cases.
 
@@ -158,6 +164,6 @@ Machine-local, not committed: scripts, TRX files, room lists and hashes in the s
 
 ## Next step
 
-Independent review of `387a1681`. Owner: approve the scope of the SAM_OCCT companion PR. Do not merge this one before that PR is ready.
+Owner: review SAM-BIM/SAM_OCCT#113 and merge it first, then this PR.
 
 Generated by Michal Dengusiak and CodeClaude
