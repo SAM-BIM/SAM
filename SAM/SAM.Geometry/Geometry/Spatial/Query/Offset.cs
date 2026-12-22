@@ -120,7 +120,8 @@ namespace SAM.Geometry.Spatial
 
                 if (!double.IsNaN(value))
                 {
-                    face3Ds_Offset = face3Ds.ElementAt(i).Offset(-value);
+                    //Value applies to the outline only (face3D without holes), holes do not take part in the frame
+                    face3Ds_Offset = face3D.Offset(-value);
 
                     if (face3Ds_Offset != null && face3Ds_Offset.Count != 0)
                     {

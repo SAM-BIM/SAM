@@ -116,8 +116,8 @@ namespace SAM.Analytical
 
                 Face2D face2D = tuple_Roof.Item1;
 
-                //Offseting Face2D to make sure it intersect with other roof panels
-                List<Face2D> face2Ds_Offset = face2D.Offset(1, true, false, tolerance_Distance);
+                //Offseting Face2D to make sure it intersect with other roof panels (Face2D which cannot be offset stays as it is)
+                List<Face2D> face2Ds_Offset = face2D.Offset(1, true, false, tolerance_Distance) ?? new List<Face2D>() { face2D };
                 foreach (Face2D face2D_Offset in face2Ds_Offset)
                 {
                     //Adding missing parts of Face2D resulting from shells section (union of shells) and roof face difference

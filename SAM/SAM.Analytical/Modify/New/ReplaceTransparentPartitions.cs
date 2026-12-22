@@ -79,7 +79,7 @@ namespace SAM.Analytical
                     }
                     else
                     {
-                        face3Ds = Geometry.Spatial.Query.Offset(face3D, offset, true, false, tolerance_Distance);
+                        face3Ds = Geometry.Spatial.Query.Offset(face3D, offset, true, false, tolerance_Distance) ?? new List<Geometry.Spatial.Face3D>() { face3D }; //Face3D which cannot be offset stays as it is
                     }
 
                     foreach (Geometry.Spatial.Face3D face3D_New in face3Ds)
