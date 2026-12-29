@@ -219,6 +219,12 @@ namespace SAM.Geometry.Grasshopper
                 }
             }
 
+            if (Query.TryGetTextDot(source, out TextDot textDot))
+            {
+                Value = Rhino.Convert.ToSAM(textDot.Point);
+                return true;
+            }
+
             if (source is Polyline)
             {
                 Value = Rhino.Convert.ToSAM((Polyline)source);
@@ -748,7 +754,7 @@ namespace SAM.Geometry.Grasshopper
     {
         public override Guid ComponentGuid => new Guid("b4f8eee5-8d45-4c52-b966-1be5efa7c1e6");
 
-        protected override System.Drawing.Bitmap Icon => Resources.SAM_Geometry;
+        protected override System.Drawing.Bitmap Icon => Resources.SAM_GH_Geometry;
 
         bool IGH_PreviewObject.Hidden { get; set; }
 

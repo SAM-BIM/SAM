@@ -1,0 +1,2 @@
+# Focused tests at cafe6655 (Release): ~SnapToJunctions | ~SnapGrid
+Passed!  - Failed:     0, Passed:    51, Skipped:     0, Total:    51, Duration: 924 ms - SAM.Tests.dll (net8.0)

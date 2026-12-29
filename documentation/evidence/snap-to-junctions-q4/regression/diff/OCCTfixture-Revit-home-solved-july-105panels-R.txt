@@ -1,0 +1,10 @@
+a: input 105 panels; output 80; collapsed 25
+b: input 105 panels; output 80; collapsed 25
+identical panels 78; changed or unmatched: a 2, b 2
+not simple: a 2, b 0
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 0.4470 holes 0.0000 vertices 5 NOT SIMPLE (edge 1 shorter than 1e-6 m) centroid (-2.850, -1.910, 0.045)
+  b Roof area 0.4470 holes 0.0000 vertices 4 simple centroid (-2.890, -2.022, 0.045)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 0.4470 holes 0.0000 vertices 5 NOT SIMPLE (edge 4 shorter than 1e-6 m) centroid (-2.850, -1.910, 2.650)
+  b Roof area 0.4470 holes 0.0000 vertices 4 simple centroid (-2.890, -2.022, 2.650)

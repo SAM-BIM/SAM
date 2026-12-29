@@ -1,0 +1,8 @@
+a: input 39 panels; output 37; collapsed 2
+b: input 39 panels; output 37; collapsed 2
+identical panels 36; changed or unmatched: a 1, b 1
+not simple: a 1, b 1
+net area Wall: a 646.6442 b 646.5514 (b-a -0.0928)
+CHANGED outline shift 1.060248 m, area b-a -0.0928 m2
+  a Wall area 53.7420 holes 0.0000 vertices 17 simple centroid (11.535, -0.229, 1.612)
+  b Wall area 53.6492 holes 0.0000 vertices 18 simple centroid (11.535, -0.292, 1.513)

@@ -1,0 +1,7 @@
+a: input 124 panels; output 124; collapsed 0
+b: input 124 panels; output 124; collapsed 0
+identical panels 123; changed or unmatched: a 1, b 1
+not simple: a 2, b 1
+net area Floor: a 58264.9167 b 202.0544 (b-a -58062.8623)
+ONLY IN a Floor area 58088.0342 holes 0.0000 vertices 14 NOT SIMPLE (edges 1 and 13 meet) centroid (-1.420, 36866.466, 3.000)
+ONLY IN b Floor area 25.1719 holes 0.0000 vertices 15 simple centroid (-1.531, 0.899, 3.000)

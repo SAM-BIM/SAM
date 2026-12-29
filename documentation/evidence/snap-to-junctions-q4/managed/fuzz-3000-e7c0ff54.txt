@@ -1,0 +1,58 @@
+# Second reviewer's 3000-seed random-floor regression (ReviewProbeR2Tests.R2_Fuzz, FUZZ_FIRST=1 FUZZ_COUNT=3000; 3 placements x every start x both windings)
+# be843c6b and cafe6655 results: reviewer's fuzz-be843c6b.txt / fuzz-76d99d0c.txt (notes folder); e7c0ff54 run here. Full outputs are machine-local (about 0.8 MB each).
+seeds fully valid (every variant ok): be843c6b 1550, cafe6655 1648, e7c0ff54 1669
+seeds with more than one outcome across variants: be843c6b 41, cafe6655 44, e7c0ff54 2
+valid single-outcome at cafe6655 but not at e7c0ff54: 0
+newly valid single-outcome at e7c0ff54: 21
+# seeds that differ between cafe6655 and e7c0ff54: seed | be843c6b distinct/notok | cafe6655 | e7c0ff54
+25 | 2/36 | 2/36 | 1/0
+65 | 2/96 | 3/96 | 1/96
+87 | 2/72 | 2/72 | 1/0
+119 | 2/90 | 2/90 | 1/90
+286 | 2/84 | 3/84 | 1/84
+296 | 2/66 | 2/66 | 1/66
+357 | 1/60 | 1/60 | 1/0
+372 | 2/90 | 3/90 | 1/90
+412 | 2/78 | 3/52 | 1/0
+592 | 2/60 | 2/60 | 1/60
+635 | 2/42 | 3/35 | 1/0
+695 | 3/84 | 3/84 | 1/84
+718 | 2/78 | 3/78 | 1/78
+787 | 2/66 | 2/66 | 1/0
+825 | 1/84 | 1/84 | 1/0
+907 | 2/84 | 2/84 | 1/0
+946 | 2/66 | 3/34 | 1/0
+968 | 2/78 | 2/78 | 1/78
+1239 | 2/66 | 3/61 | 1/0
+1268 | 2/90 | 2/90 | 1/90
+1343 | 2/84 | 2/84 | 1/84
+1359 | 2/60 | 3/40 | 1/0
+1547 | 2/90 | 3/90 | 1/90
+1599 | 2/72 | 3/36 | 1/0
+1652 | 2/78 | 3/65 | 1/0
+1720 | 2/66 | 2/66 | 1/66
+1816 | 2/60 | 2/60 | 1/60
+1898 | 2/78 | 2/26 | 1/0
+1999 | 1/78 | 1/78 | 1/0
+2016 | 2/66 | 3/44 | 1/0
+2033 | 2/60 | 3/60 | 1/60
+2104 | 2/48 | 3/48 | 1/48
+2191 | 2/84 | 2/84 | 1/84
+2195 | 2/78 | 2/78 | 1/78
+2365 | 2/96 | 3/96 | 1/96
+2378 | 2/72 | 2/72 | 1/72
+2434 | 2/72 | 3/60 | 1/0
+2497 | 2/66 | 2/66 | 1/66
+2535 | 2/54 | 2/54 | 1/54
+2559 | 2/90 | 2/90 | 1/90
+2570 | 2/84 | 2/84 | 1/84
+2600 | 1/78 | 1/78 | 1/0
+2710 | 2/90 | 3/90 | 1/90
+2833 | 1/48 | 1/48 | 1/0
+2884 | 1/54 | 2/45 | 1/0
+2910 | 2/66 | 2/33 | 1/0
+2956 | 1/48 | 1/48 | 1/48
+2970 | 2/48 | 3/48 | 1/48
+# seeds still with more than one outcome at e7c0ff54 (both invalid in every build; arms touching, review finding 2):
+1503 | 1/90 | 2/90 | 2/90
+2123 | 1/72 | 2/72 | 2/72

@@ -1,0 +1,22 @@
+model: 56 spaces (56 with a shell), 342 panels, Air panels 0
+== ID_surface738 x -6.64..-3.381 y -2.434..-0.681; 5 interior samples
+  above (z 3.775): Cell 27 5/5
+     Cell 27: faces 36, naked edges 0 (0 m), closed, volume 296.409 m3, box (-7.4,-6.618,0.025)-(-0.902,8.523,6.475)
+  below (z 3.175): Cell 27 5/5
+     Cell 27: faces 36, naked edges 0 (0 m), closed, volume 296.409 m3, box (-7.4,-6.618,0.025)-(-0.902,8.523,6.475)
+  shared boundary: none - above and below are ONE space (Cell 27); the stair is not a boundary
+  Air panels of the cluster in this rectangle: 0, area 0.0000 of 5.7141
+== ID_surface779 x 4.916..8.236 y -2.434..-0.704; 5 interior samples
+  above (z 3.775): Cell 2 5/5
+     Cell 2: faces 40, naked edges 0 (0 m), closed, volume 360.281 m3, box (4.656,-6.618,0.025)-(10.726,8.523,6.475)
+  below (z 3.175): Cell 2 5/5
+     Cell 2: faces 40, naked edges 0 (0 m), closed, volume 360.281 m3, box (4.656,-6.618,0.025)-(10.726,8.523,6.475)
+  shared boundary: none - above and below are ONE space (Cell 2); the stair is not a boundary
+  Air panels of the cluster in this rectangle: 0, area 0.0000 of 5.7423
+== ID_surface780 x 10.726..14.064 y -2.436..-0.666; 5 interior samples
+  above (z 3.775): Cell 1 5/5
+     Cell 1: faces 32, naked edges 0 (0 m), closed, volume 340.006 m3, box (10.572,-6.618,0.025)-(16.51,8.523,6.475)
+  below (z 3.175): Cell 1 5/5
+     Cell 1: faces 32, naked edges 0 (0 m), closed, volume 340.006 m3, box (10.572,-6.618,0.025)-(16.51,8.523,6.475)
+  shared boundary: none - above and below are ONE space (Cell 1); the stair is not a boundary
+  Air panels of the cluster in this rectangle: 0, area 0.0000 of 5.9072

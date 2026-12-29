@@ -1,0 +1,30 @@
+# f8f8eb64 vs e7c0ff54: '=' byte-identical, '*' differs (per-panel diff in diff/)
+* sam-models-04_Current_rebuild_sew-matched_11-spaces-F.txt
+* sam-models-04_Current_rebuild_sew-matched_11-spaces-R.txt
+* sam-models-05_Current_rebuild_GH-guard_14-spaces-F.txt
+* sam-models-05_Current_rebuild_GH-guard_14-spaces-R.txt
+* sam-models-06_Current_rebuild_direct_14-spaces-F.txt
+* sam-models-06_Current_rebuild_direct_14-spaces-R.txt
+* sam-models-07_July_rebuild_sew-matched_14-spaces-F.txt
+* sam-models-07_July_rebuild_sew-matched_14-spaces-R.txt
+* sam-models-08_Current_moved-0.5m_rebuild_sew-matched_13-spaces-F.txt
+* sam-models-08_Current_moved-0.5m_rebuild_sew-matched_13-spaces-R.txt
+= sam-models-09_Current_only_split-partition-pieces-F.txt
+= sam-models-09_Current_only_split-partition-pieces-R.txt
+= sam-models-10_July_only_whole-partitions-F.txt
+= sam-models-10_July_only_whole-partitions-R.txt
+* sam-models-restored-02_July_Solve3D-output_105-panels-F.txt
+* sam-models-restored-02_July_Solve3D-output_105-panels-R.txt
+* sam-models-restored-03_Current_Solve3D-output_131-panels-F.txt
+* sam-models-restored-03_Current_Solve3D-output_131-panels-R.txt
+
+# counts (F; R gives the same counts)
+sam-models-04_Current_rebuild_sew-matched_11-spaces                    input 72 panels; output 56; collapsed 16       -> output 57; collapsed 15
+sam-models-05_Current_rebuild_GH-guard_14-spaces                       input 79 panels; output 60; collapsed 19       -> output 61; collapsed 18
+sam-models-06_Current_rebuild_direct_14-spaces                         input 79 panels; output 60; collapsed 19       -> output 61; collapsed 18
+sam-models-07_July_rebuild_sew-matched_14-spaces                       input 74 panels; output 57; collapsed 17       -> output 58; collapsed 16
+sam-models-08_Current_moved-0.5m_rebuild_sew-matched_13-spaces         input 79 panels; output 60; collapsed 19       -> output 61; collapsed 18
+sam-models-09_Current_only_split-partition-pieces                      input 16 panels; output 16; collapsed 0        -> output 16; collapsed 0
+sam-models-10_July_only_whole-partitions                               input 8 panels; output 8; collapsed 0          -> output 8; collapsed 0
+sam-models-restored-02_July_Solve3D-output_105-panels                  input 105 panels; output 80; collapsed 25      -> output 80; collapsed 25
+sam-models-restored-03_Current_Solve3D-output_131-panels               input 131 panels; output 103; collapsed 28     -> output 104; collapsed 27

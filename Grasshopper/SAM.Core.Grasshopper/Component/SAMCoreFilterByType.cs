@@ -39,7 +39,7 @@ namespace SAM.Core.Grasshopper
         /// <summary>
         /// Provides an Icon for the component.
         /// </summary>
-        protected override System.Drawing.Bitmap Icon => Resources.SAM_Small3;
+        protected override System.Drawing.Bitmap Icon => Resources.SAM_GH_TypeFilter;
 
         public override bool Obsolete
         {
@@ -278,7 +278,7 @@ namespace SAM.Core.Grasshopper
 
         public virtual void OnSourceCodeClick(object sender = null, object e = null)
         {
-            Core.Query.StartProcess("https://github.com/HoareLea/SAM");
+            Core.Query.StartProcess("https://github.com/SAM-BIM/SAM");
         }
 
         public string ComponentVersion

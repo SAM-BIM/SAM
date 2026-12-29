@@ -1,0 +1,4 @@
+# M1-F run twice (M1-F, M1-Frep), same inputs and route
+zones csv identical apart from the zone GUID column: yes
+hourly csv byte-identical: yes
+tbd-surfaces listing byte-identical: yes

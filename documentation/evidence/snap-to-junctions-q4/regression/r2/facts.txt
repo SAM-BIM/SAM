@@ -1,0 +1,31 @@
+# Revit-home-panels: the three walls the base oscillates between (probe mode listpanels)
+e13d070e-f853-487b-b825-956fed97d6b2	Wall	9.9736 m2	centroid (-4.648, 4.575, 1.388)	6 vertices
+ea0a205b-7bd8-4d7d-bcf5-06bde9956561	Wall	1.8012 m2	centroid (-3.910, 4.575, 2.197)	4 vertices
+8efbe3f3-4155-484a-87a3-9171cdc065e5	Wall	1.8012 m2	centroid (-6.070, 4.575, 2.197)	4 vertices
+
+# per input: SNP003 count, SNP001 line, F vs R panels
+f8f8eb64 full: input 39 panels; output 39; collapsed 0; SNP003 1; Checked 39 panels for junctions: extended 0 edges and trimmed 0 edges (snap dist
+f8f8eb64 no-8efb: input 38 panels; output 38; collapsed 0; SNP003 1; Checked 38 panels for junctions: extended 0 edges and trimmed 0 edges (snap dist
+f8f8eb64 no-e13d: input 38 panels; output 38; collapsed 0; SNP003 0; Checked 38 panels for junctions: extended 36 edges and trimmed 68 edges (snap di
+f8f8eb64 no-ea0a: input 38 panels; output 37; collapsed 1; SNP003 0; Checked 38 panels for junctions: extended 37 edges and trimmed 71 edges (snap di
+f8f8eb64 no-all3: input 36 panels; output 36; collapsed 0; SNP003 0; Checked 36 panels for junctions: extended 36 edges and trimmed 66 edges (snap di
+012ff88a full: input 39 panels; output 37; collapsed 2; SNP003 0; Checked 39 panels for junctions: extended 37 edges and trimmed 74 edges (snap di
+012ff88a no-8efb: input 38 panels; output 37; collapsed 1; SNP003 0; Checked 38 panels for junctions: extended 37 edges and trimmed 71 edges (snap di
+012ff88a no-e13d: input 38 panels; output 38; collapsed 0; SNP003 0; Checked 38 panels for junctions: extended 36 edges and trimmed 68 edges (snap di
+012ff88a no-ea0a: input 38 panels; output 37; collapsed 1; SNP003 0; Checked 38 panels for junctions: extended 37 edges and trimmed 71 edges (snap di
+012ff88a no-all3: input 36 panels; output 36; collapsed 0; SNP003 0; Checked 36 panels for junctions: extended 36 edges and trimmed 66 edges (snap di
+e7c0ff54 full: input 39 panels; output 37; collapsed 2; SNP003 0; Checked 39 panels for junctions: extended 37 edges and trimmed 74 edges (snap di
+e7c0ff54 no-8efb: input 38 panels; output 37; collapsed 1; SNP003 0; Checked 38 panels for junctions: extended 37 edges and trimmed 71 edges (snap di
+e7c0ff54 no-e13d: input 38 panels; output 38; collapsed 0; SNP003 0; Checked 38 panels for junctions: extended 36 edges and trimmed 68 edges (snap di
+e7c0ff54 no-ea0a: input 38 panels; output 37; collapsed 1; SNP003 0; Checked 38 panels for junctions: extended 37 edges and trimmed 71 edges (snap di
+e7c0ff54 no-all3: input 36 panels; output 36; collapsed 0; SNP003 0; Checked 36 panels for junctions: extended 36 edges and trimmed 66 edges (snap di
+
+# spike vertices (1.635257643,4.574729448,4.15 -> 5.35) present in the 97.28 m2 wall
+f8f8eb64 full: 0
+f8f8eb64 no-e13d: 1
+f8f8eb64 no-ea0a: 1
+f8f8eb64 no-all3: 1
+e7c0ff54 full: 1
+e7c0ff54 no-e13d: 1
+e7c0ff54 no-ea0a: 1
+e7c0ff54 no-all3: 1

@@ -1,0 +1,53 @@
+base runs/base-B-F\model.json: 354 panels, area 2977.9311
+fix  runs/fix-B-F\model.json: 347 panels, area 2977.9311
+panel delta -7, area delta 0.0000
+changed keys 7: area conserved in 7, differs in 0
+  type Air: 3 -> 3 panels, area 17.3636 -> 17.3636
+  type FloorExposed: 20 -> 20 panels, area 355.1845 -> 355.1845
+  type FloorInternal: 91 -> 84 panels, area 510.9147 -> 510.9147
+  type Roof: 24 -> 24 panels, area 355.1845 -> 355.1845
+  type WallExternal: 60 -> 60 panels, area 682.4407 -> 682.4407
+  type WallInternal: 156 -> 156 panels, area 1056.8431 -> 1056.8431
+identical twins: 340; unmatched base 14, unmatched fix 7
+
+KEY FloorInternal SIM_INT_SLD_FLR plane n(0.000,0.000,1.000) d 3.475 :: {vol 12.332 min (-6.64,1.55,0.02) Tech-Electro 1 D110|z0.05} | {vol 39.323 min (-6.64,-0.68,3.47) Bed 1 1OG D204|z3.55}
+  base 2 panels 3.5745 m2 -> fix 1 panels 3.5745 m2  AREA CONSERVED
+    - base 3.3029 box (-6.6401,1.5549,3.4750)-(-3.4484,2.6751,3.4750) v6 h0
+    - base 0.2716 box (-3.9483,2.1265,3.4750)-(-3.4226,2.6751,3.4750) v4 h0
+    + fix  3.5745 box (-6.6401,1.5549,3.4750)-(-3.4226,2.6751,3.4750) v4 h0
+
+KEY FloorInternal SIM_INT_SLD_FLR plane n(0.000,0.000,1.000) d 3.475 :: {vol 216.913 min (-7.40,-6.62,0.02) Circulation 1 D103|z0.05 + Dining 1 D107|z0.05 + Kitchen 1 D105-6|z0.05} | {vol 31.601 min (-3.80,4.89,3.47) Bath 1 D202|z3.55}
+  base 2 panels 6.6653 m2 -> fix 1 panels 6.6653 m2  AREA CONSERVED
+    - base 5.5723 box (-3.2030,4.8889,3.4750)-(-0.9024,8.5229,3.4750) v8 h0
+    - base 1.0930 box (-3.3182,4.8889,3.4750)-(-2.8042,7.3305,3.4750) v4 h0
+    + fix  6.6653 box (-3.3182,4.8889,3.4750)-(-0.9024,8.5229,3.4750) v6 h0
+
+KEY FloorInternal SIM_INT_SLD_FLR plane n(0.000,0.000,1.000) d 3.475 :: {vol 216.913 min (-7.40,-6.62,0.02) Circulation 1 D103|z0.05 + Dining 1 D107|z0.05 + Kitchen 1 D105-6|z0.05} | {vol 39.323 min (-6.64,-0.68,3.47) Bed 1 1OG D204|z3.55}
+  base 4 panels 7.3804 m2 -> fix 3 panels 7.3804 m2  AREA CONSERVED
+    - base 0.0462 box (-3.4754,1.5549,3.4750)-(-3.3811,2.1265,3.4750) v4 h0
+    - base 0.0299 box (-3.4484,2.1249,3.4750)-(-3.3811,2.6751,3.4750) v4 h0
+    + fix  0.0761 box (-3.4754,1.5549,3.4750)-(-3.3811,2.6751,3.4750) v4 h0
+
+KEY FloorInternal SIM_INT_SLD_FLR plane n(0.000,0.000,1.000) d 3.475 :: {vol 216.913 min (-7.40,-6.62,0.02) Circulation 1 D103|z0.05 + Dining 1 D107|z0.05 + Kitchen 1 D105-6|z0.05} | {vol 79.389 min (-6.64,-2.89,3.47) Circulation 9 1OG D206|z3.55 + Kitchen 1 D105-6|z3.5}
+  base 2 panels 17.9172 m2 -> fix 1 panels 17.9172 m2  AREA CONSERVED
+    - base 16.4296 box (-6.6401,-2.8870,3.4750)-(-0.9024,4.8889,3.4750) v14 h0
+    - base 1.4876 box (-3.3811,2.1123,3.4750)-(-2.8200,4.8889,3.4750) v7 h0
+    + fix  17.9172 box (-6.6401,-2.8870,3.4750)-(-0.9024,4.8889,3.4750) v15 h0
+
+KEY FloorInternal SIM_INT_SLD_FLR plane n(0.000,0.000,1.000) d 3.475 :: {vol 31.601 min (-3.80,4.89,3.47) Bath 1 D202|z3.55} | {vol 67.694 min (-6.64,2.68,0.02) Carpark 1 D109|z0.05}
+  base 2 panels 2.0661 m2 -> fix 1 panels 2.0661 m2  AREA CONSERVED
+    - base 0.8453 box (-3.8011,5.2526,3.4750)-(-3.1468,8.5229,3.4750) v5 h0
+    - base 1.2208 box (-3.8011,4.8889,3.4750)-(-3.2030,7.3439,3.4750) v6 h0
+    + fix  2.0661 box (-3.8011,4.8889,3.4750)-(-3.1468,8.5229,3.4750) v5 h0
+
+KEY FloorInternal SIM_INT_SLD_FLR plane n(0.000,0.000,1.000) d 3.475 :: {vol 39.323 min (-6.64,-0.68,3.47) Bed 1 1OG D204|z3.55} | {vol 67.694 min (-6.64,2.68,0.02) Carpark 1 D109|z0.05}
+  base 2 panels 2.1529 m2 -> fix 1 panels 2.1529 m2  AREA CONSERVED
+    - base 1.8197 box (-6.6401,2.6751,3.4750)-(-3.8915,3.3410,3.4750) v4 h0
+    - base 0.3332 box (-3.9230,2.6751,3.4750)-(-3.3912,3.3410,3.4750) v4 h0
+    + fix  2.1529 box (-6.6401,2.6751,3.4750)-(-3.3912,3.3410,3.4750) v4 h0
+
+KEY FloorInternal SIM_INT_SLD_FLR plane n(0.000,0.000,1.000) d 3.475 :: {vol 43.677 min (-6.64,3.34,3.47) Bed 2 1OG D203|z3.55} | {vol 67.694 min (-6.64,2.68,0.02) Carpark 1 D109|z0.05}
+  base 2 panels 14.5579 m2 -> fix 1 panels 14.5579 m2  AREA CONSERVED
+    - base 13.8224 box (-6.6401,3.3410,3.4750)-(-3.8011,8.5229,3.4750) v9 h0
+    - base 0.7355 box (-3.8915,3.3410,3.4750)-(-3.3811,5.2526,3.4750) v6 h0
+    + fix  14.5579 box (-6.6401,3.3410,3.4750)-(-3.3811,8.5229,3.4750) v11 h0

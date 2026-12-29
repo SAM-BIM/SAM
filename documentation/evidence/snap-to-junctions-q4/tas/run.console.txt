@@ -1,0 +1,81 @@
+20:17:41 START M1-F prepare
+   spaces=49 panels=340 removed_spaces=10 adiabatic_panels=49 orphan_panels_removed=14 construction_fallbacks=14 aperture_fallbacks=0 opening_properties_copied=47 weather=DEU_Hamburg.101470_IWEC cdd=1 hdd=1
+20:17:44 START M1-F rotate
+   rotated 20 deg clockwise; first external wall normal now (0.940,-0.342)
+20:17:46 START M1-F inventory
+   ic Unoccupied and Unconditioned_v4.1.4: 4 spaces
+   weather=DEU_Hamburg.101470_IWEC 53.630001068115234,10
+20:17:47 START M1-F run
+     note: Aperture definitions: 3 aperture construction(s) are referenced by nothing but name no physical aperture, so they were KEPT as library definitions: Windows: g=0.54 U=0.6 -frame, Doors: Vehicle Door -pane, Doors: Vehicle Door -frame.
+     note: Aperture types: 100 TBD apertures seen, 100 matched to their SAM aperture, 53 with no OpeningProperties (no aperture control requested - valid for fixed windows and doors), 47 updated, 0 opening(s) requested an availability schedule, 0 of those read a schedule back off the TBD profile.
+20:21:04 START M1-F results
+   zones=49
+20:21:09 START M1-F surfaces
+     tbdLink         10.80 or= 290.0 inc=  90.0 BE='Internal Wall' BEType=1 ghost=0 -> 'SZ33 Bed 7 2OG D303'
+     tbdExposed      10.53 or=   0.0 inc=   0.0 BE='Dach' BEType=3 ghost=0 -> ''
+20:21:11 DONE M1-F
+20:21:11 START M2-F prepare
+   spaces=49 panels=333 removed_spaces=10 adiabatic_panels=49 orphan_panels_removed=14 construction_fallbacks=14 aperture_fallbacks=0 opening_properties_copied=47 weather=DEU_Hamburg.101470_IWEC cdd=1 hdd=1
+20:21:14 START M2-F rotate
+   rotated 20 deg clockwise; first external wall normal now (0.940,-0.342)
+20:21:17 START M2-F inventory
+   ic Unoccupied and Unconditioned_v4.1.4: 4 spaces
+   weather=DEU_Hamburg.101470_IWEC 53.630001068115234,10
+20:21:18 START M2-F run
+     note: Aperture definitions: 3 aperture construction(s) are referenced by nothing but name no physical aperture, so they were KEPT as library definitions: Windows: g=0.54 U=0.6 -frame, Doors: Vehicle Door -pane, Doors: Vehicle Door -frame.
+     note: Aperture types: 100 TBD apertures seen, 100 matched to their SAM aperture, 53 with no OpeningProperties (no aperture control requested - valid for fixed windows and doors), 47 updated, 0 opening(s) requested an availability schedule, 0 of those read a schedule back off the TBD profile.
+20:24:39 START M2-F results
+   zones=49
+20:24:43 START M2-F surfaces
+     tbdLink         10.80 or= 290.0 inc=  90.0 BE='Internal Wall' BEType=1 ghost=0 -> 'SZ33 Bed 7 2OG D303'
+     tbdExposed      10.53 or=   0.0 inc=   0.0 BE='Dach' BEType=3 ghost=0 -> ''
+20:24:45 DONE M2-F
+20:24:45 START M1-R prepare
+   spaces=49 panels=344 removed_spaces=10 adiabatic_panels=49 orphan_panels_removed=14 construction_fallbacks=13 aperture_fallbacks=0 opening_properties_copied=47 weather=DEU_Hamburg.101470_IWEC cdd=1 hdd=1
+20:24:48 START M1-R rotate
+   rotated 20 deg clockwise; first external wall normal now (-0.342,-0.940)
+20:24:50 START M1-R inventory
+   ic Unoccupied and Unconditioned_v4.1.4: 4 spaces
+   weather=DEU_Hamburg.101470_IWEC 53.630001068115234,10
+20:24:52 START M1-R run
+     note: Aperture definitions: 3 aperture construction(s) are referenced by nothing but name no physical aperture, so they were KEPT as library definitions: Windows: g=0.54 U=0.6 -frame, Doors: Vehicle Door -pane, Doors: Vehicle Door -frame.
+     note: Aperture types: 100 TBD apertures seen, 100 matched to their SAM aperture, 53 with no OpeningProperties (no aperture control requested - valid for fixed windows and doors), 47 updated, 0 opening(s) requested an availability schedule, 0 of those read a schedule back off the TBD profile.
+20:28:01 START M1-R results
+   zones=49
+20:28:04 START M1-R surfaces
+     tbdLink          1.25 or= 200.0 inc=  90.0 BE='Internal Wall' BEType=1 ghost=0 -> 'SZ33 Bed 7 2OG D303'
+     tbdExposed      10.53 or=   0.0 inc=   0.0 BE='Dach' BEType=3 ghost=0 -> ''
+20:28:06 DONE M1-R
+20:28:06 START M2-R prepare
+   spaces=49 panels=337 removed_spaces=10 adiabatic_panels=49 orphan_panels_removed=14 construction_fallbacks=13 aperture_fallbacks=0 opening_properties_copied=47 weather=DEU_Hamburg.101470_IWEC cdd=1 hdd=1
+20:28:09 START M2-R rotate
+   rotated 20 deg clockwise; first external wall normal now (-0.342,-0.940)
+20:28:11 START M2-R inventory
+   ic Unoccupied and Unconditioned_v4.1.4: 4 spaces
+   weather=DEU_Hamburg.101470_IWEC 53.630001068115234,10
+20:28:12 START M2-R run
+     note: Aperture definitions: 3 aperture construction(s) are referenced by nothing but name no physical aperture, so they were KEPT as library definitions: Windows: g=0.54 U=0.6 -frame, Doors: Vehicle Door -pane, Doors: Vehicle Door -frame.
+     note: Aperture types: 100 TBD apertures seen, 100 matched to their SAM aperture, 53 with no OpeningProperties (no aperture control requested - valid for fixed windows and doors), 47 updated, 0 opening(s) requested an availability schedule, 0 of those read a schedule back off the TBD profile.
+20:31:16 START M2-R results
+   zones=49
+20:31:19 START M2-R surfaces
+     tbdLink          1.25 or= 200.0 inc=  90.0 BE='Internal Wall' BEType=1 ghost=0 -> 'SZ33 Bed 7 2OG D303'
+     tbdExposed      10.53 or=   0.0 inc=   0.0 BE='Dach' BEType=3 ghost=0 -> ''
+20:31:22 DONE M2-R
+20:31:22 START M0-R prepare
+   spaces=48 panels=345 removed_spaces=10 adiabatic_panels=49 orphan_panels_removed=14 construction_fallbacks=14 aperture_fallbacks=0 opening_properties_copied=47 weather=DEU_Hamburg.101470_IWEC cdd=1 hdd=1
+20:31:24 START M0-R rotate
+   rotated 20 deg clockwise; first external wall normal now (-0.342,-0.940)
+20:31:26 START M0-R inventory
+   ic Unoccupied and Unconditioned_v4.1.4: 4 spaces
+   weather=DEU_Hamburg.101470_IWEC 53.630001068115234,10
+20:31:28 START M0-R run
+     note: Aperture definitions: 3 aperture construction(s) are referenced by nothing but name no physical aperture, so they were KEPT as library definitions: Windows: g=0.54 U=0.6 -frame, Doors: Vehicle Door -pane, Doors: Vehicle Door -frame.
+     note: Aperture types: 100 TBD apertures seen, 100 matched to their SAM aperture, 53 with no OpeningProperties (no aperture control requested - valid for fixed windows and doors), 47 updated, 0 opening(s) requested an availability schedule, 0 of those read a schedule back off the TBD profile.
+20:34:48 START M0-R results
+   zones=48
+20:34:54 START M0-R surfaces
+     tbdLink          1.25 or= 200.0 inc=  90.0 BE='Internal Wall' BEType=1 ghost=0 -> 'SZ33 Bed 7 2OG D303'
+     tbdExposed      10.53 or=   0.0 inc=   0.0 BE='Dach' BEType=3 ghost=0 -> ''
+20:34:56 DONE M0-R
+20:34:56 ALL DONE

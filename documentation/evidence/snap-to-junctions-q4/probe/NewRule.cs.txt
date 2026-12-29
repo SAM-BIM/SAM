@@ -1,0 +1,110 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using SAM.Geometry.Planar;
+
+// Candidate rules for the second review round of SAM#234 (findings 1 and 2), on the probe copy of Snap.
+//  fp  : fixed point of the be843c6b edge rule (rounds decided on the previous round's outline), exact tie -> both corners,
+//        then a stepped edge whose neighbouring moved lines cross is taken up (they meet at their crossing).
+//  fpn : fp without the take-up.
+//  pc  : per-corner: corner k is stepped when it lies past the far vertex's foot on either of its lines by more than its step.
+static partial class Program
+{
+    static double AlongOf(Point2D from, Point2D to, Vector2D d) => (to.X - from.X) * d.X + (to.Y - from.Y) * d.Y;
+
+    static List<Point2D> NewStep(List<Point2D> points, Point2D[] lp, Vector2D[] ld, List<Point2D> corners, double tol, string name)
+    {
+        int count = corners.Count;
+        var ends = new Point2D[count]; var starts = new Point2D[count];
+        for (int k = 0; k < count; k++)
+        {
+            int q = (k - 1 + count) % count;
+            ends[k] = Project(points[k], lp[q], ld[q]);
+            starts[k] = Project(points[k], lp[k], ld[k]);
+        }
+
+        var stepped = new bool[count];
+        if (Variant == "pc")
+        {
+            for (int k = 0; k < count; k++)
+            {
+                int q = (k - 1 + count) % count, g = (k + 1) % count;
+                double h = ends[k].Distance(starts[k]);
+                double outgoing = AlongOf(ends[g], corners[k], ld[k]);   // past the far vertex of edge k
+                double incoming = AlongOf(corners[k], starts[q], ld[q]); // before the start vertex of edge k-1
+                double over = Math.Max(outgoing, incoming);
+                if (over > tol && over > h) { stepped[k] = true; Log.Add($"pc vertex {k}: over {over:G6} > step {h:G6}"); }
+            }
+        }
+        else
+        {
+            int round = 0;
+            while (true)
+            {
+                round++;
+                var next = (bool[])stepped.Clone();
+                bool changed = false;
+                for (int e = 0; e < count; e++)
+                {
+                    int f = (e + 1) % count;
+                    Point2D from = stepped[e] ? starts[e] : corners[e], to = stepped[f] ? ends[f] : corners[f];
+                    double along = AlongOf(from, to, ld[e]);
+                    if (!(along < -tol)) continue;
+                    double de = stepped[e] ? double.NegativeInfinity : corners[e].Distance(points[e]);
+                    double df = stepped[f] ? double.NegativeInfinity : corners[f].Distance(points[f]);
+                    foreach (int r in new[] { e, f })
+                    {
+                        double own = r == e ? de : df, other = r == e ? df : de;
+                        if (stepped[r] || own < other) continue;
+                        double h = ends[r].Distance(starts[r]);
+                        if (-along > h)
+                        {
+                            if (!next[r]) { next[r] = true; changed = true; }
+                            Log.Add($"fp round {round} edge {e}: reversed {along:G6} -> step at vertex {r} ({h:G6}){(de == df ? " TIE" : "")}");
+                        }
+                        else Log.Add($"fp round {round} edge {e}: reversed {along:G6} not longer than step {h:G6} at {r}: kept");
+                    }
+                }
+                if (!changed) break;
+                if (round > 1) Log.Add($"fp ROUND{round} added steps");
+                stepped = next;
+            }
+        }
+
+        var takeUp = new Point2D[count];
+        if (Variant == "fp" && count >= 4)
+        {
+            var candidates = new List<int>();
+            var crossings = new Point2D[count];
+            for (int e = 0; e < count; e++)
+            {
+                int f = (e + 1) % count, q = (e - 1 + count) % count, g = (f + 1) % count;
+                if (!stepped[e] && !stepped[f]) continue;
+                Point2D a = stepped[q] ? starts[q] : corners[q], b = stepped[e] ? ends[e] : corners[e];
+                Point2D c = stepped[f] ? starts[f] : corners[f], d = stepped[g] ? ends[g] : corners[g];
+                if (!(Side(a, b, c) * Side(a, b, d) < 0 && Side(c, d, a) * Side(c, d, b) < 0)) continue;
+                double cross = ld[q].X * ld[f].Y - ld[q].Y * ld[f].X;
+                double s = ((lp[f].X - lp[q].X) * ld[f].Y - (lp[f].Y - lp[q].Y) * ld[f].X) / cross;
+                crossings[e] = lp[q].GetMoved(ld[q] * s);
+                candidates.Add(e);
+            }
+            foreach (int e in candidates)
+            {
+                bool conflict = candidates.Any(x => x != e && Math.Min((x - e + count) % count, (e - x + count) % count) <= 2);
+                Log.Add($"take-up edge {e} at ({crossings[e].X:G6},{crossings[e].Y:G6}){(conflict ? " CONFLICT: skipped" : "")}");
+                if (!conflict) takeUp[e] = crossings[e];
+            }
+        }
+
+        var result = new List<Point2D>();
+        for (int k = 0; k < count; k++)
+        {
+            int j = (k - 1 + count) % count;
+            if (takeUp[j] != null) continue;            // corner f of a taken-up edge
+            if (takeUp[k] != null) { result.Add(takeUp[k]); continue; }
+            if (stepped[k]) { result.Add(ends[k]); result.Add(starts[k]); Log.Add($"vertex {k}: step {ends[k].Distance(starts[k]):G6}"); }
+            else result.Add(corners[k]);
+        }
+        return result;
+    }
+}

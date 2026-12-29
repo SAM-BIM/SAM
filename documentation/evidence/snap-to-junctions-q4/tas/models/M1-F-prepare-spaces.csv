@@ -1,0 +1,60 @@
+cell,new_name,kind,internal_condition
+Cell 1,SZ38 Kitchen 4 A105-6,merged,"Dwell_DomKitchen_v4.1.4"
+Cell 2,SZ38 Dining 5 A206,merged,""
+Cell 3,SZ32 Kitchen 3 B105-6,merged,"Dwell_DomKitchen_v4.1.4"
+Cell 4,SZ32 Bed 5 1OG B204,merged,"Dwell_DomBed_v4.1.4"
+Cell 5,SZ51 Tech-Electro 4 A110,one-to-one,"Electro"
+Cell 6,SZ13 Carpark 4 A109,one-to-one,"Car park"
+Cell 7,SZ17 Bath 4 A202,one-to-one,"Dwell_DomBath_v4.1.4"
+Cell 8,SZ47 Toilet 4 A102,one-to-one,"Dwell_DomToilet_v4.1.4"
+Cell 9,Sliver 9,remove-sliver,
+Cell 10,SZ37 Kitchen 2 C105-6,merged,"Dwell_DomKitchen_v4.1.4"
+Cell 11,SZ30 Circulation 10 1OG C206,merged,"Dwell_DomCirculation_v4.1.4"
+Cell 12,SZ50 Tech-Electro 3 B110,one-to-one,"Electro"
+Cell 13,SZ12 Carpark 3 B109,one-to-one,"Car park"
+Cell 14,SZ16 Bath 3 B202,one-to-one,"Dwell_DomBath_v4.1.4"
+Cell 15,SZ54 Unoccupied and Unconditioned 3,one-to-one,"Unoccupied and Unconditioned_v4.1.4"
+Cell 16,SZ46 Toilet 3 B102,one-to-one,"Dwell_DomToilet_v4.1.4"
+Cell 17,SZ27 Bed 13 2OG A304,one-to-one,"Dwell_DomBed_v4.1.4"
+Cell 18,SZ25 Bed 11 2OG B304,one-to-one,"Dwell_DomBed_v4.1.4"
+Cell 19,SZ41 Circulation 7  2OG B301,one-to-one,"Dwell_DomCirculation_v4.1.4"
+Cell 20,Riser 20,remove-riser,
+Cell 21,Riser 21,remove-riser,
+Cell 22,SZ43 ,one-to-one,""
+Cell 23,SZ22 ,one-to-one,""
+Cell 24,SZ55 Unoccupied and Unconditioned 4,one-to-one,"Unoccupied and Unconditioned_v4.1.4"
+Cell 25,SZ21 Bath 8 2OG A302,one-to-one,"Dwell_DomBath_v4.1.4"
+Cell 26,SZ42 Circulation 8 A301,one-to-one,"Dwell_DomCirculation_v4.1.4"
+Cell 27,SZ24 Bed 10 2OG C305,one-to-one,"Dwell_DomBed_v4.1.4"
+Cell 28,SZ36 Circulation 9 1OG D206,merged,"Dwell_DomCirculation_v4.1.4"
+Cell 29,SZ36 Kitchen 1 D105-6,merged,"Dwell_DomKitchen_v4.1.4"
+Cell 30,SZ49 Tech-Electro 2 C110,one-to-one,"Electro"
+Cell 31,SZ11 Carpark 2 C109,one-to-one,"Car park"
+Cell 32,SZ15 Bath 2 C202,one-to-one,"Dwell_DomBath_v4.1.4"
+Cell 33,SZ53 Unoccupied and Unconditioned 2,one-to-one,"Unoccupied and Unconditioned_v4.1.4"
+Cell 34,SZ45 Toilet 2 C102,one-to-one,"Dwell_DomToilet_v4.1.4"
+Cell 35,Riser 35,remove-riser,
+Cell 36,SZ40 Circulation 6  2OG C301,one-to-one,"Dwell_DomCirculation_v4.1.4"
+Cell 37,SZ28 ,one-to-one,""
+Cell 38,SZ20 Bath 7 2OG B302,one-to-one,"Dwell_DomBath_v4.1.4"
+Cell 39,Riser 39,remove-riser,
+Cell 40,Riser 40,remove-riser,
+Cell 41,SZ26 Bed 12 2OG A303,one-to-one,"Dwell_DomBed_v4.1.4"
+Cell 42,Riser 42,remove-riser,
+Cell 43,SZ44 Toilet 1 D102,one-to-one,"Dwell_DomToilet_v4.1.4"
+Cell 44,SZ34 Bed 8 2OG D304,one-to-one,"Dwell_DomBed_v4.1.4"
+Cell 45,SZ39 Circulation 5  2OG D301,one-to-one,"Dwell_DomCirculation_v4.1.4"
+Cell 46,SZ23 Bed 1 1OG D204,one-to-one,"Dwell_DomBed_v4.1.4"
+Cell 47,SZ14 Bath 1 D202,one-to-one,"Dwell_DomBath_v4.1.4"
+Cell 48,SZ31 Bed 4 1OG C203,one-to-one,"Dwell_DomBed_v4.1.4"
+Cell 49,SZ19 Bath 6 2OG C302,one-to-one,"Dwell_DomBath_v4.1.4"
+Cell 50,Riser 50,remove-riser,
+Cell 51,SZ35 Bed 9 2OG C303,one-to-one,"Dwell_DomBed_v4.1.4"
+Cell 52,SZ52 Unoccupied and Unconditioned 1,one-to-one,"Unoccupied and Unconditioned_v4.1.4"
+Cell 53,SZ33 Bed 7 2OG D303,one-to-one,"Dwell_DomBed_v4.1.4"
+Cell 54,SZ29 Bed 2 1OG D203,one-to-one,"Dwell_DomBed_v4.1.4"
+Cell 55,SZ48 Tech-Electro 1 D110,one-to-one,"Electro"
+Cell 56,SZ10 Carpark 1 D109,one-to-one,"Car park"
+Cell 57,SZ18 Bath 5 2OG D302,one-to-one,"Dwell_DomBath_v4.1.4"
+Cell 58,Riser 58,remove-riser,
+Cell 59,Riser 59,remove-riser,

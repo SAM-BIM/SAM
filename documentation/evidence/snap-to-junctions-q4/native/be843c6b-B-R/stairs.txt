@@ -1,0 +1,35 @@
+model: 59 spaces (59 with a shell), 351 panels, Air panels 4
+  Air panel 3b1b7434 area 0.1333 z 3.475..3.475 x 10.726..13.394 y -2.436..-2.336 spaces [Cell 1, Cell 4]
+  Air panel b6c6a4cc area 5.7739 z 3.475..3.475 x 10.726..14.064 y -2.436..-0.666 spaces [Cell 1, Cell 4]
+  Air panel 71c790cc area 5.7423 z 3.475..3.475 x 4.916..8.236 y -2.434..-0.704 spaces [Cell 2, Cell 3]
+  Air panel 43c40c67 area 5.7141 z 3.475..3.475 x -6.64..-3.381 y -2.434..-0.681 spaces [Cell 30, Cell 32]
+== ID_surface738 x -6.64..-3.381 y -2.434..-0.681; 5 interior samples
+  above (z 3.775): Cell 32 5/5
+     Cell 32: faces 15, naked edges 0 (0 m), closed, volume 79.389 m3, box (-6.64,-2.887,3.475)-(-0.902,4.889,6.475)
+  below (z 3.175): Cell 30 5/5
+     Cell 30: faces 25, naked edges 0 (0 m), closed, volume 217.02 m3, box (-7.4,-6.618,0.025)-(-0.902,8.523,3.475)
+  panels relating Cell 32 and Cell 30: 2
+     FloorInternal SIM_INT_SLD_FLR area 17.9482 z 3.475..3.475 x -6.64..-0.902 y -2.887..4.889
+     Air (no construction) area 5.7141 z 3.475..3.475 x -6.64..-3.381 y -2.434..-0.681
+  Air panels of the cluster in this rectangle: 1, area 5.7141 of 5.7141
+== ID_surface779 x 4.916..8.236 y -2.434..-0.704; 5 interior samples
+  above (z 3.775): Cell 3 5/5
+     Cell 3: faces 23, naked edges 0 (0 m), closed, volume 152.762 m3, box (4.916,-2.887,3.475)-(10.726,6.013,6.475)
+  below (z 3.175): Cell 2 5/5
+     Cell 2: faces 23, naked edges 0 (0 m), closed, volume 207.519 m3, box (4.656,-6.618,0.025)-(10.726,8.523,3.475)
+  panels relating Cell 3 and Cell 2: 3
+     FloorInternal SIM_INT_SLD_FLR area 0.3079 z 3.475..3.475 x 10.162..10.726 y -2.887..-2.316
+     FloorInternal SIM_INT_SLD_FLR area 26.6955 z 3.475..3.475 x 4.916..10.726 y -2.887..6.013
+     Air (no construction) area 5.7423 z 3.475..3.475 x 4.916..8.236 y -2.434..-0.704
+  Air panels of the cluster in this rectangle: 1, area 5.7423 of 5.7423
+== ID_surface780 x 10.726..14.064 y -2.436..-0.666; 5 interior samples
+  above (z 3.775): Cell 4 5/5
+     Cell 4: faces 17, naked edges 0 (0 m), closed, volume 132.711 m3, box (10.726,-2.887,3.475)-(16.51,4.892,6.475)
+  below (z 3.175): Cell 1 5/5
+     Cell 1: faces 23, naked edges 0 (0 m), closed, volume 207.295 m3, box (10.572,-6.618,0.025)-(16.51,8.523,3.475)
+  panels relating Cell 4 and Cell 1: 4
+     FloorInternal SIM_INT_SLD_FLR area 2.4243 z 3.475..3.475 x 10.726..16.51 y -2.887..-2.436
+     Air (no construction) area 0.1333 z 3.475..3.475 x 10.726..13.394 y -2.436..-2.336
+     FloorInternal SIM_INT_SLD_FLR area 22.996 z 3.475..3.475 x 10.726..16.51 y -2.553..4.892
+     Air (no construction) area 5.7739 z 3.475..3.475 x 10.726..14.064 y -2.436..-0.666
+  Air panels of the cluster in this rectangle: 2, area 5.9072 of 5.9072

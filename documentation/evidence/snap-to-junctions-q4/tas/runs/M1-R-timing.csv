@@ -1,0 +1,26 @@
+step,milliseconds
+"Opening TBD file",597.7
+"Updating Weather Data",12.5
+"Updating HDD and CDD Day Types",320.4
+"Opening T3D file",4534.2
+"Importing gbXML",273.3
+"Updating T3D file",791.0
+"T3D to TBD -> Shading",46896.6
+"Opening TBD",458.4
+"Updating Facing External Elements",434.9
+"Assigning Adiabatic Constructions",54.7
+"Setting Adiabatic",2651.3
+"Updating Building Elements",1312.3
+"Updating Ids",5653.7
+"Reusing Aperture Definitions",1539.6
+"Updating Thermal Parameters",206.2
+"Updating Zones",50094.4
+"Adding Design Days",19.2
+"Creating Zone Groups",11.3
+"Updating Aperture Types",3841.4
+"Add IZAMs",459.1
+"Simulating Model",59088.9
+"Adding Results",5294.8
+"Updating Design Loads",809.4
+"Saving Model",976.4
+"TOTAL",186331.7

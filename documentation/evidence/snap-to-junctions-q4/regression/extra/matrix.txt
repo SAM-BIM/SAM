@@ -1,0 +1,138 @@
+# f8f8eb64 vs e7c0ff54: '=' byte-identical, '*' differs (per-panel diff in diff/)
+= 2026-05-19-MigrationTest_fullmodeltest-F.txt
+= 2026-05-19-MigrationTest_fullmodeltest-R.txt
+= 2026-05-27_GetShading_deltel-F.txt
+= 2026-05-27_GetShading_deltel-R.txt
+= 2026-06-11-SAM_OCCT-tests_faces3d-F.txt
+= 2026-06-11-SAM_OCCT-tests_faces3d-R.txt
+= 2026-06-11-SAM_OCCT-tests_shells-input-F.txt
+= 2026-06-11-SAM_OCCT-tests_shells-input-R.txt
+= 2026-06-11-SAM_OCCT-tests_shells-output-F.txt
+= 2026-06-11-SAM_OCCT-tests_shells-output-R.txt
+= 2026-06-11-SAM_OCCT-tests_shellsafterrepairfuzzyTo0.5-output-F.txt
+= 2026-06-11-SAM_OCCT-tests_shellsafterrepairfuzzyTo0.5-output-R.txt
+= 2026-06-17-Solver_After-AutoTuneSolver-F.txt
+= 2026-06-17-Solver_After-AutoTuneSolver-R.txt
+= 2026-06-17-Solver_Input-Panles2-F.txt
+= 2026-06-17-Solver_Input-Panles2-R.txt
+= 2026-06-17-Solver_Input-PanlesTwoLevelTilted-F.txt
+= 2026-06-17-Solver_Input-PanlesTwoLevelTilted-R.txt
+= 2026-06-17-Solver_Input-PanlesWholeLevel-F.txt
+= 2026-06-17-Solver_Input-PanlesWholeLevel-R.txt
+= 2026-06-17-Solver_Input-PanlesWholeLevelTilted-F.txt
+= 2026-06-17-Solver_Input-PanlesWholeLevelTilted-R.txt
+= 2026-06-17-Solver_Input-PanlesWholeLevelTopTowers-F.txt
+= 2026-06-17-Solver_Input-PanlesWholeLevelTopTowers-R.txt
+= 2026-06-17-Solver_OneLeveSimpleTestPanels-F.txt
+= 2026-06-17-Solver_OneLeveSimpleTestPanels-R.txt
+= 2026-06-17-Solver_Panels_BSA-roofs_Input-Bucket-F.txt
+= 2026-06-17-Solver_Panels_BSA-roofs_Input-Bucket-R.txt
+= 2026-06-17-Solver_Panels_BSA-roofs_Input-BucketMerge-F.txt
+= 2026-06-17-Solver_Panels_BSA-roofs_Input-BucketMerge-R.txt
+* 2026-06-17-Solver_Panels_BSA-roofs_Input-F.txt
+= 2026-06-17-Solver_Panels_BSA-roofs_Input-Filled-F.txt
+= 2026-06-17-Solver_Panels_BSA-roofs_Input-Filled-R.txt
+* 2026-06-17-Solver_Panels_BSA-roofs_Input-R.txt
+* 2026-06-17-Solver_Panels_BSA-roofs_Input-Solved3D-F.txt
+* 2026-06-17-Solver_Panels_BSA-roofs_Input-Solved3D-R.txt
+= 2026-06-17-Solver_Panels_BSA_Input-F.txt
+= 2026-06-17-Solver_Panels_BSA_Input-R.txt
+= 2026-06-17-Solver_Panels_tilted2spacesIssue-F.txt
+= 2026-06-17-Solver_Panels_tilted2spacesIssue-R.txt
+* 2026-06-17-Solver_Results-Panles2-F.txt
+* 2026-06-17-Solver_Results-Panles2-R.txt
+= 2026-06-17-Solver_Sample-Revit-Panels-F.txt
+= 2026-06-17-Solver_Sample-Revit-Panels-R.txt
+= 2026-06-17-Solver_Sample-Revit-Panels-Solved3D-F.txt
+= 2026-06-17-Solver_Sample-Revit-Panels-Solved3D-R.txt
+= 2026-06-17-Solver_TestPanels1-F.txt
+= 2026-06-17-Solver_TestPanels1-R.txt
+= 2026-06-17-Solver_input-F.txt
+= 2026-06-17-Solver_input-R.txt
+= 2026-06-17-Solver_two-panles-bucket-F.txt
+= 2026-06-17-Solver_two-panles-bucket-R.txt
+= 2026-06-18-TestOCCT_InputSpaces-Revit-F.txt
+= 2026-06-18-TestOCCT_InputSpaces-Revit-R.txt
+= 2026-06-18-TestOCCT_closed-mesh-F.txt
+= 2026-06-18-TestOCCT_closed-mesh-R.txt
+* 2026-06-18-TestOCCT_duck-AM-F.txt
+* 2026-06-18-TestOCCT_duck-AM-R.txt
+= 2026-06-18-TestOCCT_duck2-F.txt
+= 2026-06-18-TestOCCT_duck2-R.txt
+= 2026-06-28-IBPSA2027_HeatRevovery-Junctions-Plantroom-F.txt
+= 2026-06-28-IBPSA2027_HeatRevovery-Junctions-Plantroom-R.txt
+= 2026-07-15_PartO_000000_SAM_AnalyticalModel-It1a-futureZ1-F.txt
+= 2026-07-15_PartO_000000_SAM_AnalyticalModel-It1a-futureZ1-It3B-Bridge-F.txt
+= 2026-07-15_PartO_000000_SAM_AnalyticalModel-It1a-futureZ1-It3B-Bridge-R.txt
+= 2026-07-15_PartO_000000_SAM_AnalyticalModel-It1a-futureZ1-R.txt
+= 2026-07-15_PartO_SAM_zoningAM-CIBSEfuture-F.txt
+= 2026-07-15_PartO_SAM_zoningAM-CIBSEfuture-R.txt
+= 2026-07-15_PartO_SAM_zoningAM-CIBSEfutureZ1-F.txt
+= 2026-07-15_PartO_SAM_zoningAM-CIBSEfutureZ1-R.txt
+= 2026-07-15_PartO_SAM_zoningAM-CIBSEfutureZ1-test-F.txt
+= 2026-07-15_PartO_SAM_zoningAM-CIBSEfutureZ1-test-R.txt
+= 2026-07-15_PartO_SAM_zoningAM-F.txt
+= 2026-07-15_PartO_SAM_zoningAM-R.txt
+= 2026-07-15_PartO_SAM_zoningAM-test-F.txt
+= 2026-07-15_PartO_SAM_zoningAM-test-R.txt
+= 2026-10-12-flat_Iteration1a_tas_Michal-test-F.txt
+= 2026-10-12-flat_Iteration1a_tas_Michal-test-R.txt
+= 2026-10-12-flat_Iteration1a_tas_Michal-test.prepared-F.txt
+= 2026-10-12-flat_Iteration1a_tas_Michal-test.prepared-R.txt
+= 2026-10-12-flat_SAM_zoningAM-F.txt
+= 2026-10-12-flat_SAM_zoningAM-R.txt
+= 2026-10-24-OCCT-models_Generic-LShape-PitchedRoof_Generic-LShape-adjacencycluster-reference-F.txt
+= 2026-10-24-OCCT-models_Generic-LShape-PitchedRoof_Generic-LShape-adjacencycluster-reference-R.txt
+= 2026-10-24-OCCT-models_Validated-Generic-Examples-20261024_Generic-LShape-PitchedRoof-Audited_evaluator_reference-F.txt
+= 2026-10-24-OCCT-models_Validated-Generic-Examples-20261024_Generic-LShape-PitchedRoof-Audited_evaluator_reference-R.txt
+= 2026-10-24-OCCT-models_Validated-Generic-Examples-20261024_Generic-NarrowShaft_evaluator_reference-F.txt
+= 2026-10-24-OCCT-models_Validated-Generic-Examples-20261024_Generic-NarrowShaft_evaluator_reference-R.txt
+= 2026-10-24-OCCT-models_Validated-Generic-Examples-20261024_Generic-SplitLevels_evaluator_reference-F.txt
+= 2026-10-24-OCCT-models_Validated-Generic-Examples-20261024_Generic-SplitLevels_evaluator_reference-R.txt
+
+# counts (F; R gives the same counts)
+2026-05-19-MigrationTest_fullmodeltest                                 input 2828 panels; output 2827; collapsed 1    -> output 2827; collapsed 1
+2026-05-27_GetShading_deltel                                           input 39 panels; output 25; collapsed 14       -> output 25; collapsed 14
+2026-06-11-SAM_OCCT-tests_faces3d                                      input 0 panels; output 0; collapsed 0          -> output 0; collapsed 0
+2026-06-11-SAM_OCCT-tests_shells-input                                 input 0 panels; output 0; collapsed 0          -> output 0; collapsed 0
+2026-06-11-SAM_OCCT-tests_shells-output                                input 0 panels; output 0; collapsed 0          -> output 0; collapsed 0
+2026-06-11-SAM_OCCT-tests_shellsafterrepairfuzzyTo0.5-output           input 0 panels; output 0; collapsed 0          -> output 0; collapsed 0
+2026-06-17-Solver_After-AutoTuneSolver                                 input 990 panels; output 952; collapsed 38     -> output 952; collapsed 38
+2026-06-17-Solver_Input-Panles2                                        input 19 panels; output 19; collapsed 0        -> output 19; collapsed 0
+2026-06-17-Solver_Input-PanlesTwoLevelTilted                           input 287 panels; output 287; collapsed 0      -> output 287; collapsed 0
+2026-06-17-Solver_Input-PanlesWholeLevel                               input 148 panels; output 148; collapsed 0      -> output 148; collapsed 0
+2026-06-17-Solver_Input-PanlesWholeLevelTilted                         input 148 panels; output 148; collapsed 0      -> output 148; collapsed 0
+2026-06-17-Solver_Input-PanlesWholeLevelTopTowers                      input 215 panels; output 215; collapsed 0      -> output 215; collapsed 0
+2026-06-17-Solver_OneLeveSimpleTestPanels                              input 148 panels; output 148; collapsed 0      -> output 148; collapsed 0
+2026-06-17-Solver_Panels_BSA-roofs_Input-Bucket                        input 0 panels; output 0; collapsed 0          -> output 0; collapsed 0
+2026-06-17-Solver_Panels_BSA-roofs_Input-BucketMerge                   input 0 panels; output 0; collapsed 0          -> output 0; collapsed 0
+2026-06-17-Solver_Panels_BSA-roofs_Input-Filled                        input 0 panels; output 0; collapsed 0          -> output 0; collapsed 0
+2026-06-17-Solver_Panels_BSA-roofs_Input-Solved3D                      input 69 panels; output 57; collapsed 12       -> output 57; collapsed 12
+2026-06-17-Solver_Panels_BSA-roofs_Input                               input 170 panels; output 162; collapsed 8      -> output 162; collapsed 8
+2026-06-17-Solver_Panels_BSA_Input                                     input 132 panels; output 127; collapsed 5      -> output 127; collapsed 5
+2026-06-17-Solver_Panels_tilted2spacesIssue                            input 16 panels; output 16; collapsed 0        -> output 16; collapsed 0
+2026-06-17-Solver_Results-Panles2                                      input 16 panels; output 16; collapsed 0        -> output 16; collapsed 0
+2026-06-17-Solver_Sample-Revit-Panels-Solved3D                         input 6 panels; output 6; collapsed 0          -> output 6; collapsed 0
+2026-06-17-Solver_Sample-Revit-Panels                                  input 38 panels; output 38; collapsed 0        -> output 38; collapsed 0
+2026-06-17-Solver_TestPanels1                                          input 19 panels; output 19; collapsed 0        -> output 19; collapsed 0
+2026-06-17-Solver_input                                                input 1320 panels; output 1320; collapsed 0    -> output 1320; collapsed 0
+2026-06-17-Solver_two-panles-bucket                                    input 2 panels; output 2; collapsed 0          -> output 2; collapsed 0
+2026-06-18-TestOCCT_InputSpaces-Revit                                  input 0 panels; output 0; collapsed 0          -> output 0; collapsed 0
+2026-06-18-TestOCCT_closed-mesh                                        input 0 panels; output 0; collapsed 0          -> output 0; collapsed 0
+2026-06-18-TestOCCT_duck-AM                                            input 2930 panels; output 2930; collapsed 0    -> output 2930; collapsed 0
+2026-06-18-TestOCCT_duck2                                              input 4287 panels; output 4287; collapsed 0    -> output 4287; collapsed 0
+2026-06-28-IBPSA2027_HeatRevovery-Junctions-Plantroom                  input 0 panels; output 0; collapsed 0          -> output 0; collapsed 0
+2026-07-15_PartO_000000_SAM_AnalyticalModel-It1a-futureZ1-It3B-Bridge  input 50 panels; output 50; collapsed 0        -> output 50; collapsed 0
+2026-07-15_PartO_000000_SAM_AnalyticalModel-It1a-futureZ1              input 50 panels; output 50; collapsed 0        -> output 50; collapsed 0
+2026-07-15_PartO_SAM_zoningAM-CIBSEfuture                              input 50 panels; output 50; collapsed 0        -> output 50; collapsed 0
+2026-07-15_PartO_SAM_zoningAM-CIBSEfutureZ1-test                       input 50 panels; output 50; collapsed 0        -> output 50; collapsed 0
+2026-07-15_PartO_SAM_zoningAM-CIBSEfutureZ1                            input 50 panels; output 50; collapsed 0        -> output 50; collapsed 0
+2026-07-15_PartO_SAM_zoningAM-test                                     input 50 panels; output 50; collapsed 0        -> output 50; collapsed 0
+2026-07-15_PartO_SAM_zoningAM                                          input 50 panels; output 50; collapsed 0        -> output 50; collapsed 0
+2026-10-12-flat_Iteration1a_tas_Michal-test.prepared                   input 50 panels; output 50; collapsed 0        -> output 50; collapsed 0
+2026-10-12-flat_Iteration1a_tas_Michal-test                            input 50 panels; output 50; collapsed 0        -> output 50; collapsed 0
+2026-10-12-flat_SAM_zoningAM                                           input 50 panels; output 50; collapsed 0        -> output 50; collapsed 0
+2026-10-24-OCCT-models_Generic-LShape-PitchedRoof_Generic-LShape-adjacencycluster-reference input 19 panels; output 19; collapsed 0        -> output 19; collapsed 0
+2026-10-24-OCCT-models_Validated-Generic-Examples-20261024_Generic-LShape-PitchedRoof-Audited_evaluator_reference input 19 panels; output 19; collapsed 0        -> output 19; collapsed 0
+2026-10-24-OCCT-models_Validated-Generic-Examples-20261024_Generic-NarrowShaft_evaluator_reference input 16 panels; output 12; collapsed 4        -> output 12; collapsed 4
+2026-10-24-OCCT-models_Validated-Generic-Examples-20261024_Generic-SplitLevels_evaluator_reference input 12 panels; output 11; collapsed 1        -> output 11; collapsed 1

@@ -1,0 +1,91 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using SAM.Core;
+using SAM.Geometry.Planar;
+using SAM.Geometry.Spatial;
+using SAM.Analytical;
+
+// synth: the SnapToJunctionsCornerBacktrackTests scenes plus the proposed near-parallel scene, through the probe copy with
+// variants none and revs, every start vertex and winding; prints vertex count, area and crossings per variant.
+static partial class Program
+{
+    static Panel MakeP(string name, PanelType type, Face3D f) { var p = SAM.Analytical.Create.Panel(null, type, f); p.SetValue(PanelSourceParameter.SourceName, name); return p; }
+    static Panel WallP(string name, params Point3D[] pts) => MakeP(name, PanelType.Wall, new Face3D(new Polygon3D(pts.ToList())));
+    static List<Point3D> Rot(List<Point3D> p, int s) => p.Skip(s).Concat(p.Take(s)).ToList();
+
+    static List<Panel> BacktrackScene(double offset, int start, bool reversed)
+    {
+        double shift = offset / 2.55;
+        var outline = Rot(new List<Point3D> { new Point3D(2.0, 2.04, 0), new Point3D(1.8 + shift, 0, 0), new Point3D(0, 0, 0), new Point3D(0, 3, 0), new Point3D(1.6, 3, 0), new Point3D(1.6, 2.5, 0), new Point3D(2.0, 2.5, 0) }, start);
+        var hole = new List<Point3D> { new Point3D(0.5, 1.0, 0), new Point3D(1.0, 1.0, 0), new Point3D(1.0, 1.5, 0), new Point3D(0.5, 1.5, 0) };
+        if (reversed) { outline.Reverse(); hole.Reverse(); }
+        var f = Face3D.Create(new List<IClosedPlanar3D> { new Polygon3D(outline), new Polygon3D(hole) });
+        return new List<Panel>
+        {
+            MakeP("S", PanelType.Floor, f),
+            WallP("E", new Point3D(2.05, 1.9, 0), new Point3D(2.05, 2.55, 0), new Point3D(2.05, 2.55, 3), new Point3D(2.05, 1.9, 3)),
+            WallP("N", new Point3D(1.5, 2.55, 0), new Point3D(2.05, 2.55, 0), new Point3D(2.05, 2.55, 3), new Point3D(1.5, 2.55, 3)),
+            WallP("W", new Point3D(0, -0.05, 0), new Point3D(2.0, -0.05, 0), new Point3D(2.0, -0.05, 3), new Point3D(0, -0.05, 3)),
+        };
+    }
+
+    // Proposed fail-first scene (Softhouse #87 in miniature): the west boundary is two nearly collinear segments, S->M with
+    // slope 0.0065 and M->N with slope 0.047 (2.3 degrees apart). A skew wall parallel to M->N, 0.2 m west of it, covers only
+    // its northern part (as wall #173 does). Nothing else moves.
+    static readonly Point3D SynS = new Point3D(-0.01625, 0, 0), SynM = new Point3D(0, 2.5, 0), SynN = new Point3D(0.1175, 5, 0);
+    static List<Panel> NearParallelScene(int start, bool reversed, double move)
+    {
+        var outline = Rot(new List<Point3D> { SynS, new Point3D(3, 0, 0), new Point3D(3, 5, 0), SynN, SynM }, start);
+        if (reversed) outline.Reverse();
+        var u = new Vector3D(SynM, SynN).Unit; var n = new Vector3D(-u.Y, u.X, 0); // west of M->N
+        Point3D At(double y) { double s = (y - SynM.Y) / u.Y; return new Point3D(SynM.X + u.X * s + n.X * move, SynM.Y + u.Y * s + n.Y * move, 0); }
+        Point3D a = At(3.8), b = At(5.0);
+        return new List<Panel>
+        {
+            MakeP("S", PanelType.Floor, new Face3D(new Polygon3D(outline))),
+            WallP("K", a, b, new Point3D(b.X, b.Y, 3), new Point3D(a.X, a.Y, 3)),
+        };
+    }
+
+    static int Synth()
+    {
+        var scenes = new List<(string, Func<int, bool, List<Panel>>, int)>();
+        foreach (var o in new[] { 0.229e-6, 0.9e-6, 0.05e-6, 0.0, -0.5e-6, -3.737e-6, 0.01 }) scenes.Add(($"backtrack {o:G4}", (s, r) => BacktrackScene(o, s, r), 7));
+        foreach (var m in new[] { 0.2, 0.05 }) scenes.Add(($"near-parallel move {m}", (s, r) => NearParallelScene(s, r, m), 5));
+        foreach (var (name, make, nv) in scenes)
+            foreach (var v in new[] { "none", "revs" })
+            {
+                Variant = v;
+                var outcomes = new List<string>();
+                for (int s = 0; s < nv; s++) foreach (bool r in new[] { false, true })
+                {
+                    var panels = make(s, r);
+                    Log = new List<string>();
+                    var result = CopySnapAll(panels, out var collapsed);
+                    var floor = result.Find(x => x.Guid == panels[0].Guid);
+                    if (floor == null) { outcomes.Add("dropped"); continue; }
+                    var pts = ((ISegmentable3D)floor.GetFace3D().GetExternalEdge3D()).GetPoints();
+                    var bb = floor.GetFace3D().GetBoundingBox();
+                    outcomes.Add($"v{pts.Count} area {floor.GetArea():F6} maxY {bb.Max.Y:F4} minX {bb.Min.X:F4}{(Log.Any(x => x.Contains("CROSS")) ? " CROSS" : "")}{(Log.Any(x => x.Contains("-> step at")) ? " stepped" : "")}");
+                }
+                var distinct = outcomes.Distinct().ToList();
+                Console.WriteLine($"{name} [{v}]: {(distinct.Count == 1 ? "all 2x" + nv + " variants: " + distinct[0] : "DIFFER: " + string.Join(" | ", outcomes))}");
+            }
+        return 0;
+    }
+}
+static partial class Program
+{
+    static int SynthDebug(double move)
+    {
+        Variant = "none";
+        var panels = NearParallelScene(0, false, move);
+        Environment.SetEnvironmentVariable("PANEL", "S");
+        Log = new List<string>();
+        CopySnapAll(panels, out _);
+        foreach (var l in Log) Console.WriteLine(l);
+        var w = panels[1].GetFace3D(); Console.WriteLine($"K plane origin {w.GetPlane().Origin} normal {w.GetPlane().Normal}");
+        return 0;
+    }
+}

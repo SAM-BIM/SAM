@@ -1,0 +1,105 @@
+a: input 39 panels; output 39; collapsed 0
+b: input 39 panels; output 37; collapsed 2
+identical panels 5; changed or unmatched: a 34, b 32
+not simple: a 0, b 1
+net area Floor: a 34.3514 b 32.9762 (b-a -1.3752)
+net area Roof: a 709.5407 b 699.9910 (b-a -9.5497)
+net area Wall: a 661.0618 b 646.5514 (b-a -14.5104)
+CHANGED outline shift 0.275000 m, area b-a -1.3752 m2
+  a Floor area 16.1237 holes 0.0000 vertices 11 simple centroid (5.941, 0.100, 0.045)
+  b Floor area 14.7485 holes 0.0000 vertices 11 simple centroid (5.941, 0.200, 0.045)
+CHANGED outline shift 0.355317 m, area b-a -3.7069 m2
+  a Roof area 55.4850 holes 0.0000 vertices 6 simple centroid (1.719, 1.600, 0.045)
+  b Roof area 51.7782 holes 0.0000 vertices 6 simple centroid (1.794, 1.737, 0.045)
+CHANGED outline shift 0.159720 m, area b-a -0.4633 m2
+  a Roof area 7.8828 holes 0.0000 vertices 11 simple centroid (5.168, 1.235, 0.045)
+  b Roof area 7.4195 holes 0.0000 vertices 11 simple centroid (5.168, 1.206, 0.045)
+CHANGED outline shift 0.275000 m, area b-a -1.2100 m2
+  a Roof area 35.9126 holes 0.0000 vertices 8 simple centroid (8.173, 1.768, 0.045)
+  b Roof area 34.7026 holes 0.0000 vertices 8 simple centroid (8.173, 1.872, 0.045)
+CHANGED outline shift 0.225000 m, area b-a -1.0359 m2
+  a Roof area 104.0626 holes 0.0000 vertices 13 simple centroid (4.847, 1.332, 2.650)
+  b Roof area 103.0267 holes 0.0000 vertices 13 simple centroid (4.881, 1.341, 2.650)
+CHANGED outline shift 0.229427 m, area b-a -3.1336 m2
+  a Roof area 92.3100 holes 0.0000 vertices 4 simple centroid (2.835, -0.793, 5.895)
+  b Roof area 89.1764 holes 0.0000 vertices 4 simple centroid (2.912, -0.881, 5.821)
+CHANGED outline shift 0.175000 m, area b-a +0.0364 m2
+  a Wall area 4.2731 holes 0.0000 vertices 4 simple centroid (-4.477, -2.580, -0.567)
+  b Wall area 4.3095 holes 0.0000 vertices 4 simple centroid (-4.380, -2.580, -0.592)
+CHANGED outline shift 0.252351 m, area b-a -0.6361 m2
+  a Wall area 3.3125 holes 0.0000 vertices 4 simple centroid (7.133, 2.620, -0.567)
+  b Wall area 2.6764 holes 0.0000 vertices 4 simple centroid (7.086, 2.620, -0.592)
+CHANGED outline shift 0.225001 m, area b-a -0.4331 m2
+  a Wall area 19.0800 holes 0.0000 vertices 5 simple centroid (5.775, -1.375, -0.560)
+  b Wall area 18.6469 holes 0.0000 vertices 5 simple centroid (5.685, -1.375, -0.580)
+CHANGED outline shift 0.175000 m, area b-a +0.0844 m2
+  a Wall area 0.6084 holes 0.0000 vertices 4 simple centroid (-2.690, -2.037, -0.217)
+  b Wall area 0.6929 holes 0.0000 vertices 4 simple centroid (-2.690, -1.978, -0.242)
+CHANGED outline shift 0.182003 m, area b-a -0.8206 m2
+  a Wall area 9.0000 holes 0.0000 vertices 4 simple centroid (4.510, -1.550, -0.217)
+  b Wall area 8.1794 holes 0.0000 vertices 4 simple centroid (4.423, -1.550, -0.242)
+CHANGED outline shift 0.300000 m, area b-a -2.0959 m2
+  a Wall area 58.7104 holes 0.0000 vertices 23 simple centroid (-3.090, 0.799, 1.178)
+  b Wall area 56.6145 holes 0.0000 vertices 15 simple centroid (-3.090, 0.013, 1.625)
+CHANGED outline shift 0.274999 m, area b-a -4.1671 m2
+  a Wall area 42.2653 holes 0.0000 vertices 4 simple centroid (4.173, -1.375, 1.235)
+  b Wall area 38.0981 holes 0.0000 vertices 4 simple centroid (4.223, -1.375, 1.347)
+CHANGED outline shift 0.275000 m, area b-a -0.2067 m2
+  a Wall area 9.9736 holes 0.0000 vertices 6 simple centroid (-4.648, 4.575, 1.388)
+  b Wall area 9.7670 holes 0.0000 vertices 5 simple centroid (-4.785, 4.575, 1.854)
+CHANGED outline shift 0.205000 m, area b-a -1.6668 m2
+  a Wall area 55.3160 holes 0.0000 vertices 19 simple centroid (11.535, 0.312, 1.449)
+  b Wall area 53.6492 holes 0.0000 vertices 18 simple centroid (11.535, -0.292, 1.513)
+CHANGED outline shift 0.211009 m, area b-a +1.0745 m2
+  a Wall area 62.5402 holes 0.0000 vertices 5 simple centroid (2.842, -2.580, 2.163)
+  b Wall area 63.6148 holes 0.0000 vertices 5 simple centroid (2.760, -2.580, 2.256)
+CHANGED outline shift 0.045000 m, area b-a -0.0185 m2
+  a Wall area 1.8012 holes 0.0000 vertices 4 simple centroid (-6.070, -2.375, 2.197)
+  b Wall area 1.7828 holes 0.0000 vertices 4 simple centroid (-6.070, -2.375, 2.219)
+CHANGED outline shift 0.045000 m, area b-a -0.0185 m2
+  a Wall area 1.8012 holes 0.0000 vertices 4 simple centroid (-3.910, -2.375, 2.197)
+  b Wall area 1.7828 holes 0.0000 vertices 4 simple centroid (-3.910, -2.375, 2.219)
+CHANGED outline shift 0.045000 m, area b-a -0.0972 m2
+  a Wall area 9.4895 holes 0.0000 vertices 4 simple centroid (-4.990, -2.170, 2.197)
+  b Wall area 9.3923 holes 0.0000 vertices 4 simple centroid (-4.990, -2.170, 2.219)
+CHANGED outline shift 0.275000 m, area b-a -0.3967 m2
+  a Wall area 46.5512 holes 0.0000 vertices 8 simple centroid (8.135, 1.350, 3.178)
+  b Wall area 46.1544 holes 0.0000 vertices 7 simple centroid (8.135, 0.882, 3.225)
+CHANGED outline shift 0.275000 m, area b-a -0.6711 m2
+  a Wall area 20.6970 holes 0.0000 vertices 8 simple centroid (6.660, 2.620, 3.205)
+  b Wall area 20.0259 holes 0.0000 vertices 8 simple centroid (6.635, 2.620, 3.274)
+CHANGED outline shift 0.275000 m, area b-a -1.1413 m2
+  a Wall area 30.3822 holes 0.0000 vertices 6 simple centroid (6.036, 1.808, 3.287)
+  b Wall area 29.2409 holes 0.0000 vertices 5 simple centroid (6.036, 2.085, 3.454)
+CHANGED outline shift 0.275000 m, area b-a -0.4380 m2
+  a Wall area 19.9353 holes 0.0000 vertices 14 simple centroid (5.536, 0.425, 3.331)
+  b Wall area 19.4972 holes 0.0000 vertices 14 simple centroid (5.536, 0.425, 3.294)
+CHANGED outline shift 0.250000 m, area b-a +0.5943 m2
+  a Wall area 96.6883 holes 0.0000 vertices 42 simple centroid (4.088, 4.575, 3.370)
+  b Wall area 97.2825 holes 0.0000 vertices 33 NOT SIMPLE (edges 18 and 20 meet) centroid (3.725, 4.575, 3.613)
+CHANGED outline shift 0.274999 m, area b-a +0.3256 m2
+  a Wall area 17.1382 holes 0.0000 vertices 4 simple centroid (-4.990, -2.580, 3.950)
+  b Wall area 17.4638 holes 0.0000 vertices 4 simple centroid (-4.990, -2.580, 4.088)
+CHANGED outline shift 0.274999 m, area b-a -0.1797 m2
+  a Wall area 51.1599 holes 0.0000 vertices 4 simple centroid (4.235, 1.600, 4.069)
+  b Wall area 50.9802 holes 0.0000 vertices 4 simple centroid (4.235, 1.512, 4.207)
+CHANGED outline shift 0.274999 m, area b-a -0.2482 m2
+  a Wall area 7.7600 holes 0.0000 vertices 4 simple centroid (4.687, 1.029, 4.069)
+  b Wall area 7.5118 holes 0.0000 vertices 4 simple centroid (4.687, 1.029, 4.207)
+CHANGED outline shift 0.274999 m, area b-a -0.1661 m2
+  a Wall area 5.1934 holes 0.0000 vertices 4 simple centroid (5.138, 0.727, 4.069)
+  b Wall area 5.0273 holes 0.0000 vertices 4 simple centroid (5.138, 0.727, 4.207)
+CHANGED outline shift 0.274999 m, area b-a -0.3992 m2
+  a Wall area 12.4791 holes 0.0000 vertices 4 simple centroid (7.086, 1.150, 4.069)
+  b Wall area 12.0799 holes 0.0000 vertices 4 simple centroid (7.086, 1.150, 4.207)
+CHANGED outline shift 0.150000 m, area b-a +0.6577 m2
+  a Wall area 23.0732 holes 0.0000 vertices 6 simple centroid (1.635, 1.758, 4.781)
+  b Wall area 23.7309 holes 0.0000 vertices 6 simple centroid (1.635, 1.808, 4.798)
+CHANGED outline shift 0.150000 m, area b-a +0.3275 m2
+  a Wall area 29.5925 holes 0.0000 vertices 4 simple centroid (0.535, 1.100, 4.825)
+  b Wall area 29.9200 holes 0.0000 vertices 4 simple centroid (0.535, 1.175, 4.850)
+CHANGED outline shift 0.050000 m, area b-a -0.2075 m2
+  a Wall area 18.6376 holes 0.0000 vertices 8 simple centroid (3.635, 2.500, 4.979)
+  b Wall area 18.4301 holes 0.0000 vertices 8 simple centroid (3.635, 2.500, 4.991)
+ONLY IN a Wall area 1.8012 holes 0.0000 vertices 4 simple centroid (-3.910, 4.575, 2.197)
+ONLY IN a Wall area 1.8012 holes 0.0000 vertices 4 simple centroid (-6.070, 4.575, 2.197)

@@ -1,0 +1,6 @@
+scored 70  G1 47/47  G2 48/48  G3a 18/18
+  D Circulation 10 1OG C206|z3.55: not shared(2)
+  D Bed 3 1OG C205|z3.55: not shared(2) leak 15.333%
+  D Bed 13 2OG A304|z6.55: GOOD -
+  D Bath 7 2OG B302|z6.55: GOOD -
+  D Bed 11 2OG B304|z6.55: GOOD -

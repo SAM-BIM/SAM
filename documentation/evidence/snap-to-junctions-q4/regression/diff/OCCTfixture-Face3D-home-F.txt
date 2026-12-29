@@ -1,0 +1,31 @@
+a: input 124 panels; output 124; collapsed 0
+b: input 124 panels; output 124; collapsed 0
+identical panels 115; changed or unmatched: a 9, b 9
+not simple: a 10, b 1
+net area Floor: a 58264.9167 b 202.0544 (b-a -58062.8623)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Floor area 8.7500 holes 0.0000 vertices 6 NOT SIMPLE (edge 5 shorter than 1e-6 m) centroid (2.969, 2.050, 3.000)
+  b Floor area 8.7500 holes 0.0000 vertices 5 simple centroid (2.835, 2.375, 3.000)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Floor area 10.5039 holes 0.0000 vertices 9 NOT SIMPLE (edge 8 shorter than 1e-6 m) centroid (4.975, 2.747, 3.000)
+  b Floor area 10.5039 holes 0.0000 vertices 8 simple centroid (4.842, 3.037, 3.000)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 17.4146 holes 0.0000 vertices 5 NOT SIMPLE (edge 4 shorter than 1e-6 m) centroid (-1.640, -0.372, 6.248)
+  b Roof area 17.4146 holes 0.0000 vertices 4 simple centroid (-1.277, -0.740, 5.939)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Wall area 6.2973 holes 0.0000 vertices 5 NOT SIMPLE (edge 4 shorter than 1e-6 m) centroid (6.876, 2.825, 1.200)
+  b Wall area 6.2973 holes 0.0000 vertices 4 simple centroid (7.086, 2.825, 1.500)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Wall area 6.0476 holes 0.0000 vertices 5 NOT SIMPLE (edge 4 shorter than 1e-6 m) centroid (8.135, 2.018, 1.200)
+  b Wall area 6.0476 holes 0.0000 vertices 4 simple centroid (8.135, 1.817, 1.500)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Wall area 7.2000 holes 0.0000 vertices 7 NOT SIMPLE (edge 6 shorter than 1e-6 m) centroid (6.036, 1.969, 1.286)
+  b Wall area 7.2000 holes 0.0000 vertices 6 simple centroid (6.036, 1.826, 1.500)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Wall area 19.2000 holes 0.0000 vertices 9 NOT SIMPLE (edge 8 shorter than 1e-6 m) centroid (4.235, 1.257, 1.667)
+  b Wall area 19.2000 holes 0.0000 vertices 8 simple centroid (4.235, 1.615, 1.500)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Wall area 21.6571 holes 0.0000 vertices 9 NOT SIMPLE (edge 8 shorter than 1e-6 m) centroid (11.535, 0.804, 4.304)
+  b Wall area 21.6571 holes 0.0000 vertices 8 simple centroid (11.535, 0.767, 3.907)
+ONLY IN a Floor area 58088.0342 holes 0.0000 vertices 14 NOT SIMPLE (edges 1 and 13 meet) centroid (-1.420, 36866.466, 3.000)
+ONLY IN b Floor area 25.1719 holes 0.0000 vertices 15 simple centroid (-1.531, 0.899, 3.000)

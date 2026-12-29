@@ -1,0 +1,45 @@
+2026-05-19-MigrationTest_fullmodeltest	panels	Documents/SAM_daily/2026-05-19-MigrationTest/fullmodeltest.sam
+2026-05-27_GetShading_deltel	panels	Documents/SAM_daily/2026-05-27 GetShading/deltel.sam
+2026-06-11-SAM_OCCT-tests_faces3d	panels	Documents/SAM_daily/2026-06-11-SAM_OCCT-tests/faces3d.sam
+2026-06-11-SAM_OCCT-tests_shells-input	panels	Documents/SAM_daily/2026-06-11-SAM_OCCT-tests/shells-input.sam
+2026-06-11-SAM_OCCT-tests_shells-output	panels	Documents/SAM_daily/2026-06-11-SAM_OCCT-tests/shells-output.sam
+2026-06-11-SAM_OCCT-tests_shellsafterrepairfuzzyTo0.5-output	panels	Documents/SAM_daily/2026-06-11-SAM_OCCT-tests/shellsafterrepairfuzzyTo0.5-output.sam
+2026-06-17-Solver_After-AutoTuneSolver	panels	Documents/SAM_daily/2026-06-17-Solver/After-AutoTuneSolver.sam
+2026-06-17-Solver_Input-Panles2	panels	Documents/SAM_daily/2026-06-17-Solver/Input-Panles2.sam
+2026-06-17-Solver_Input-PanlesTwoLevelTilted	panels	Documents/SAM_daily/2026-06-17-Solver/Input-PanlesTwoLevelTilted.sam
+2026-06-17-Solver_Input-PanlesWholeLevel	panels	Documents/SAM_daily/2026-06-17-Solver/Input-PanlesWholeLevel.sam
+2026-06-17-Solver_Input-PanlesWholeLevelTilted	panels	Documents/SAM_daily/2026-06-17-Solver/Input-PanlesWholeLevelTilted.sam
+2026-06-17-Solver_Input-PanlesWholeLevelTopTowers	panels	Documents/SAM_daily/2026-06-17-Solver/Input-PanlesWholeLevelTopTowers.sam
+2026-06-17-Solver_OneLeveSimpleTestPanels	panels	Documents/SAM_daily/2026-06-17-Solver/OneLeveSimpleTestPanels.sam
+2026-06-17-Solver_Panels_BSA-roofs_Input-Bucket	panels	Documents/SAM_daily/2026-06-17-Solver/Panels_BSA-roofs_Input-Bucket.sam
+2026-06-17-Solver_Panels_BSA-roofs_Input-BucketMerge	panels	Documents/SAM_daily/2026-06-17-Solver/Panels_BSA-roofs_Input-BucketMerge.sam
+2026-06-17-Solver_Panels_BSA-roofs_Input-Filled	panels	Documents/SAM_daily/2026-06-17-Solver/Panels_BSA-roofs_Input-Filled.sam
+2026-06-17-Solver_Panels_BSA-roofs_Input-Solved3D	panels	Documents/SAM_daily/2026-06-17-Solver/Panels_BSA-roofs_Input-Solved3D.sam
+2026-06-17-Solver_Panels_BSA-roofs_Input	panels	Documents/SAM_daily/2026-06-17-Solver/Panels_BSA-roofs_Input.sam
+2026-06-17-Solver_Panels_BSA_Input	panels	Documents/SAM_daily/2026-06-17-Solver/Panels_BSA_Input.sam
+2026-06-17-Solver_Panels_tilted2spacesIssue	panels	Documents/SAM_daily/2026-06-17-Solver/Panels_tilted2spacesIssue.sam
+2026-06-17-Solver_Results-Panles2	panels	Documents/SAM_daily/2026-06-17-Solver/Results-Panles2.sam
+2026-06-17-Solver_Sample-Revit-Panels-Solved3D	panels	Documents/SAM_daily/2026-06-17-Solver/Sample-Revit-Panels-Solved3D.sam
+2026-06-17-Solver_Sample-Revit-Panels	panels	Documents/SAM_daily/2026-06-17-Solver/Sample-Revit-Panels.sam
+2026-06-17-Solver_TestPanels1	panels	Documents/SAM_daily/2026-06-17-Solver/TestPanels1.sam
+2026-06-17-Solver_input	panels	Documents/SAM_daily/2026-06-17-Solver/input.sam
+2026-06-17-Solver_two-panles-bucket	panels	Documents/SAM_daily/2026-06-17-Solver/two-panles-bucket.sam
+2026-06-18-TestOCCT_InputSpaces-Revit	panels	Documents/SAM_daily/2026-06-18-TestOCCT/InputSpaces-Revit.sam
+2026-06-18-TestOCCT_closed-mesh	panels	Documents/SAM_daily/2026-06-18-TestOCCT/closed-mesh.sam
+2026-06-18-TestOCCT_duck-AM	panels	Documents/SAM_daily/2026-06-18-TestOCCT/duck-AM.sam
+2026-06-18-TestOCCT_duck2	panels	Documents/SAM_daily/2026-06-18-TestOCCT/duck2.sam
+2026-06-28-IBPSA2027_HeatRevovery-Junctions-Plantroom	panels	Documents/SAM_daily/2026-06-28-IBPSA2027/HeatRevovery-Junctions-Plantroom.sam
+2026-07-15_PartO_000000_SAM_AnalyticalModel-It1a-futureZ1-It3B-Bridge	panels	Documents/SAM_daily/2026-07-15 PartO/000000_SAM_AnalyticalModel-It1a-futureZ1-It3B-Bridge.sam
+2026-07-15_PartO_000000_SAM_AnalyticalModel-It1a-futureZ1	panels	Documents/SAM_daily/2026-07-15 PartO/000000_SAM_AnalyticalModel-It1a-futureZ1.sam
+2026-07-15_PartO_SAM_zoningAM-CIBSEfuture	panels	Documents/SAM_daily/2026-07-15 PartO/SAM_zoningAM-CIBSEfuture.sam
+2026-07-15_PartO_SAM_zoningAM-CIBSEfutureZ1-test	panels	Documents/SAM_daily/2026-07-15 PartO/SAM_zoningAM-CIBSEfutureZ1-test.sam
+2026-07-15_PartO_SAM_zoningAM-CIBSEfutureZ1	panels	Documents/SAM_daily/2026-07-15 PartO/SAM_zoningAM-CIBSEfutureZ1.sam
+2026-07-15_PartO_SAM_zoningAM-test	panels	Documents/SAM_daily/2026-07-15 PartO/SAM_zoningAM-test.sam
+2026-07-15_PartO_SAM_zoningAM	panels	Documents/SAM_daily/2026-07-15 PartO/SAM_zoningAM.sam
+2026-10-12-flat_Iteration1a_tas_Michal-test.prepared	panels	Documents/SAM_daily/2026-10-12-flat/Iteration1a/tas/Michal-test.prepared.sam
+2026-10-12-flat_Iteration1a_tas_Michal-test	panels	Documents/SAM_daily/2026-10-12-flat/Iteration1a/tas/Michal-test.sam
+2026-10-12-flat_SAM_zoningAM	panels	Documents/SAM_daily/2026-10-12-flat/SAM_zoningAM.sam
+2026-10-24-OCCT-models_Generic-LShape-PitchedRoof_Generic-LShape-adjacencycluster-reference	panels	Documents/SAM_daily/2026-10-24-OCCT-models/Generic-LShape-PitchedRoof/Generic-LShape-adjacencycluster-reference.sam
+2026-10-24-OCCT-models_Validated-Generic-Examples-20261024_Generic-LShape-PitchedRoof-Audited_evaluator_reference	panels	Documents/SAM_daily/2026-10-24-OCCT-models/Validated-Generic-Examples-20261024/Generic-LShape-PitchedRoof-Audited/evaluator/reference.sam
+2026-10-24-OCCT-models_Validated-Generic-Examples-20261024_Generic-NarrowShaft_evaluator_reference	panels	Documents/SAM_daily/2026-10-24-OCCT-models/Validated-Generic-Examples-20261024/Generic-NarrowShaft/evaluator/reference.sam
+2026-10-24-OCCT-models_Validated-Generic-Examples-20261024_Generic-SplitLevels_evaluator_reference	panels	Documents/SAM_daily/2026-10-24-OCCT-models/Validated-Generic-Examples-20261024/Generic-SplitLevels/evaluator/reference.sam

@@ -27,7 +27,7 @@ namespace SAM.Analytical.Grasshopper
         /// <summary>
         /// Provides an Icon for the component.
         /// </summary>
-        protected override System.Drawing.Bitmap Icon => Core.Convert.ToBitmap(Resources.SAM_Small);
+        protected override System.Drawing.Bitmap Icon => Core.Convert.ToBitmap(Resources.SAM_GH_PanelCreate);
 
         /// <summary>
         /// Initializes a new instance of the SAM_point3D class.
@@ -148,6 +148,16 @@ namespace SAM.Analytical.Grasshopper
                 object @object = null;
                 if (dataAccess.GetData(index, ref @object))
                 {
+                    // Rhino geometry is converted without scaling and SAM is in metres: say so when they differ.
+                    if (@object is global::Grasshopper.Kernel.Types.IGH_GeometricGoo)
+                    {
+                        string unitsWarning = Geometry.Rhino.Query.ModelUnitsWarning();
+                        if (unitsWarning != null)
+                        {
+                            AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, unitsWarning);
+                        }
+                    }
+
                     if (!Query.TryConvertToPanelGeometries(@object, out geometry3Ds, simplify))
                     {
                         geometry3Ds = null;

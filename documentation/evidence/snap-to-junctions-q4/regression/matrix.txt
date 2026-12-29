@@ -1,0 +1,130 @@
+# f8f8eb64 (pre-PR base) vs e7c0ff54 (tested content), regress output per input and order
+# '=' byte-identical, '*' differs. Step columns: change from the previous build (012ff88a from f8f8eb64, etc.), only run for inputs that differ
+= Dec02-model-F.txt
+= Dec02-model-R.txt
+= Dec02-model-change-F.txt
+= Dec02-model-change-R.txt
+* Dec02-model-change1-F.txt                                012ff88a* be843c6b= cafe6655= e7c0ff54=
+* Dec02-model-change1-R.txt                                012ff88a* be843c6b= cafe6655= e7c0ff54=
+= Generic-LShape-panel-input-F.txt
+= Generic-LShape-panel-input-R.txt
+= MissingWalls-Debug-SAMOCCT.MergeSmallSpaces-F.txt
+= MissingWalls-Debug-SAMOCCT.MergeSmallSpaces-R.txt
+= MissingWalls-Input-Panels-Test0-3spaces-F.txt
+= MissingWalls-Input-Panels-Test0-3spaces-R.txt
+= MissingWalls-Input-Panels-Test0a-3spaces-F.txt
+= MissingWalls-Input-Panels-Test0a-3spaces-R.txt
+= MissingWalls-Input-Panels-Test1-F.txt
+= MissingWalls-Input-Panels-Test1-R.txt
+= MissingWalls-Input-Panels-Test2-F.txt
+= MissingWalls-Input-Panels-Test2-R.txt
+= MissingWalls-Panels-8SpacesModel-F.txt
+= MissingWalls-Panels-8SpacesModel-R.txt
+= MissingWalls-Panels-9SpacesModel-F.txt
+= MissingWalls-Panels-9SpacesModel-R.txt
+= MissingWalls-Spaces-9SpacesModel-F.txt
+= MissingWalls-Spaces-9SpacesModel-R.txt
+* OCCTfixture-AdjacencyCluster-home-F.txt                  012ff88a* be843c6b* cafe6655* e7c0ff54=
+* OCCTfixture-AdjacencyCluster-home-R.txt                  012ff88a* be843c6b* cafe6655* e7c0ff54=
+* OCCTfixture-Face3D-home-F.txt                            012ff88a* be843c6b* cafe6655= e7c0ff54=
+* OCCTfixture-Face3D-home-R.txt                            012ff88a* be843c6b* cafe6655= e7c0ff54=
+= OCCTfixture-House-TwoStorey-23panels-F.txt
+= OCCTfixture-House-TwoStorey-23panels-R.txt
+= OCCTfixture-PR49-Test0-3spaces-F.txt
+= OCCTfixture-PR49-Test0-3spaces-R.txt
+= OCCTfixture-PR49-Test0a-3spaces-F.txt
+= OCCTfixture-PR49-Test0a-3spaces-R.txt
+= OCCTfixture-PR49-Test1-F.txt
+= OCCTfixture-PR49-Test1-R.txt
+= OCCTfixture-PR49-Test2-F.txt
+= OCCTfixture-PR49-Test2-R.txt
+= OCCTfixture-Panels-9SpacesModel-F.txt
+= OCCTfixture-Panels-9SpacesModel-R.txt
+= OCCTfixture-Panels-EastSouth-Isolated-F.txt
+= OCCTfixture-Panels-EastSouth-Isolated-R.txt
+* OCCTfixture-Revit-home-panels-F.txt                      012ff88a* be843c6b* cafe6655= e7c0ff54=
+* OCCTfixture-Revit-home-panels-R.txt                      012ff88a* be843c6b* cafe6655= e7c0ff54=
+* OCCTfixture-Revit-home-solved-current-131panels-F.txt    012ff88a* be843c6b= cafe6655= e7c0ff54=
+* OCCTfixture-Revit-home-solved-current-131panels-R.txt    012ff88a* be843c6b= cafe6655= e7c0ff54=
+* OCCTfixture-Revit-home-solved-july-105panels-F.txt       012ff88a* be843c6b= cafe6655= e7c0ff54=
+* OCCTfixture-Revit-home-solved-july-105panels-R.txt       012ff88a* be843c6b= cafe6655= e7c0ff54=
+= OCCTfixture-Spaces-9SpacesModel-F.txt
+= OCCTfixture-Spaces-9SpacesModel-R.txt
+= OCCTfixture-Spaces-EastSouth-Isolated-F.txt
+= OCCTfixture-Spaces-EastSouth-Isolated-R.txt
+= OCCTfixture-offset-crash-input-F.txt
+= OCCTfixture-offset-crash-input-R.txt
+= OCCTfixture-three-spaces-F.txt
+= OCCTfixture-three-spaces-R.txt
+= OCCTfixture-tilted-two-spaces-F.txt
+= OCCTfixture-tilted-two-spaces-R.txt
+= OCCTfixture-two-level-tilted-F.txt
+= OCCTfixture-two-level-tilted-R.txt
+= OCCTfixture-whole-level-flat-F.txt
+= OCCTfixture-whole-level-flat-R.txt
+= OCCTfixture-whole-level-tilted-F.txt
+= OCCTfixture-whole-level-tilted-R.txt
+= OCCTfixture-whole-level-towers-F.txt
+= OCCTfixture-whole-level-towers-R.txt
+* TestOCCT-InputPanels-Solver3D-F.txt                      012ff88a* be843c6b= cafe6655= e7c0ff54=
+* TestOCCT-InputPanels-Solver3D-R.txt                      012ff88a* be843c6b= cafe6655= e7c0ff54=
+* Tower-adjacencycluster-output-F.txt                      012ff88a* be843c6b= cafe6655= e7c0ff54=
+* Tower-adjacencycluster-output-R.txt                      012ff88a* be843c6b= cafe6655= e7c0ff54=
+= Tower-panel-input-F.txt
+= Tower-panel-input-R.txt
+= TowerTilted-adjacencycluster-output-F.txt
+= TowerTilted-adjacencycluster-output-R.txt
+= TowerTilted-panel-input-F.txt
+= TowerTilted-panel-input-R.txt
+= Validated-Generic-LShape-PitchedRoof-Audited-F.txt
+= Validated-Generic-LShape-PitchedRoof-Audited-R.txt
+= Validated-Generic-NarrowShaft-F.txt
+= Validated-Generic-NarrowShaft-R.txt
+= Validated-Generic-SplitLevels-F.txt
+= Validated-Generic-SplitLevels-R.txt
+* complex-house-golden-F.txt                               012ff88a* be843c6b= cafe6655= e7c0ff54=
+* complex-house-golden-R.txt                               012ff88a* be843c6b= cafe6655= e7c0ff54=
+
+# counts per input (F order; R gives the same counts)
+complex-house-golden                               input 39 panels; output 39; collapsed 0          -> output 39; collapsed 0
+Tower-panel-input                                  input 215 panels; output 215; collapsed 0        -> output 215; collapsed 0
+TowerTilted-panel-input                            input 215 panels; output 215; collapsed 0        -> output 215; collapsed 0
+Tower-adjacencycluster-output                      input 199 panels; output 183; collapsed 16       -> output 185; collapsed 14
+TowerTilted-adjacencycluster-output                input 186 panels; output 186; collapsed 0        -> output 186; collapsed 0
+Generic-LShape-panel-input                         input 23 panels; output 23; collapsed 0          -> output 23; collapsed 0
+Validated-Generic-LShape-PitchedRoof-Audited       input 23 panels; output 23; collapsed 0          -> output 23; collapsed 0
+Validated-Generic-NarrowShaft                      input 18 panels; output 18; collapsed 0          -> output 18; collapsed 0
+Validated-Generic-SplitLevels                      input 13 panels; output 12; collapsed 1          -> output 12; collapsed 1
+MissingWalls-Debug-SAMOCCT.MergeSmallSpaces        input 22 panels; output 15; collapsed 7          -> output 15; collapsed 7
+MissingWalls-Input-Panels-Test0-3spaces            input 18 panels; output 18; collapsed 0          -> output 18; collapsed 0
+MissingWalls-Input-Panels-Test0a-3spaces           input 19 panels; output 19; collapsed 0          -> output 19; collapsed 0
+MissingWalls-Input-Panels-Test1                    input 12 panels; output 12; collapsed 0          -> output 12; collapsed 0
+MissingWalls-Input-Panels-Test2                    input 266 panels; output 266; collapsed 0        -> output 266; collapsed 0
+MissingWalls-Panels-8SpacesModel                   input 64 panels; output 64; collapsed 0          -> output 64; collapsed 0
+MissingWalls-Panels-9SpacesModel                   input 66 panels; output 66; collapsed 0          -> output 66; collapsed 0
+MissingWalls-Spaces-9SpacesModel                   input 0 panels; output 0; collapsed 0            -> output 0; collapsed 0
+TestOCCT-InputPanels-Solver3D                      input 151 panels; output 143; collapsed 8        -> output 143; collapsed 8
+Dec02-model-change                                 input 50 panels; output 50; collapsed 0          -> output 50; collapsed 0
+Dec02-model-change1                                input 69 panels; output 69; collapsed 0          -> output 69; collapsed 0
+Dec02-model                                        input 50 panels; output 50; collapsed 0          -> output 50; collapsed 0
+OCCTfixture-AdjacencyCluster-home                  input 106 panels; output 103; collapsed 3        -> output 106; collapsed 0
+OCCTfixture-Face3D-home                            input 124 panels; output 124; collapsed 0        -> output 124; collapsed 0
+OCCTfixture-Revit-home-panels                      input 39 panels; output 39; collapsed 0          -> output 37; collapsed 2
+OCCTfixture-three-spaces                           input 19 panels; output 19; collapsed 0          -> output 19; collapsed 0
+OCCTfixture-tilted-two-spaces                      input 16 panels; output 16; collapsed 0          -> output 16; collapsed 0
+OCCTfixture-two-level-tilted                       input 287 panels; output 287; collapsed 0        -> output 287; collapsed 0
+OCCTfixture-whole-level-flat                       input 148 panels; output 148; collapsed 0        -> output 148; collapsed 0
+OCCTfixture-whole-level-tilted                     input 148 panels; output 148; collapsed 0        -> output 148; collapsed 0
+OCCTfixture-whole-level-towers                     input 215 panels; output 215; collapsed 0        -> output 215; collapsed 0
+OCCTfixture-Panels-9SpacesModel                    input 66 panels; output 66; collapsed 0          -> output 66; collapsed 0
+OCCTfixture-Panels-EastSouth-Isolated              input 40 panels; output 40; collapsed 0          -> output 40; collapsed 0
+OCCTfixture-Spaces-9SpacesModel                    input 0 panels; output 0; collapsed 0            -> output 0; collapsed 0
+OCCTfixture-Spaces-EastSouth-Isolated              input 0 panels; output 0; collapsed 0            -> output 0; collapsed 0
+OCCTfixture-PR49-Test0-3spaces                     input 18 panels; output 18; collapsed 0          -> output 18; collapsed 0
+OCCTfixture-PR49-Test0a-3spaces                    input 19 panels; output 19; collapsed 0          -> output 19; collapsed 0
+OCCTfixture-PR49-Test1                             input 12 panels; output 12; collapsed 0          -> output 12; collapsed 0
+OCCTfixture-PR49-Test2                             input 266 panels; output 266; collapsed 0        -> output 266; collapsed 0
+OCCTfixture-House-TwoStorey-23panels               input 23 panels; output 23; collapsed 0          -> output 23; collapsed 0
+OCCTfixture-Revit-home-solved-current-131panels    input 131 panels; output 103; collapsed 28       -> output 104; collapsed 27
+OCCTfixture-Revit-home-solved-july-105panels       input 105 panels; output 80; collapsed 25        -> output 80; collapsed 25
+OCCTfixture-offset-crash-input                     input 0 panels; output 0; collapsed 0            -> output 0; collapsed 0

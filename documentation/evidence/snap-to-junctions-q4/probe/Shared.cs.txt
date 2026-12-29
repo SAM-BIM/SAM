@@ -1,0 +1,31 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using SAM.Core;
+using SAM.Geometry.Spatial;
+using SAM.Analytical;
+
+static partial class Program
+{
+    // Lists every panel of <model.json> related to both spaces <a> and <b>: type, area, source, all owners, and the panel's
+    // z range; then each space's volume and panel count.
+    static int Shared(string modelPath, string a, string b)
+    {
+        var model = SAM.Core.Convert.ToSAM<AnalyticalModel>(modelPath).First();
+        var cluster = model.AdjacencyCluster;
+        var spaces = cluster.GetSpaces();
+        var sa = spaces.Find(x => x.Name == a); var sb = spaces.Find(x => x.Name == b);
+        if (sa == null || sb == null) { Console.WriteLine($"space missing: {a}={sa != null} {b}={sb != null}"); return 1; }
+        var pa = cluster.GetPanels(sa) ?? new List<Panel>(); var pb = cluster.GetPanels(sb) ?? new List<Panel>();
+        Console.WriteLine($"{a}: {pa.Count} panels; {b}: {pb.Count} panels");
+        foreach (var p in pa.Where(x => pb.Any(y => y.Guid == x.Guid)))
+        {
+            var owners = cluster.GetSpaces(p)?.ConvertAll(x => x.Name) ?? new List<string>();
+            var bb = p.GetFace3D().GetBoundingBox();
+            string source = p.TryGetValue(PanelSourceParameter.SourceName, out string s) ? s : "";
+            Console.WriteLine(string.Format(CultureInfo.InvariantCulture, "shared {0} {1} area {2:F6} source '{3}' owners [{4}] z {5:F4}..{6:F4} bounds ({7:F4},{8:F4})..({9:F4},{10:F4})", p.Guid, p.PanelType, p.GetArea(), source, string.Join(", ", owners.OrderBy(x => x)), bb.Min.Z, bb.Max.Z, bb.Min.X, bb.Min.Y, bb.Max.X, bb.Max.Y));
+        }
+        return 0;
+    }
+}

@@ -1,0 +1,2 @@
+# Full SAM.Tests at cafe6655 (Release, APPDATA redirected; %APPDATA%\SAM unchanged, newest 2026-11-23)
+Passed!  - Failed:     0, Passed:  4055, Skipped:     0, Total:  4055, Duration: 3 m 49 s - SAM.Tests.dll (net8.0)

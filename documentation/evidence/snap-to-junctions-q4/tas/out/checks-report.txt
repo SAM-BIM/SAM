@@ -1,0 +1,80 @@
+== T1 zones (count, total volume, total heating/cooling)
+  M0-R: 48 zones, volume 2778.261 m3, heating 538547.71 kWh, cooling 0.00 kWh
+  M1-F: 49 zones, volume 2778.261 m3, heating 538251.01 kWh, cooling 0.00 kWh
+  M1-R: 49 zones, volume 2778.262 m3, heating 538235.11 kWh, cooling 0.00 kWh
+  M2-F: 49 zones, volume 2778.261 m3, heating 538245.22 kWh, cooling 0.00 kWh
+  M2-R: 49 zones, volume 2778.262 m3, heating 538230.87 kWh, cooling 0.00 kWh
+== T5 Air links (every BE 'Air' surface group)
+  M0-R
+    SZ32 Bed 5 1OG B204 -> SZ32 Kitchen 3 B105-6  BEType=0 ghost=-1  5.74 m2 (1)
+    SZ32 Kitchen 3 B105-6 -> SZ32 Bed 5 1OG B204  BEType=0 ghost=-1  5.74 m2 (1)
+    SZ36 Circulation 9 1OG D206 -> SZ36 Kitchen 1 D105-6  BEType=0 ghost=-1  5.71 m2 (1)
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  BEType=0 ghost=-1  5.71 m2 (1)
+    SZ38 Dining 5 A206 -> SZ38 Kitchen 4 A105-6  BEType=0 ghost=-1  5.91 m2 (1)
+    SZ38 Kitchen 4 A105-6 -> SZ38 Dining 5 A206  BEType=0 ghost=-1  5.91 m2 (1)
+  M1-F
+    SZ32 Bed 5 1OG B204 -> SZ32 Kitchen 3 B105-6  BEType=0 ghost=-1  5.74 m2 (1)
+    SZ32 Kitchen 3 B105-6 -> SZ32 Bed 5 1OG B204  BEType=0 ghost=-1  5.74 m2 (1)
+    SZ36 Circulation 9 1OG D206 -> SZ36 Kitchen 1 D105-6  BEType=0 ghost=-1  5.71 m2 (1)
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  BEType=0 ghost=-1  5.71 m2 (1)
+    SZ38 Dining 5 A206 -> SZ38 Kitchen 4 A105-6  BEType=0 ghost=-1  5.91 m2 (1)
+    SZ38 Kitchen 4 A105-6 -> SZ38 Dining 5 A206  BEType=0 ghost=-1  5.91 m2 (1)
+  M1-R
+    SZ32 Bed 5 1OG B204 -> SZ32 Kitchen 3 B105-6  BEType=0 ghost=-1  5.74 m2 (1)
+    SZ32 Kitchen 3 B105-6 -> SZ32 Bed 5 1OG B204  BEType=0 ghost=-1  5.74 m2 (1)
+    SZ36 Circulation 9 1OG D206 -> SZ36 Kitchen 1 D105-6  BEType=0 ghost=-1  5.71 m2 (1)
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  BEType=0 ghost=-1  5.71 m2 (1)
+    SZ38 Dining 5 A206 -> SZ38 Kitchen 4 A105-6  BEType=0 ghost=-1  5.91 m2 (1)
+    SZ38 Kitchen 4 A105-6 -> SZ38 Dining 5 A206  BEType=0 ghost=-1  5.91 m2 (1)
+  M2-F
+    SZ32 Bed 5 1OG B204 -> SZ32 Kitchen 3 B105-6  BEType=0 ghost=-1  5.74 m2 (1)
+    SZ32 Kitchen 3 B105-6 -> SZ32 Bed 5 1OG B204  BEType=0 ghost=-1  5.74 m2 (1)
+    SZ36 Circulation 9 1OG D206 -> SZ36 Kitchen 1 D105-6  BEType=0 ghost=-1  5.71 m2 (1)
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  BEType=0 ghost=-1  5.71 m2 (1)
+    SZ38 Dining 5 A206 -> SZ38 Kitchen 4 A105-6  BEType=0 ghost=-1  5.91 m2 (1)
+    SZ38 Kitchen 4 A105-6 -> SZ38 Dining 5 A206  BEType=0 ghost=-1  5.91 m2 (1)
+  M2-R
+    SZ32 Bed 5 1OG B204 -> SZ32 Kitchen 3 B105-6  BEType=0 ghost=-1  5.74 m2 (1)
+    SZ32 Kitchen 3 B105-6 -> SZ32 Bed 5 1OG B204  BEType=0 ghost=-1  5.74 m2 (1)
+    SZ36 Circulation 9 1OG D206 -> SZ36 Kitchen 1 D105-6  BEType=0 ghost=-1  5.71 m2 (1)
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  BEType=0 ghost=-1  5.71 m2 (1)
+    SZ38 Dining 5 A206 -> SZ38 Kitchen 4 A105-6  BEType=0 ghost=-1  5.91 m2 (1)
+    SZ38 Kitchen 4 A105-6 -> SZ38 Dining 5 A206  BEType=0 ghost=-1  5.91 m2 (1)
+== T6 house-D ground (Kitchen 1 D105-6) <-> D206 zone: every link
+  M0-R
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  tbdLink BE=Air BEType=0 ghost=-1  5.71 m2 (1 surfaces)
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  tbdLink BE=Internal Floor BEType=4 ghost=0  17.95 m2 (1 surfaces)
+  M1-F
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  tbdLink BE=Air BEType=0 ghost=-1  5.71 m2 (1 surfaces)
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  tbdLink BE=Internal Floor BEType=4 ghost=0  17.92 m2 (1 surfaces)
+  M1-R
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  tbdLink BE=Air BEType=0 ghost=-1  5.71 m2 (1 surfaces)
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  tbdLink BE=Internal Floor BEType=4 ghost=0  17.95 m2 (1 surfaces)
+  M2-F
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  tbdLink BE=Air BEType=0 ghost=-1  5.71 m2 (1 surfaces)
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  tbdLink BE=Internal Floor BEType=4 ghost=0  17.92 m2 (1 surfaces)
+  M2-R
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  tbdLink BE=Air BEType=0 ghost=-1  5.71 m2 (1 surfaces)
+    SZ36 Kitchen 1 D105-6 -> SZ36 Circulation 9 1OG D206  tbdLink BE=Internal Floor BEType=4 ghost=0  17.95 m2 (1 surfaces)
+== T7 C109/C203
+  M0-R
+    SZ11+SZ31 Carpark 2 C109 + Bed 4 C203 (one cell in M0-R): volume 109.452 m3, heating 0.00 kWh, cooling 0.00 kWh, peak heating 0.0 W
+  M1-F
+    SZ11 Carpark 2 C109: volume 68.623 m3, heating 0.00 kWh, cooling 0.00 kWh, peak heating 0.0 W
+    SZ31 Bed 4 1OG C203: volume 40.830 m3, heating 0.00 kWh, cooling 0.00 kWh, peak heating 0.0 W
+    SZ11 Carpark 2 C109 -> SZ31 Bed 4 1OG C203  tbdLink BE=Internal Floor BEType=4 ghost=0  13.61 m2 (1 surfaces)
+  M1-R
+    SZ11 Carpark 2 C109: volume 68.623 m3, heating 0.00 kWh, cooling 0.00 kWh, peak heating 0.0 W
+    SZ31 Bed 4 1OG C203: volume 40.830 m3, heating 0.00 kWh, cooling 0.00 kWh, peak heating 0.0 W
+    SZ11 Carpark 2 C109 -> SZ31 Bed 4 1OG C203  tbdLink BE=Internal Floor BEType=4 ghost=0  13.61 m2 (1 surfaces)
+  M2-F
+    SZ11 Carpark 2 C109: volume 68.623 m3, heating 0.00 kWh, cooling 0.00 kWh, peak heating 0.0 W
+    SZ31 Bed 4 1OG C203: volume 40.830 m3, heating 0.00 kWh, cooling 0.00 kWh, peak heating 0.0 W
+    SZ11 Carpark 2 C109 -> SZ31 Bed 4 1OG C203  tbdLink BE=Internal Floor BEType=4 ghost=0  13.61 m2 (1 surfaces)
+  M2-R
+    SZ11 Carpark 2 C109: volume 68.623 m3, heating 0.00 kWh, cooling 0.00 kWh, peak heating 0.0 W
+    SZ31 Bed 4 1OG C203: volume 40.830 m3, heating 0.00 kWh, cooling 0.00 kWh, peak heating 0.0 W
+    SZ11 Carpark 2 C109 -> SZ31 Bed 4 1OG C203  tbdLink BE=Internal Floor BEType=4 ghost=0  13.61 m2 (1 surfaces)
+== T9 per order: building totals M1 vs M2
+  F: heating M1 538251.01 M2 538245.22 (-0.0011 %), cooling M1 0.00 M2 0.00; largest zone change 5.06 kWh ("SZ14 Bath 1 D202"); zones beyond 0.1 %: 6
+  R: heating M1 538235.11 M2 538230.87 (-0.0008 %), cooling M1 0.00 M2 0.00; largest zone change 4.01 kWh ("SZ14 Bath 1 D202"); zones beyond 0.1 %: 5

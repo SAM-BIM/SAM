@@ -1,0 +1,70 @@
+a: input 199 panels; output 183; collapsed 16
+b: input 199 panels; output 185; collapsed 14
+identical panels 162; changed or unmatched: a 21, b 23
+not simple: a 20, b 0
+net area FloorExposed: a 1045.9567 b 1154.1804 (b-a +108.2237)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a FloorExposed area 53.9504 holes 0.0000 vertices 6 NOT SIMPLE (edge 4 shorter than 1e-6 m) centroid (42.743, -23.733, 12.240)
+  b FloorExposed area 53.9504 holes 0.0000 vertices 5 simple centroid (42.066, -23.179, 12.240)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a FloorExposed area 38.3186 holes 0.0000 vertices 6 NOT SIMPLE (edge 5 shorter than 1e-6 m) centroid (42.906, -5.880, 12.240)
+  b FloorExposed area 38.3186 holes 0.0000 vertices 5 simple centroid (43.228, -5.112, 12.240)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a FloorExposed area 26.4695 holes 0.0000 vertices 8 NOT SIMPLE (edge 5 shorter than 1e-6 m) centroid (2.235, -24.190, 12.240)
+  b FloorExposed area 26.4695 holes 0.0000 vertices 7 simple centroid (2.034, -23.801, 12.240)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a FloorExposed area 27.4601 holes 0.0000 vertices 5 NOT SIMPLE (edge 3 shorter than 1e-6 m) centroid (2.180, -6.442, 12.240)
+  b FloorExposed area 27.4601 holes 0.0000 vertices 4 simple centroid (1.799, -5.722, 12.240)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a FloorExposed area 53.1370 holes 0.0000 vertices 7 NOT SIMPLE (edge 2 shorter than 1e-6 m) centroid (14.538, -4.708, 12.240)
+  b FloorExposed area 53.1370 holes 0.0000 vertices 6 simple centroid (14.097, -5.341, 12.240)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a FloorExposed area 38.1979 holes 0.0000 vertices 7 NOT SIMPLE (edge 0 shorter than 1e-6 m) centroid (18.899, -21.343, 12.240)
+  b FloorExposed area 38.1979 holes 0.0000 vertices 6 simple centroid (19.359, -21.907, 12.240)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a FloorExposed area 52.1616 holes 0.0000 vertices 7 NOT SIMPLE (edge 1 shorter than 1e-6 m) centroid (34.132, -4.682, 12.240)
+  b FloorExposed area 52.1616 holes 0.0000 vertices 6 simple centroid (34.574, -5.313, 12.240)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a FloorExposed area 26.2426 holes 0.0000 vertices 6 NOT SIMPLE (edge 1 shorter than 1e-6 m) centroid (5.528, -4.706, 12.240)
+  b FloorExposed area 26.2426 holes 0.0000 vertices 4 simple centroid (5.528, -5.906, 12.240)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a FloorExposed area 26.4047 holes 0.0000 vertices 6 NOT SIMPLE (edge 4 shorter than 1e-6 m) centroid (9.179, -6.933, 12.240)
+  b FloorExposed area 26.4047 holes 0.0000 vertices 5 simple centroid (8.813, -6.451, 12.240)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a FloorExposed area 26.3070 holes 0.0000 vertices 5 NOT SIMPLE (edge 3 shorter than 1e-6 m) centroid (23.167, -22.618, 12.240)
+  b FloorExposed area 26.3070 holes 0.0000 vertices 4 simple centroid (22.801, -21.899, 12.240)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 27.4601 holes 0.0000 vertices 5 NOT SIMPLE (edge 1 shorter than 1e-6 m) centroid (2.180, -6.442, 15.250)
+  b Roof area 27.4601 holes 0.0000 vertices 4 simple centroid (1.799, -5.722, 15.250)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 26.4695 holes 0.0000 vertices 8 NOT SIMPLE (edge 6 shorter than 1e-6 m) centroid (2.235, -24.190, 15.250)
+  b Roof area 26.4695 holes 0.0000 vertices 7 simple centroid (2.034, -23.801, 15.250)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 26.2426 holes 0.0000 vertices 6 NOT SIMPLE (edge 1 shorter than 1e-6 m) centroid (5.528, -4.706, 15.250)
+  b Roof area 26.2426 holes 0.0000 vertices 4 simple centroid (5.528, -5.906, 15.250)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 26.4047 holes 0.0000 vertices 6 NOT SIMPLE (edge 0 shorter than 1e-6 m) centroid (9.179, -6.933, 15.250)
+  b Roof area 26.4047 holes 0.0000 vertices 5 simple centroid (8.813, -6.451, 15.250)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 53.1370 holes 0.0000 vertices 7 NOT SIMPLE (edge 3 shorter than 1e-6 m) centroid (14.538, -4.708, 15.250)
+  b Roof area 53.1370 holes 0.0000 vertices 6 simple centroid (14.097, -5.341, 15.250)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 38.1979 holes 0.0000 vertices 7 NOT SIMPLE (edge 5 shorter than 1e-6 m) centroid (18.899, -21.342, 15.250)
+  b Roof area 38.1979 holes 0.0000 vertices 6 simple centroid (19.359, -21.907, 15.250)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 26.3070 holes 0.0000 vertices 5 NOT SIMPLE (edge 3 shorter than 1e-6 m) centroid (23.167, -22.618, 15.250)
+  b Roof area 26.3070 holes 0.0000 vertices 4 simple centroid (22.801, -21.899, 15.250)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 81.8236 holes 0.0000 vertices 7 NOT SIMPLE (edge 3 shorter than 1e-6 m) centroid (33.742, -21.163, 15.250)
+  b Roof area 81.8236 holes 0.0000 vertices 6 simple centroid (34.443, -21.775, 15.250)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 52.1616 holes 0.0000 vertices 7 NOT SIMPLE (edge 3 shorter than 1e-6 m) centroid (34.132, -4.682, 15.250)
+  b Roof area 52.1616 holes 0.0000 vertices 6 simple centroid (34.574, -5.313, 15.250)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 53.9504 holes 0.0000 vertices 6 NOT SIMPLE (edge 1 shorter than 1e-6 m) centroid (42.743, -23.733, 15.250)
+  b Roof area 53.9504 holes 0.0000 vertices 5 simple centroid (42.066, -23.179, 15.250)
+CHANGED outline shift 0.000000 m, area b-a 0.0000 m2
+  a Roof area 38.3186 holes 0.0000 vertices 5 simple centroid (43.228, -5.112, 15.250)
+  b Roof area 38.3186 holes 0.0000 vertices 5 simple centroid (43.228, -5.112, 15.250)
+ONLY IN b FloorExposed area 81.8236 holes 0.0000 vertices 6 simple centroid (34.443, -21.775, 12.240)
+ONLY IN b FloorExposed area 26.4002 holes 0.0000 vertices 5 simple centroid (39.117, -6.794, 12.240)

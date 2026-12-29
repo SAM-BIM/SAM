@@ -1,0 +1,5 @@
+M0-R: SAM pairs 156, Tas pairs 149, differ >0.01 m2: 10
+M1-F: SAM pairs 158, Tas pairs 151, differ >0.01 m2: 9
+M1-R: SAM pairs 157, Tas pairs 150, differ >0.01 m2: 9
+M2-F: SAM pairs 158, Tas pairs 151, differ >0.01 m2: 9
+M2-R: SAM pairs 157, Tas pairs 150, differ >0.01 m2: 9

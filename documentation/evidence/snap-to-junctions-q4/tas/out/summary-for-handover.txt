@@ -1,0 +1,26 @@
+M0-R: SAM pairs 156, Tas pairs 149, differ >0.01 m2: 10
+M1-F: SAM pairs 158, Tas pairs 151, differ >0.01 m2: 9
+M1-R: SAM pairs 157, Tas pairs 150, differ >0.01 m2: 9
+M2-F: SAM pairs 158, Tas pairs 151, differ >0.01 m2: 9
+M2-R: SAM pairs 157, Tas pairs 150, differ >0.01 m2: 9
+M0-R T3 links 350, unpaired keys 0
+M1-F T3 links 360, unpaired keys 0
+M1-R T3 links 352, unpaired keys 0
+M2-F T3 links 360, unpaired keys 0
+M2-R T3 links 352, unpaired keys 0
+T2 M1 vs M2 F: 2 keys differ; R: 2
+SZ23 Bed 1 1OG D204|SZ36 Kitchen 1 D105-6|tbdLink|Internal Floor|4|0	7.29	7.36
+SZ36 Kitchen 1 D105-6|SZ23 Bed 1 1OG D204|tbdLink|Internal Floor|4|0	7.29	7.36
+== T1 zones (count, total volume, total heating/cooling)
+  M0-R: 48 zones, volume 2778.261 m3, heating 538547.71 kWh, cooling 0.00 kWh
+  M1-F: 49 zones, volume 2778.261 m3, heating 538251.01 kWh, cooling 0.00 kWh
+  M1-R: 49 zones, volume 2778.262 m3, heating 538235.11 kWh, cooling 0.00 kWh
+--
+== T7 C109/C203
+  M0-R
+    SZ11+SZ31 Carpark 2 C109 + Bed 4 C203 (one cell in M0-R): volume 109.452 m3, heating 0.00 kWh, cooling 0.00 kWh, peak heating 0.0 W
+  M1-F
+--
+== T9 per order: building totals M1 vs M2
+  F: heating M1 538251.01 M2 538245.22 (-0.0011 %), cooling M1 0.00 M2 0.00; largest zone change 5.06 kWh ("SZ14 Bath 1 D202"); zones beyond 0.1 %: 6
+  R: heating M1 538235.11 M2 538230.87 (-0.0008 %), cooling M1 0.00 M2 0.00; largest zone change 4.01 kWh ("SZ14 Bath 1 D202"); zones beyond 0.1 %: 5

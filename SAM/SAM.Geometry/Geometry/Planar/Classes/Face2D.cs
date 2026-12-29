@@ -95,6 +95,26 @@ namespace SAM.Geometry.Planar
             return false;
         }
 
+        /// <summary>
+        /// Copy of the face with one more hole. The caller knows that the hole lies inside the face and apart from its other holes:
+        /// it is not checked here, because the internal point of a small shape far from the origin may not be found.
+        /// </summary>
+        internal static Face2D Create(Face2D face2D, Polygon2D internalEdge)
+        {
+            if (face2D == null || internalEdge == null)
+                return null;
+
+            Polygon2D polygon2D = new Polygon2D(internalEdge);
+            if (face2D.externalEdge2D is Polygon2D)
+                polygon2D.SetOrientation(Geometry.Query.Opposite(face2D.externalEdge2D.Orientation()));
+
+            Face2D result = new Face2D(face2D);
+            result.internalEdge2Ds = result.internalEdge2Ds ?? new List<IClosed2D>();
+            result.internalEdge2Ds.Add(polygon2D);
+
+            return result;
+        }
+
         internal static Face2D Create(IClosed2D externalEdge, IEnumerable<IClosed2D> internalEdges, EdgeOrientationMethod edgeOrientationMethod = EdgeOrientationMethod.Opposite, double tolerance = Core.Tolerance.Distance)
         {
             return Create(externalEdge, internalEdges, out List<IClosed2D> internalEdges_Excluded, edgeOrientationMethod, tolerance);
@@ -164,6 +184,14 @@ namespace SAM.Geometry.Planar
                         List<Polygon2D> polygon2Ds = segmentable2Ds.ConvertAll(x => new Polygon2D(x.GetPoints())).Union(tolerance);
                         if (polygon2Ds != null && polygon2Ds.Count != 0)
                         {
+                            // The union returns its loops in its own (clockwise) winding. Re-apply the orientation the caller
+                            // asked for (Opposite / Similar relative to the external edge) exactly as for single holes;
+                            // Undefined keeps the union output as it is.
+                            if (edgeOrientationMethod != EdgeOrientationMethod.Undefined && orientation != Orientation.Undefined && externalEdge is Polygon2D)
+                            {
+                                polygon2Ds.ForEach(x => x.SetOrientation(orientation));
+                            }
+
                             segmentable2Ds.ForEach(x => result.internalEdge2Ds.Remove((IClosed2D)x));
                             result.internalEdge2Ds.AddRange(polygon2Ds);
                         }

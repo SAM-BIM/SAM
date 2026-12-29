@@ -1,0 +1,10 @@
+base C:\Users\michal\Documents\SAM_daily\2026-10-25-Softthouse\handover\evidence\2026-12-07-snap-near-tie\runs\base-Q-F\model.json: 344 panels, area 2977.9311
+fix  C:\Users\michal\Documents\SAM_daily\2026-10-25-Softthouse\handover\evidence\2026-12-07-snap-near-tie\runs\fix-Q-F\model.json: 344 panels, area 2977.9311
+panel delta 0, area delta 0.0000
+changed keys 0: area conserved in 0, differs in 0
+  type FloorExposed: 20 -> 20 panels, area 355.1845 -> 355.1845
+  type FloorInternal: 84 -> 84 panels, area 528.2783 -> 528.2783
+  type Roof: 24 -> 24 panels, area 355.1845 -> 355.1845
+  type WallExternal: 60 -> 60 panels, area 682.4407 -> 682.4407
+  type WallInternal: 156 -> 156 panels, area 1056.8431 -> 1056.8431
+identical twins: 344; unmatched base 0, unmatched fix 0
