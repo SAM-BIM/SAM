@@ -1,0 +1,226 @@
+# Project Instructions
+
+This repository may be worked on by different AI agents,
+models, sessions, accounts, and computers.
+
+Git and committed repository files are the authoritative project state.
+Do not rely on previous conversation memory.
+
+## Branch context (2027-Q1)
+
+- Active development branch: `sow/2027-Q1` (created 2026-12-29 from `master` `7f8c3fc4`).
+- `sow/2026-Q4` is frozen. It is the preserved record of the Q4 release (merged to `master` at `7f8c3fc4`; frozen head `2c496de6`). Do not commit to, rebase, rename, archive or delete it.
+- `sow/2026-Q3` is frozen. It is the preserved record of the final Q3 release (SAM_Deploy `v20261006.1`,
+  deploy SHA `1bee804f`). Do not commit to, rebase, rename, archive or delete it.
+- `master` is the product line. It does not carry `AGENTS.md` or `PROJECT_PROGRESS.md`; these internal files live on
+  `sow/*` branches only. Never merge or restore them onto `master`.
+
+## Before starting work
+
+Before making significant changes:
+
+1. Read this `AGENTS.md`.
+2. Inspect the headings in `PROJECT_PROGRESS.md`, then read the latest
+   dated Q4 closeout and the sections relevant to this task. Read the
+   record document and live description of any PR you are continuing.
+3. Understand the relevant existing code, architecture, tests, and conventions.
+4. Review the current Git branch and working tree; preserve existing local changes.
+5. Continue from the documented current state.
+6. Before changing, adding or removing a Grasshopper component, or any of its parameters,
+   descriptions, visibility, defaults or version, read and follow
+   `docs/GH_COMPONENT_STANDARDS.md`.
+
+Prefer small, safe, targeted changes consistent with existing conventions.
+Avoid unrelated refactoring unless it is required for the task.
+
+## Engineering standards (mandatory reading)
+
+Cross-repository standards live in this repository's `docs/`. Read the applicable one before you change
+the matching code, in any SAM-BIM repository:
+
+- Diagnostics (any `Diagnostic`/`Diagnostics`, severity, detail level, `Diagnostics`/`log` output, or an adapter
+  around a producer's own messages): `docs/DIAGNOSTICS_STANDARD.md`.
+- Grasshopper components (names, GUIDs, parameters, descriptions, versions, diagnostic inputs/outputs):
+  `docs/GH_COMPONENT_STANDARDS.md` (section K is the new-versus-legacy quick reference for input/output
+  naming, `Name` versus `NickName`, descriptions and compatibility).
+
+Both describe implemented behaviour; where they and the code disagree, the code wins and the document needs a fix.
+A producer's authoritative severity is preserved, Warnings and Errors survive filtering, and detail never changes
+an engineering result.
+
+## Grasshopper components
+
+`docs/GH_COMPONENT_STANDARDS.md` is the canonical SAM-BIM standard for Grasshopper component
+naming, descriptions, Diagnostics, versioning and migration. It is product documentation: it
+belongs on a released promotion, unlike the internal agent files. Its rules are frozen facts,
+proposals or open decisions - check the status label before relying on one.
+
+The parts that most often matter:
+
+- A published parameter `Name`, order, runtime type, access, optionality, visibility and registered
+  default, and the component `GUID`, are frozen. Never change one to satisfy a naming convention, and
+  never rename a published parameter without a declared `ParameterRename` alias and that document's
+  migration acceptance.
+- Which inputs are required, optional, defaulted or hidden is decided by `Optional`,
+  `ParamVisibility`, registered persistent data and the code-side fallback - not by the
+  `_name` / `_name_` / `name_` marker, which only records intent.
+- Metadata validation depends on whether this repository has an approved baseline
+  (`design/grasshopper-icons/param_contract.json`). **SAM does not have one yet, so do not run
+  `--check` here.** Use the audit, which reports coverage and does not claim compatibility:
+  `python design/grasshopper-icons/tools/param_contract.py --repo .`
+  Write it to a temporary file instead of the repository with `--output <file>`.
+  A repository that *does* have an approved manifest validates with
+  `python <SAM>/design/grasshopper-icons/tools/param_contract.py --repo . --check`.
+  A component reported `partial` or `unresolved` is never a PASS: its contract was not fully
+  extracted, and the manifest records why.
+- Validator regression tests: `python design/grasshopper-icons/tools/tests/test_param_contract.py`.
+- `SAM_Psychrometrics/docs/GH-Component-Metadata-Standard.md` and
+  `documentation/GH-Parameter-Rename-Migration-Q4.md` are the pilot records; the shared
+  implementation they describe is reused, not redesigned.
+
+## Repository operations and context
+
+- Validate fetch and push URLs before network operations; target only
+  `github.com/SAM-BIM/<repository>`. Use explicit SAM-BIM repository/API
+  targets; avoid automatic fork-parent discovery. Do not contact HoareLea
+  repositories or request their access/SAML authorization.
+- Preserve historical attribution, legacy records and external integration
+  references; changes to integrations require a separate migration decision.
+- Treat dated bootstrap/Q2/Q3 entries as historical evidence. Check Git and
+  live PR metadata before acting on old status/next-step text. Read earlier
+  evidence when the task depends on it; do not load whole histories by default.
+- Section position is not a period marker: active-quarter closeouts may appear
+  beneath a historical heading. Scan all dated headings and classify each entry
+  by its date, PR and base branch, not by the heading it sits under.
+- These instructions and `CLAUDE.md` belong on `sow/*` and their feature branches;
+  never promote internal agent files to `master`.
+
+## Quarter transition (owner-approved release work)
+
+Release, product promotion, quarter freeze and quarter bootstrap each need
+explicit owner approval; none is implied by merging an ordinary PR.
+
+- Promote approved Q4 product changes through a reviewed release PR. A normal
+  merge includes internal files: prepare and verify the promotion tree excludes
+  `AGENTS.md`, `PROJECT_PROGRESS.md`, `CLAUDE.md` and the internal continuity
+  records (`documentation/Agent-Continuity-*-Q4.md`).
+  Classify other documentation separately; retain product documentation
+  selected for release.
+- Complete known-SHA Q4 closeouts before freezing `sow/2026-Q4`. The release-promotion
+  PR's closeout belongs on the outgoing `sow/2026-Q4`, never on `master`, although
+  `master` is that PR's base. Preserve the frozen branch as the quarter's record:
+  no commits, rebase, rename, archive or deletion.
+- Create `sow/2027-Q1` from the owner-approved promoted product baseline. Carry
+  forward useful shared instructions and the Claude import onto Q1 only; update
+  the active/frozen quarter references and carry unresolved work with evidence.
+- Initialize a concise Q1 progress record only as an explicitly authorized
+  quarter-bootstrap operation, referencing the frozen Q4 commit for history.
+  This does not widen the ordinary post-merge-only progress-closeout exception.
+  These steps describe future release work; they are not authorized by this file.
+
+## Project continuity
+
+`PROJECT_PROGRESS.md` is updated only after a PR has merged.
+During implementation, keep status/evidence on the PR branch in the
+PR record document and PR description. After merge, fetch the base
+branch and add the closeout entry, including the merge SHA, as a
+direct docs-only commit on the base branch (for a release-promotion
+PR into `master`, on the outgoing `sow` branch instead). Do not modify
+unrelated stream entries.
+
+The order of work is:
+
+code + tests + evidence → final PR CI → merge →
+`PROJECT_PROGRESS.md` closeout commit on the base branch.
+
+Never change `PROJECT_PROGRESS.md` on a PR branch. The sole direct-active-quarter
+exception is its post-merge docs-only closeout with a known merge SHA
+and `[skip ci]`; other changes require a feature branch and owner-reviewed PR.
+
+Do not record trivial actions such as opening files,
+searching the repository, or reading documentation.
+
+Keep the PR record document and `PROJECT_PROGRESS.md` concise and
+sufficient for another AI agent on another computer to continue
+without access to the current conversation.
+
+While a PR is open, its record document must contain, and after merge
+the `PROJECT_PROGRESS.md` closeout entry must contain:
+
+- current status;
+- work completed;
+- important decisions and assumptions;
+- files changed;
+- tests, builds, checks, or validation performed and results;
+- unresolved issues, risks, or blockers;
+- exact recommended next step.
+
+Identify the PR, base branch and tested head SHA. Distinguish local results
+from GitHub checks, including failures/skips, required dependency order and
+remaining gaps. Give reproducible commands and committed evidence paths; label
+machine-local evidence and prerequisites that must be copied or provisioned
+elsewhere. Record the validated content SHA in the committed PR record. If a
+record-only commit follows, keep that tested SHA and its commands in the record,
+validate the final docs diff, and identify the final PR head/checks in the PR
+description. The post-merge closeout records the immutable merge SHA.
+
+When updating `PROJECT_PROGRESS.md`, preserve still-relevant information
+from previous sessions. Remove or replace information only when it is
+obsolete, resolved, or superseded.
+
+Before ending meaningful work, verify that the PR record document and
+PR description (or, after merge, the `PROJECT_PROGRESS.md` closeout
+entry) accurately represent the current repository state.
+
+When appropriate, remind the user to commit and push changes before
+switching computers, accounts, sessions, or AI agents.
+
+Never assume conversation history, terminal history, generated files,
+or uncommitted local changes will exist on another computer.
+
+## Pull requests and merging
+
+- Implementation, tests, workflows and ordinary documentation changes go
+  through focused feature branches and owner-reviewed PRs into `sow/2027-Q1`.
+  Continue an existing PR for the task rather than opening a duplicate.
+- Merge only after owner/code-owner approval, required checks passing at the
+  final PR head, and each review finding resolved or explicitly accepted by
+  the owner.
+- Permission for the direct post-merge closeout does not authorize source,
+  test, workflow or any other file change. A specific owner exception must be
+  recorded explicitly and kept narrowly scoped.
+
+## Post-merge branch cleanup
+
+Once the owner authorizes a PR merge, cleaning up that task's fully merged
+feature branches is included; no separate cleanup approval is needed.
+
+Before deleting a branch:
+
+- verify the remote head SHA is the expected (approved) head;
+- verify it is completely merged into the intended base on the remote;
+- confirm no unmerged local or remote work remains on it;
+- confirm no open PR uses it as head or base;
+- exclude protected, default, quarterly (`sow/*`), shared and specifically
+  protected repository branches.
+
+Delete an eligible remote task branch with a lease guard, for example
+`git push origin --force-with-lease=refs/heads/<branch>:<expected-sha> :refs/heads/<branch>`,
+then confirm the ref is gone. Return the clean checkout to the active base
+and delete the local task branch only when it is fully merged and no worktree
+uses it. Never delete or archive worktrees automatically. If any condition
+fails, preserve the branch and report why. Never force deletion of unmerged work.
+
+Dependency resolution: downstream CI may select a dependency branch by PR
+branch name before falling back to `sow/2027-Q1`. Inspect that resolution. When
+a merged task branch would shadow Q4, clean it up first, then rerun downstream
+CI and verify in the logs that the intended merged dependency was selected.
+
+This covers only the current task's branches. Older unrelated leftovers need
+a separate inventory and authorization.
+
+## Recommendations and handoffs
+
+When recommending a task or writing a prompt or handover, state the model,
+effort, new or existing session and Plan or Build mode, with a brief reason.
+A recommendation does not mean any setting was changed automatically.
