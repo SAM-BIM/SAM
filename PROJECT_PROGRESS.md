@@ -1,5 +1,14 @@
 # Project Progress - SAM (2026-Q4)
 
+## Q4 release merged into master (SAM#250) - 2026-12-29
+
+- **PR/status:** [SAM#250](https://github.com/SAM-BIM/SAM/pull/250) merged into `master` at `7f8c3fc4b8e15c8fad0c4f0afdd71a097619149c` on 2026-12-29.
+- **Work:** promoted `release/2026-Q4` (`02171fb46918a4b279a3f736bb0b2fa939c90735`) into `master` with a merge commit. The merge tree equals the release tree.
+- **Decisions:** the release branch is `sow/2026-Q4` without the internal agent and continuity files; other internal-looking documentation is retained, and non-essential documentation housekeeping is deferred to Q1 (owner, 2026-12-29). `master` requires linear history; GitHub accepted the merge commit through the owner's admin exemption, which the owner authorised. No protection setting was changed.
+- **Validation:** push-to-`master` runs on the merge commit: [Build (Windows) success](https://github.com/SAM-BIM/SAM/actions/runs/52540877273), [Test success](https://github.com/SAM-BIM/SAM/actions/runs/52540877211).
+- **Remaining gaps:** Not done, as instructed: installer, tags, publication, deployment, quarter freeze, Q1 bootstrap. `sow/2026-Q4` and `release/2026-Q4` are kept.
+- **Follow-up:** none for this merge. Installer, tags and publication remain a separate owner decision.
+
 ## Q4 closeout: SAM#248 (Face2D.Offset keeps holes and topology, and reports failure) - 2026-12-29
 
 - **PR/status:** [SAM#248](https://github.com/SAM-BIM/SAM/pull/248) merged into `sow/2026-Q4` at `9408716d9a00cda8309b7f280821af6a5126f8bd` on 2026-12-29 at 11:15 UTC with owner approval. The merge used `--merge --match-head-commit 9501e06edfdcc02a2d4c07ae141ec12e2a9841b1`. Its parents are `74c67019` and the approved head. The merge tree matches that head. Release build, Release tests and SPDX passed on the PR head, with zero unresolved GitHub review threads. The companion change SAM-BIM/SAM_OCCT#113 was merged before it, on 2026-12-23 (`4793d880`).
