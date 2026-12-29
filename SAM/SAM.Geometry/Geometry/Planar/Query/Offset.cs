@@ -7,6 +7,8 @@ using NetTopologySuite.Geometries;
 using NetTopologySuite.Geometries.Utilities;
 using NetTopologySuite.Noding.Snapround;
 using NetTopologySuite.Operation.Buffer;
+using NetTopologySuite.Operation.Overlay;
+using NetTopologySuite.Operation.OverlayNG;
 using NetTopologySuite.Operation.Polygonize;
 using SAM.Core;
 using SAM.Geometry.Spatial;
@@ -81,9 +83,7 @@ namespace SAM.Geometry.Planar
                 polygons.ForEach(x => edges.AddRange(x.ToSAM_Polygon2Ds(tolerance)));
             }
 
-            List<Face2D> result = Create.Face2Ds(edges);
-            if (result == null)
-                return null;
+            List<Face2D> result = Create.Face2Ds(edges) ?? new List<Face2D>();
 
             //Face2Ds returns every region bounded by the edges: keep only regions of the material
             result.RemoveAll(x =>
@@ -96,7 +96,8 @@ namespace SAM.Geometry.Planar
             });
 
             //Opening which is still there must not come back as material: Face2D leaves out a hole when it finds no internal point for it
-            List<Polygon> openings = includeInternalEdges ? new List<Polygon>(polygons_Internal) : internalEdges.ConvertAll(x => new Polygon(x.ToNTS(tolerance)));
+            List<Polygon> holes = includeInternalEdges ? polygons_Internal : internalEdges.ConvertAll(x => new Polygon(x.ToNTS(tolerance)));
+            List<Polygon> openings = new List<Polygon>(holes);
             polygons_External.ForEach(x => openings.AddRange(x.InteriorRings.Select(y => new Polygon((LinearRing)y))));
 
             foreach (Polygon opening in openings)
@@ -105,13 +106,88 @@ namespace SAM.Geometry.Planar
                 if (index == -1)
                     continue;
 
-                if (openings.Exists(x => x != opening && x.Intersects(opening)) || !result[index].ToNTS(Tolerance.MicroDistance).Contains(opening))
-                    return null;
+                //Null: opening is a sliver which has no outline of its own any more
+                Polygon2D polygon2D = ((LinearRing)opening.ExteriorRing).ToSAM(Tolerance.MicroDistance);
+                if (polygon2D == null)
+                    continue;
 
-                result[index] = Geometry.Planar.Face2D.Create(result[index], ((LinearRing)opening.ExteriorRing).ToSAM(Tolerance.MicroDistance));
+                if (openings.Exists(x => x != opening && x.Intersects(opening)) || !result[index].ToNTS(Tolerance.MicroDistance).Contains(opening))
+                {
+                    result = null;
+                    break;
+                }
+
+                result[index] = Geometry.Planar.Face2D.Create(result[index], polygon2D);
             }
 
-            return result.Count == 0 ? null : result;
+            //Edges which should meet can miss each other by the rounding of their points, and a region between them is then lost or
+            //filled above. The same regions by overlay show it, and replace the result only then
+            List<Polygon> regions = Regions(polygons_External, holes, !includeInternalEdges);
+            if (regions != null)
+            {
+                double area = regions.Sum(x => x.Area);
+                double area_Tolerance = 2 * System.Math.Max(tolerance, Tolerance.Distance) * (polygons_External.Sum(x => x.Length) + holes.Sum(x => x.Length));
+
+                if (result == null || System.Math.Abs(result.Sum(x => x.GetArea()) - area) > area_Tolerance)
+                {
+                    result = regions.ConvertAll(x => WithoutSlivers(x, tolerance)?.ToSAM(Tolerance.MicroDistance));
+                    result.RemoveAll(x => x == null);
+
+                    if (System.Math.Abs(result.Sum(x => x.GetArea()) - area) > area_Tolerance)
+                        return null;
+                }
+            }
+
+            return result == null || result.Count == 0 ? null : result;
+        }
+
+        /// <summary>
+        /// Calculates the material by overlay: external regions without the holes.
+        /// </summary>
+        /// <param name="interiors">True adds the interior of each hole, divided where an external region ends.</param>
+        /// <returns>Regions; null when they cannot be calculated.</returns>
+        private static List<Polygon> Regions(List<Polygon> polygons_External, List<Polygon> holes, bool interiors)
+        {
+            if (polygons_External.Exists(x => !x.IsValid) || holes.Exists(x => !x.IsValid))
+                return null;
+
+            try
+            {
+                NetTopologySuite.Geometries.Geometry external = OverlayNGRobust.Union(polygons_External);
+
+                NetTopologySuite.Geometries.Geometry material = external;
+                if (holes.Count != 0)
+                    material = OverlayNGRobust.Overlay(external, OverlayNGRobust.Union(holes), SpatialFunction.Difference);
+
+                List<NetTopologySuite.Geometries.Geometry> geometries = new List<NetTopologySuite.Geometries.Geometry>() { material };
+                if (interiors)
+                {
+                    foreach (Polygon hole in holes)
+                    {
+                        geometries.Add(OverlayNGRobust.Overlay(hole, external, SpatialFunction.Intersection));
+                        geometries.Add(OverlayNGRobust.Overlay(hole, external, SpatialFunction.Difference));
+                    }
+                }
+
+                return geometries.SelectMany(x => PolygonExtracter.GetPolygons(x)).Cast<Polygon>().ToList();
+            }
+            catch (TopologyException)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Leaves out holes which are only as wide as the rounding of the points.
+        /// </summary>
+        /// <returns>Polygon; null when the polygon itself is not wider than that.</returns>
+        private static Polygon WithoutSlivers(Polygon polygon, double tolerance)
+        {
+            tolerance = System.Math.Max(tolerance, Tolerance.Distance);
+            if (polygon.Buffer(-tolerance).IsEmpty)
+                return null;
+
+            return new Polygon((LinearRing)polygon.ExteriorRing, polygon.InteriorRings.Cast<LinearRing>().Where(x => !new Polygon(x).Buffer(-tolerance).IsEmpty).ToArray());
         }
 
         private static bool Inside(Polygon polygon, Coordinate coordinate)
@@ -224,6 +300,10 @@ namespace SAM.Geometry.Planar
                 if (!polygon.Buffer(-tolerance / 2).IsEmpty)
                     result.Add(polygon);
             }
+
+            //Region which is only as wide as the rounding of the points has disappeared
+            if (offset < 0)
+                result.RemoveAll(x => x.Buffer(-System.Math.Max(tolerance, Tolerance.Distance)).IsEmpty);
 
             //Only a shrinking outline can disappear
             return result.Count == 0 && offset >= 0 ? null : result;

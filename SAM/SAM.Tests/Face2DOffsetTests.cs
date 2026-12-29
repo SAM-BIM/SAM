@@ -390,6 +390,43 @@ namespace SAM.Tests
             }
         }
 
+        // --- Edges which meet exactly after the offset, but miss each other by the rounding of their points ---
+
+        // "x y, x y | x y, x y": outline and holes, rotated (radians) and moved along x.
+        private static Face2D Face(string loops, double angle, double dx)
+        {
+            Polygon2D[] polygon2Ds = loops.Split('|').Select(loop => new Polygon2D(loop.Split(',').Select(point =>
+            {
+                double[] xy = point.Trim().Split(' ').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                return new Point2D(dx + (xy[0] * System.Math.Cos(angle)) - (xy[1] * System.Math.Sin(angle)), (xy[0] * System.Math.Sin(angle)) + (xy[1] * System.Math.Cos(angle)));
+            }).ToList())).ToArray();
+
+            return Face(polygon2Ds[0], polygon2Ds.Skip(1).ToArray());
+        }
+
+        // Measured in a random comparison. The area is that of the same face before it was rotated and moved.
+        [Theory]
+        // A notch or hole which closes exactly leaves a sliver 1 um wide: the result had a null face in it, or was null.
+        [InlineData("6 11, 6 12, 11 12, 11 6, 9 6, 8 6, 7 6, 7 8, 6 8, 6 6, 5 6, 3 6, 1 6, 1 11 | 9 9, 10 9, 10 11, 9 11", 0.788086406266357, 0.0, 0.5, true, true, 1e-6, 72.0)]
+        [InlineData("9 1, 9 2, 9 5, 8 5, 8 2, 2 2, 2 8, 3 8, 3 9, 5 9, 5 11, 10 11, 10 9, 15 9, 15 2, 12 2, 12 1 | 3 6, 6 6, 6 7, 3 7", 0.9911295640613557, 311.9869978688597, 0.5, true, true, 1e-6, 127.0)]
+        [InlineData("2 4, 2 6, 1 6, 1 12, 7 12, 8 12, 14 12, 14 7, 13 7, 13 1, 6 1, 6 6, 5 6, 5 4 | 3 8, 5 8, 8 8, 8 9, 5 9, 5 10, 3 10", 5.504112672165089, 0.0, 0.5, true, true, 1e-6, 144.0)]
+        // A part of the floor was missing.
+        [InlineData("7 0, 7 3, 9 3, 9 6, 7 6, 4 6, 4 11, 11 11, 11 8, 13 8, 13 6, 15 6, 15 3, 14 3, 14 0 | 5 8, 7 8, 7 9, 5 9", 4.79684631123992, 0.0, -1.0, true, true, 1e-9, 25.0)]
+        // Only the holes move.
+        [InlineData("4 12, 4 13, 9 13, 9 6, 8 6, 8 3, 3 3, 3 6, 3 12 | 5 7, 7 7, 7 10, 5 10", 0.0, 883.7185436318249, -2.0, false, true, 1e-6, 15.0)]
+        [InlineData("3 4, 3 7, 6 7, 6 9, 7 9, 7 7, 8 7, 8 6, 8 4, 8 1, 8 0, 1 0, 1 4 | 4 2, 7 2, 7 5, 4 5", 0.0, 750.9693283359378, -1.0, false, true, 1e-6, 20.0)]
+        // Only the outline moves: the interior of the hole is returned as well.
+        [InlineData("3 3, 3 5, 5 5, 5 6, 6 6, 6 7, 8 7, 8 0, 7 0, 5 0, 1 0, 1 3 | 4 2, 7 2, 7 3, 4 3", 4.007557299941572, 0.0, -2.0, true, false, 1e-6, 3.0)]
+        [InlineData("7 2, 7 5, 7 7, 7 8, 7 9, 7 11, 9 11, 14 11, 14 5, 14 4, 12 4, 12 2 | 8 7, 11 7, 11 9, 8 9", 4.411348001440683, 162.85498447849182, -2.0, true, false, 1e-6, 13.0)]
+        public void EdgesThatMeetExactly_LoseNoRegion(string loops, double angle, double dx, double offset, bool includeExternalEdge, bool includeInternalEdges, double tolerance, double area)
+        {
+            List<Face2D> result = Face(loops, angle, dx).Offset(offset, includeExternalEdge, includeInternalEdges, tolerance);
+
+            Assert.NotNull(result);
+            Assert.All(result, Assert.NotNull);
+            Assert.Equal(area, result.Sum(x => x.GetArea()), 1e-3);
+        }
+
         // --- Closed hole versus a hole whose offset is lost ---
 
         [Theory]
