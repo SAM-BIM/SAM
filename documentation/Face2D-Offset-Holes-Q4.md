@@ -2,11 +2,11 @@
 
 ## Status
 
-Draft, SAM-BIM/SAM#248. Branch `claude/planar-offset-holes-and-failure-df78cf`, base `sow/2026-Q4` at `74c670199b454b7b1d60ebd0c2191dcf04f092d0`. Tested code and tests: `8b4bb44475103937d8b0eb7f058c27d9ca025b9f`. Commits after it change this record only.
+SAM-BIM/SAM#248. Branch `claude/planar-offset-holes-and-failure-df78cf`, base `sow/2026-Q4` at `74c670199b454b7b1d60ebd0c2191dcf04f092d0`. Tested code and tests: `dbcc1024d62d8c8b680745bc574a7853337b8e3d`. Commits after it change this record only.
 
-**SAM side:** reviewed independently on 2026-12-22; two more defects found and fixed (6 and 7 below).
+**SAM side:** reviewed independently on 2026-12-22 (6 and 7 below) and again before the merge on 2026-12-29 (8 below); every defect found is fixed.
 
-**Merge: after SAM-BIM/SAM_OCCT#113, owner decision.** That draft PR is the companion change. With it SAM_OCCT gives the same results before and after this change: Softhouse keeps 59 rooms in both orders with its stairs open, and no native test newly fails. The rest of this paragraph and "SAM_OCCT comparison" describe this change **without** the companion, at `387a1681`. SAM_OCCT `Extend3D` (`SnappedPanel.GrowOutward`) grows floor and roof caps with this method. SAM-BIM/SAM_OCCT#90, an equivalent fix closed on 2026-11-18, could not build Softhouse and had 28 new native failures. With this change Softhouse builds and there are 4 new native failures, but its rooms change, because the old defect was filling real stairs and hiding gaps in the source slabs. See "SAM_OCCT comparison" and "Companion change".
+**Merge: owner decision. Nothing has to go first any more:** the companion change, SAM-BIM/SAM_OCCT#113, was merged on 2026-12-23 as `4793d880`. SAM_OCCT Q4 at `db31c9a` gives identical test results with and without this change (see "SAM_OCCT Q4 on 2026-12-29"). With the companion SAM_OCCT gives the same results before and after this change: Softhouse keeps 59 rooms in both orders with its stairs open, and no native test newly fails. The rest of this paragraph and "SAM_OCCT comparison" describe this change **without** the companion, at `387a1681`. SAM_OCCT `Extend3D` (`SnappedPanel.GrowOutward`) grows floor and roof caps with this method. SAM-BIM/SAM_OCCT#90, an equivalent fix closed on 2026-11-18, could not build Softhouse and had 28 new native failures. With this change Softhouse builds and there are 4 new native failures, but its rooms change, because the old defect was filling real stairs and hiding gaps in the source slabs. See "SAM_OCCT comparison" and "Companion change".
 
 ## Defects
 
@@ -19,24 +19,25 @@ All in `Offset(this Face2D, double, bool, bool, double)`, `SAM/SAM.Geometry/Geom
 5. `Rectangle2D` edges were skipped by an `is Polygon2D` test.
 6. **A hole that crosses itself vanished under a large offset** (independent review, `387a1681`): the check "nothing is left" ran before the check for a crossing. Now only a sliver narrower than the distance tolerance may vanish first; a crossing gives null at any offset.
 7. **A courtyard joined to the outline by a retraced line became material** (independent review, `387a1681`). Such an outline encloses a hole and is ambiguous: null.
+8. **Edges that meet exactly lost a region** (review of `85bc54da`, 2026-12-29). Offset points are rounded to 1 um, so two edges that should coincide, such as the sides of a 1 m notch grown by 0.5 m, can miss each other. The result then had a null face in it (`NullReferenceException` in the caller), was null, or was short of floor area. With all edges offset this was rare (about 1 in 10,000 random faces); with the outline fixed about 1 in 500. With the holes fixed it was a **regression of this branch**: the base kept those regions.
 
 ## Decisions
 
 - **Direction:** a positive offset grows the material. The external edge moves out and every hole closes in by the same distance; a negative offset does the opposite.
-- **Topology comes from polygons, not areas.** Each edge is offset into regions with their own shell and holes. A region of the result is kept when its interior point is inside an external region and outside every hole region. No loop order, winding or "largest face" is used. Disconnected parts and enclosed islands are kept.
+- **Topology comes from polygons, not areas.** Each edge is offset into regions with their own shell and holes. A region of the result is kept when its interior point is inside an external region and outside every hole region. No loop order, winding or "largest face" is used. The result is then compared with the same regions calculated by polygon overlay (`Regions`), and replaced by them only when area was lost or gained; otherwise it is kept as it is. Disconnected parts and enclosed islands are kept.
 - **Failure and disappearance are separate:**
 
 | Case | Result |
 |---|---|
-| The offset was calculated and nothing is left of a hole, or less than the distance tolerance in width | hole dropped |
+| The offset was calculated and nothing is left of a hole, or less than the distance tolerance in width (up to twice that, the rounding of the points) | hole dropped |
 | An edge touches itself but encloses exactly one region, with the same area as the edge itself (a spike or sliver without width) | offset by that region |
 | The same, and nothing is left of a hole after the offset | hole dropped |
 | An edge crosses itself (what is inside is ambiguous), its type is not supported, or the calculation fails | null |
-| An opening is still there but was lost in conversion | put back; null when that is not exact |
+| An opening is still there but was lost in conversion | put back, or taken from the overlay; null when neither is exact |
 | Nothing is left of the face | null |
 
 - **Spikes are left out, crossings are not repaired.** The first version returned null for both. The SAM_OCCT comparison showed the cost: the roof in `Face3D-home` has a spike 7 um long and a sliver opening 0.2 um wide, was not grown, and 15 of 20 rooms were left. A spike without width encloses nothing, so leaving it out changes no area and guesses nothing. The `Polygon2D` overload is not changed: it still gives null.
-- **`includeInternalEdges: false` is unchanged,** including the hole interiors it returns as faces of their own (`Fill` relies on them). Courtyards are not returned.
+- **`includeInternalEdges: false` keeps its meaning,** including the hole interiors it returns as faces of their own (`Fill` relies on them). Courtyards are not returned.
 - Public signatures and tolerance constants are unchanged. No shared conversion or snapping method is changed.
 
 ## Callers
@@ -65,7 +66,9 @@ dotnet test SAM/SAM.Tests/SAM.Tests.csproj -c Release --no-build --filter FullyQ
 dotnet test SAM/SAM.Tests/SAM.Tests.csproj -c Release --no-build
 ```
 
-- At `8b4bb444`: `Face2DOffsetTests` 96 of 96; full `SAM.Tests` **4,680 passed, 0 failed, 0 skipped**, run as disjoint filters. The two new tests fail on `387a1681`.
+- At `dbcc1024`: full `SAM.Tests` **4,688 passed, 0 failed, 0 skipped**, run as four disjoint filters; `Face2DOffsetTests` 104 of 104. The 8 new cases (`EdgesThatMeetExactly_LoseNoRegion`) all fail on `85bc54da`.
+- 96,000 random faces with right angles, notches and holes on a grid (many edges meet exactly), rotated and moved, all edges / holes fixed / outline fixed, tolerance 1e-9 and 1e-6: **83 wrong at `85bc54da`, 3 at `dbcc1024`** (see "Pre-existing"). 95,831 results are identical to the last digit; the correct ones that differ lost only slivers or a null face.
+- At `8b4bb444`: `Face2DOffsetTests` 96 of 96; full `SAM.Tests` 4,680 passed. The two tests added there fail on `387a1681`.
 - Fail-first: 25 of the first 28 cases failed on the base. Of the topology cases added after the review, 27 of 85 failed on the first version of this PR. The spike cases (7) failed before the spike rule. Removing the check for lost openings fails 5.
 - 20,000 random faces (concave, with holes, moved, rotated, reversed) against an independent NetTopologySuite overlay: 1 hole lost (3 cm2 left; NetTopologySuite itself returns nothing for it) and 3 area differences of up to 0.004 m2 (see "Pre-existing"). No outline was wrongly reported as vanished among the convex ones. Before: about half were wrong.
 
@@ -81,12 +84,23 @@ dotnet test SAM/SAM.Tests/SAM.Tests.csproj -c Release --no-build
 
 | Assembly (SAM.Tests output) | SHA-256 |
 |---|---|
-| `SAM.Geometry.dll` | `725afa43cd91d4acd0dcf223b9874645b57347a64490b5b8afc8d7981dbdb82e` |
-| `SAM.Analytical.dll` | `7e952a25a9dcf907cc86b4109e8832e8b2f3bfdfe7b6e7c703b07215a456deb3` |
+| `SAM.Geometry.dll` | `d1b64de64252de6d19c55131a8d49abb4e1ddca212bf4119871799d4197f6072` |
+| `SAM.Analytical.dll` | `b6a4ca8420a2e517c6d04bce299cb14bddfc2822038d1811ee3be758cc39081f` |
+
+## SAM_OCCT Q4 on 2026-12-29
+
+SAM_OCCT at `db31c9a` (Q4, after SAM-BIM/SAM_OCCT#128), Release test output copied twice; only the six SAM assemblies differ. Same native bridge (`SAM.Occt.Native.dll` SHA-256 `c073261123f242d3...`), classes split over 8 processes per stack.
+
+| Check | SAM `74c67019` | SAM `dbcc1024` | Difference |
+|---|---|---|---|
+| Unit tests | 2,548 passed | 2,548 passed | none |
+| Native integration, 1,167 tests | 1,146 passed, 14 failed, 7 not run | same | none: every outcome and every message is the same |
+
+The 14 failures and 7 tests not run are the entries of `native-test-baseline.json`; that file does not have to change with this merge. Softhouse in Rhino was not replayed again.
 
 ## SAM_OCCT comparison
 
-Without the companion change. With it, see `documentation/Cap-Openings-Air-Q4.md` in SAM-BIM/SAM_OCCT#113, which was tested with `8b4bb444`.
+Historical, 2026-12-22: without the companion change. With it, see `documentation/Cap-Openings-Air-Q4.md` in SAM-BIM/SAM_OCCT#113, which was tested with `8b4bb444`.
 
 Two isolated stacks on the same machine, 2026-12-22. Only the six SAM assemblies differ; SAM_OCCT, SAM_Solver, the native bridge, the OCCT runtime, fixtures, settings and resource libraries are the same files. The deployed SAM add-ins were not used or changed.
 
@@ -153,6 +167,8 @@ Machine-local, not committed: scripts, TRX files, room lists and hashes in the s
 - `Face2D.Create` leaves out a hole when `InternalPoint2D` finds no point for it: a 2.0 m2 triangle at coordinates of about 500 km, in some directions. The hole is gone before `Offset` is called.
 - `SimplifyBySnapper` can lose a hole in its zero-width buffer.
 - NetTopologySuite simplifies small concavities by up to 1 % of the offset distance.
+- NetTopologySuite can leave out one part of an outline that a negative offset cuts in two (1 of the 3 cases above: 14.16 of 23.52 m2 left). `Polygon2D.Offset` on the base gives the same.
+- With `includeInternalEdges: false`, an outline that has shrunk to a sliver about 2 um wide still counts as an outline, so the hole interiors are returned instead of null (the other 2 cases).
 - `HostPartitionType(HostPartitionType)` does not copy the material layers, so no partition type read from a `BuildingModel` is transparent. The fallback in `ReplaceTransparentPartitions` could therefore not be reached by a test.
 
 ## Not verified
@@ -164,6 +180,6 @@ Machine-local, not committed: scripts, TRX files, room lists and hashes in the s
 
 ## Next step
 
-Owner: review SAM-BIM/SAM_OCCT#113 and merge it first, then this PR.
+Owner: authorise the merge. Then add the `PROJECT_PROGRESS.md` closeout with the merge SHA to `sow/2026-Q4` and delete the branch.
 
 Generated by Michal Dengusiak and CodeClaude
