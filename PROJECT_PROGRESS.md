@@ -1,8 +1,18 @@
 # Project progress: SAM (2027-Q1)
 
-Last updated: 2026-12-29. Active quarter: `sow/2027-Q1`. Frozen quarter: `sow/2026-Q4`.
+Last updated: 2026-12-30. Active quarter: `sow/2027-Q1`. Frozen quarter: `sow/2026-Q4`.
 
 This file starts the 2027-Q1 record. It does not repeat Q4 history: read the frozen Q4 record with `git show 2c496de6edf220653103bec9c274fddf16d9c1ed:PROJECT_PROGRESS.md`.
+
+## Closeout: SAM#252 (fall back to the installed copy when a default resource is missing) - 2026-12-30
+
+- **PR/status:** [SAM#252](https://github.com/SAM-BIM/SAM/pull/252) merged into `sow/2027-Q1` as `66c69561d2b857172f804fb1dc1197e76e93bf03` on 2026-12-30, on the owner's instruction. Base `ac4bed3567f51c38662f69362391d464752f29d1`; tested code SHA `dd9e55b8`; final PR head `50f83c552c68c5d33728036f3c19c18874e5b5fb` (record document only after the tested SHA). Task branch `fix/resource-fallback-installed-q1` deleted from the remote after the merge.
+- **Work:** a default resource missing from `Documents\SAM` or from the loaded assemblies' folder is now read from the installed copy in `%APPDATA%\SAM`. Review added a comment-only correction on the lookup order.
+- **Files changed:** `SAM.Core` (`ResourcesPath.cs`, `ResourcesDirectory.cs`, `TemplatesDirectory.cs`, `ActiveManager.cs`, project file), five default queries in `SAM.Analytical/Query`, three Grasshopper internal condition components, `SAM.Tests/ResourceFallbackTests.cs`, `documentation/Resource-Fallback-Installed-Copy-Q1.md`.
+- **Decisions/assumptions:** the owner approved merging on local build and test evidence, because Actions is disabled on `SAM` and no GitHub checks ran.
+- **Validation:** three independent review rounds (DeepSeek through OpenCode); round 1 asked for changes, three of its four findings were wrong and were withdrawn in round 2; rounds 2 and 3 approved. Local build of `SAM.sln`: 0 errors. Tests: 4699 passed, 0 failed. Build run with redirected `APPDATA`/`USERPROFILE`; installed add-ins unchanged.
+- **Remaining gaps/risks:** not checked in Rhino or Grasshopper; no installer test build. Installed Tas defaults in `%APPDATA%\SAM\resources\Analytical\Tas` stay hidden because `SAM_Tas` builds a folder path from `Documents\SAM`. Older than this PR: `SAMAnalyticalUpdateInternalConditionList.cs` line 370 uses `||` where `&&` is meant, so a missing `infiltrations` list would throw.
+- **Exact next step:** make `SAM_Tas` look up its default files with `Core.Query.ResourcesPath`; restore Actions on `SAM`.
 
 ## Closeout: SAM#251 (2027-Q1 bootstrap) - 2026-12-29
 
