@@ -70,6 +70,10 @@ without starting Rhino, and read the component's `Inputs` getter.
 - Indirect evidence: the `SAM_UI#251` build (run `52733194712`) passed; it cloned this branch and
   rebuilt `SAM.sln` on a Windows runner. It does not run the `SAM` tests.
 - The SPDX header rule, applied locally to every changed `.cs` file: all pass.
+- Local run of the `Build (Windows)` and `Test` steps on `570b3e517` (2026-12-30), from a
+  `git archive` export with the Grasshopper `PostBuild` targets removed: MSBuild Restore and
+  Rebuild of `SAM.sln` (Release, `SAMVersion=2027.1.0.0`) with 0 errors; `dotnet test` 4699 passed,
+  0 failed. This is not a GitHub check.
 
 ## Not verified
 
