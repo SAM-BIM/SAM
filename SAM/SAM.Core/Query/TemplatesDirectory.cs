@@ -2,6 +2,7 @@
 // Copyright (c) 2020–2026 Michal Dengusiak & Jakub Ziolkowski and contributors
 
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 
 namespace SAM.Core
@@ -10,8 +11,20 @@ namespace SAM.Core
     {
         public static string TemplatesDirectory(Assembly assembly)
         {
-            string resourcesDirectory = ResourcesDirectory(ActiveSetting.Setting, assembly);
-            if (string.IsNullOrWhiteSpace(resourcesDirectory))
+            return TemplatesDirectory(assembly, null);
+        }
+
+        public static string TemplatesDirectory<T>(bool includeTypeDirectory = true)
+        {
+            Type type = typeof(T);
+
+            return TemplatesDirectory(type.Assembly, includeTypeDirectory ? type.Name : null);
+        }
+
+        private static string TemplatesDirectory(Assembly assembly, string typeDirectoryName)
+        {
+            string relativeDirectory = AssemblyDirectoryName(assembly);
+            if (string.IsNullOrWhiteSpace(relativeDirectory))
             {
                 return null;
             }
@@ -22,28 +35,19 @@ namespace SAM.Core
                 return null;
             }
 
-            return System.IO.Path.Combine(resourcesDirectory, templatesDirectoryName);
-        }
-
-        public static string TemplatesDirectory<T>(bool includeTypeDirectory = true)
-        {
-            Type type = typeof(T);
-
-            string result = TemplatesDirectory(type.Assembly);
-            if (string.IsNullOrWhiteSpace(result))
+            List<string> rootDirectories = ResourcesRootDirectories(ActiveSetting.Setting);
+            if (rootDirectories == null)
             {
                 return null;
             }
 
-            if (!includeTypeDirectory)
+            relativeDirectory = System.IO.Path.Combine(relativeDirectory, templatesDirectoryName);
+            if (!string.IsNullOrEmpty(typeDirectoryName))
             {
-                return result;
+                relativeDirectory = System.IO.Path.Combine(relativeDirectory, typeDirectoryName);
             }
 
-
-            result = System.IO.Path.Combine(result, typeof(T).Name);
-
-            return result;
+            return ResourcesDirectory(rootDirectories, relativeDirectory);
         }
     }
 }

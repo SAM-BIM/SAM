@@ -48,11 +48,16 @@ namespace SAM.Analytical.Grasshopper
                 result.Add(new GH_SAMParam(@string, ParamVisibility.Binding));
 
                 GooProfileParam gooProfileParam = new GooProfileParam() { Name = "_gainProfile_", NickName = "_gainProfile_", Description = "SAM Analytical Profile for gains, in not provided default 24h profile: 8to18 profile will be used fro all gains", Access = GH_ParamAccess.item };
-                gooProfileParam.SetPersistentData(new GooProfile(profileLibrary.GetProfile("8to18", ProfileGroup.Gain, true)));
+                //A library that could not be loaded leaves the input without a default rather than the component unloadable
+                Profile profile_Default = profileLibrary?.GetProfile("8to18", ProfileGroup.Gain, true);
+                if (profile_Default != null)
+                    gooProfileParam.SetPersistentData(new GooProfile(profile_Default));
                 result.Add(new GH_SAMParam(gooProfileParam, ParamVisibility.Binding));
 
                 GooDegreeOfActivityParam gooDegreeOfActivityParam = new GooDegreeOfActivityParam() { Name = "_degreeOfActivity_", NickName = "_degreeOfActivity_", Description = "SAM Analytical DegreeOfActivity, default: 'Moderate office work' Sens=75 & Lat=55 W/person", Access = GH_ParamAccess.item };
-                gooDegreeOfActivityParam.SetPersistentData(new GooDegreeOfActivity(degreeOfActivityLibrary.GetDegreeOfActivities("Moderate office work").FirstOrDefault()));
+                DegreeOfActivity degreeOfActivity_Default = degreeOfActivityLibrary?.GetDegreeOfActivities("Moderate office work")?.FirstOrDefault();
+                if (degreeOfActivity_Default != null)
+                    gooDegreeOfActivityParam.SetPersistentData(new GooDegreeOfActivity(degreeOfActivity_Default));
                 result.Add(new GH_SAMParam(gooDegreeOfActivityParam, ParamVisibility.Binding));
 
                 global::Grasshopper.Kernel.Parameters.Param_Number number = null;
@@ -345,7 +350,7 @@ namespace SAM.Analytical.Grasshopper
             if (!double.IsNaN(infiltration) && infiltration != 0)
             {
                 ProfileLibrary profileLibrary_Default = ActiveSetting.Setting.GetValue<ProfileLibrary>(AnalyticalSettingParameter.DefaultProfileLibrary);
-                profile_Infiltartion = profileLibrary_Default.GetProfile("Constant", ProfileGroup.Gain, true);
+                profile_Infiltartion = profileLibrary_Default?.GetProfile("Constant", ProfileGroup.Gain, true);
             }
 
             ProfileLibrary profileLibrary = analyticalModel.ProfileLibrary;
