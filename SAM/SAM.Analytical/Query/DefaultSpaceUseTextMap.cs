@@ -28,13 +28,7 @@ namespace SAM.Analytical
             //Setting written before this key existed is missing the parameter entirely (only
             //ActiveSetting.GetDefault() sets it), so routing through Setting.DefaultPath here would
             //silently fail the exact upgrade case this fallback exists for. See SAM issue #64.
-            string resourcesDirectory = Core.Query.ResourcesDirectory(Assembly.GetExecutingAssembly());
-            if (string.IsNullOrWhiteSpace(resourcesDirectory))
-            {
-                return null;
-            }
-
-            string path = System.IO.Path.Combine(resourcesDirectory, "SAM_SpaceUseTextMap.JSON");
+            string path = Core.Query.ResourcesPath(Assembly.GetExecutingAssembly(), "SAM_SpaceUseTextMap.JSON");
             if (!System.IO.File.Exists(path))
             {
                 return null;

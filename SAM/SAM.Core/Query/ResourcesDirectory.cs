@@ -1,31 +1,24 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 // Copyright (c) 2020–2026 Michal Dengusiak & Jakub Ziolkowski and contributors
 
+using System.Collections.Generic;
 using System.Reflection;
 
 namespace SAM.Core
 {
     public static partial class Query
     {
+        /// <summary>
+        /// The resources folder. Use <see cref="ResourcesPath(Assembly, string)"/> to find one file in it: the user's
+        /// folder in Documents\SAM may hold some files and not others.
+        /// </summary>
         public static string ResourcesDirectory(this Setting setting)
         {
-            if (setting == null)
+            List<string> rootDirectories = ResourcesRootDirectories(setting);
+            if (rootDirectories == null)
                 return null;
 
-            string resourcesDirectoryName = setting?.GetValue<string>(CoreSettingParameter.ResourcesDirectoryName);
-
-            string result = System.IO.Path.Combine(UserSAMDirectory(), resourcesDirectoryName);
-            if (!System.IO.Directory.Exists(result))
-            {
-                result = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(ExecutingAssemblyDirectory()), resourcesDirectoryName);
-            }
-
-            if (!System.IO.Directory.Exists(result))
-            {
-                result = System.IO.Path.Combine(ExecutingAssemblyDirectory(), resourcesDirectoryName);
-            }
-
-            return result;
+            return ResourcesDirectory(rootDirectories, string.Empty);
         }
 
         public static string ResourcesDirectory()
@@ -35,31 +28,15 @@ namespace SAM.Core
 
         public static string ResourcesDirectory(this Setting setting, Assembly assembly)
         {
-            if (setting == null)
+            string relativeDirectory = AssemblyDirectoryName(assembly);
+            if (string.IsNullOrWhiteSpace(relativeDirectory))
                 return null;
 
-            string resourcesDirectoryName = setting?.GetValue<string>(CoreSettingParameter.ResourcesDirectoryName);
-            if (string.IsNullOrWhiteSpace(resourcesDirectoryName))
+            List<string> rootDirectories = ResourcesRootDirectories(setting);
+            if (rootDirectories == null)
                 return null;
 
-            string name = assembly.GetName().Name;
-            if (name.StartsWith("SAM."))
-                name = name.Substring(4);
-
-            name = name.Replace(".", @"\");
-
-            string result = System.IO.Path.Combine(UserSAMDirectory(), resourcesDirectoryName, name);
-            if (!System.IO.Directory.Exists(result))
-            {
-                result = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(ExecutingAssemblyDirectory()), resourcesDirectoryName, name);
-            }
-
-            if (!System.IO.Directory.Exists(result))
-            {
-                result = System.IO.Path.Combine(ExecutingAssemblyDirectory(), resourcesDirectoryName, name);
-            }
-
-            return result;
+            return ResourcesDirectory(rootDirectories, relativeDirectory);
         }
 
         public static string ResourcesDirectory(Assembly assembly)

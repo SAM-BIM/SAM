@@ -20,11 +20,7 @@ namespace SAM.Analytical
             if (string.IsNullOrWhiteSpace(fileName))
                 return null;
 
-            string resourcesDirectory = Core.Query.ResourcesDirectory(Assembly.GetExecutingAssembly());
-            if (string.IsNullOrWhiteSpace(resourcesDirectory))
-                return null;
-
-            return System.IO.Path.Combine(resourcesDirectory, fileName);
+            return Core.Query.ResourcesPath(Assembly.GetExecutingAssembly(), fileName);
         }
     }
 }

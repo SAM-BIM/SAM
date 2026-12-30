@@ -261,12 +261,8 @@ namespace SAM.Core
             if (directoryName == null)
                 return null;
 
-            string directory = System.IO.Path.Combine(Query.ResourcesDirectory(Assembly.GetExecutingAssembly()), directoryName);
-            if (!System.IO.Directory.Exists(directory))
-                return null;
-
-            string[] paths = System.IO.Directory.GetFiles(directory);
-            if (paths == null || paths.Length == 0)
+            List<string> paths = Query.ResourcesFilePaths(Assembly.GetExecutingAssembly(), directoryName);
+            if (paths == null || paths.Count == 0)
                 return null;
 
             foreach (string path in paths)
@@ -302,12 +298,8 @@ namespace SAM.Core
             if (directoryName == null)
                 return null;
 
-            string directory = System.IO.Path.Combine(Query.ResourcesDirectory(Assembly.GetExecutingAssembly()), directoryName);
-            if (!System.IO.Directory.Exists(directory))
-                return null;
-
-            string[] paths = System.IO.Directory.GetFiles(directory);
-            if (paths == null || paths.Length == 0)
+            List<string> paths = Query.ResourcesFilePaths(Assembly.GetExecutingAssembly(), directoryName);
+            if (paths == null || paths.Count == 0)
                 return null;
 
             List<string> result = new List<string>();

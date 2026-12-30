@@ -339,7 +339,7 @@ namespace SAM.Analytical.Grasshopper
             if (!double.IsNaN(infiltration))
             {
                 ProfileLibrary profileLibrary_Default = ActiveSetting.Setting.GetValue<ProfileLibrary>(AnalyticalSettingParameter.DefaultProfileLibrary);
-                profile_Infiltartion = profileLibrary_Default.GetProfile("Constant", ProfileGroup.Gain, true);
+                profile_Infiltartion = profileLibrary_Default?.GetProfile("Constant", ProfileGroup.Gain, true);
             }
 
             ProfileLibrary profileLibrary = analyticalModel.ProfileLibrary;

@@ -24,11 +24,7 @@ namespace SAM.Analytical
             // because a persisted %APPDATA%\SAM\settings Setting that predates the TM59 keys is missing
             // THAT parameter too (only GetDefault() sets it), so routing through it here would silently
             // fail the exact upgrade scenario this fallback exists to handle.
-            string resourcesDirectory = Core.Query.ResourcesDirectory(Assembly.GetExecutingAssembly());
-            if (string.IsNullOrWhiteSpace(resourcesDirectory))
-                return null;
-
-            string path = System.IO.Path.Combine(resourcesDirectory, "SAM_ProfileLibrary_TM59.JSON");
+            string path = Core.Query.ResourcesPath(Assembly.GetExecutingAssembly(), "SAM_ProfileLibrary_TM59.JSON");
             if (!System.IO.File.Exists(path))
                 return null;
 
