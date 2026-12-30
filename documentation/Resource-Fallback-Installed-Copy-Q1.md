@@ -1,8 +1,8 @@
 # Fall back to the installed copy when a default resource is missing
 
-- Base: `sow/2027-Q1` (`ac4bed35`). Branch: `fix/resource-fallback-installed-q1`.
+- PR: [SAM#252](https://github.com/SAM-BIM/SAM/pull/252). Base: `sow/2027-Q1` (`ac4bed35`). Branch: `fix/resource-fallback-installed-q1`.
 - Tested content SHA: `720bd7196133c73332078c0b7c6ffcadbbedfdad`.
-- Companion: `SAM_UI`, branch of the same name (PrintRDS template). It needs this change first.
+- Companion: [SAM_UI#251](https://github.com/SAM-BIM/SAM_UI/pull/251) (PrintRDS template). It needs this change first.
 - Status: open for owner review. Not merged; no installer build, tag or publish.
 
 ## Problem
