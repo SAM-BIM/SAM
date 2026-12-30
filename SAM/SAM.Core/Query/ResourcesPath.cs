@@ -94,9 +94,9 @@ namespace SAM.Core
             return ResourcesRootDirectories(UserSAMDirectory(), ExecutingAssemblyDirectory(), InstalledSAMDirectory(), resourcesDirectoryName);
         }
 
-        //Best first. The installed copy is last but one so that a resources folder beside the loaded assemblies keeps
-        //its priority; it is what a Rhino package folder, which has none, falls back to. The folder beside the
-        //assemblies closes the list again so that it stays the answer where nothing exists.
+        //Best first: Documents\SAM, the parent of the loaded assemblies' folder, that folder, then the installed copy in
+        //%APPDATA%\SAM. The installed copy is last so that a resources folder beside the loaded assemblies keeps its
+        //priority; it is what a Rhino package folder, which has none, falls back to.
         internal static List<string> ResourcesRootDirectories(string userSAMDirectory, string assemblyDirectory, string installedSAMDirectory, string resourcesDirectoryName)
         {
             string[] directories = new string[]
